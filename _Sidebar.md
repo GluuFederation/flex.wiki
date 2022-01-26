@@ -5,3 +5,4 @@
   * [Developer localization guide](https://github.com/GluuFederation/flex/wiki/Developer-localization-guide)
   * [Gluu Admin UI: Frontend Plugin development document](https://github.com/GluuFederation/flex/wiki/Gluu-Admin-UI:-Frontend-Plugin-development-document)
   * [Gluu Cloud Admin UI: Application Architecture](https://github.com/GluuFederation/flex/wiki/Gluu-Cloud-Admin-UI:-Application-Architecture)
+  * [Internationalization in Gluu Admin UI](https://github.com/GluuFederation/flex/wiki/Internationalization-in-Gluu-Admin-UI)
