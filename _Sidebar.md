@@ -7,3 +7,4 @@
   * [Gluu Cloud Admin UI: Application Architecture](https://github.com/GluuFederation/flex/wiki/Gluu-Cloud-Admin-UI:-Application-Architecture)
   * [Internationalization in Gluu Admin UI](https://github.com/GluuFederation/flex/wiki/Internationalization-in-Gluu-Admin-UI)
   * [Jans Admin UI   Developers setup Guide](https://github.com/GluuFederation/flex/wiki/Jans-Admin-UI-Developers-setup-Guide)
+  * [Jans Config Api Role Mapping](https://github.com/GluuFederation/flex/wiki/Jans-Config-Api-Role-Mapping)
