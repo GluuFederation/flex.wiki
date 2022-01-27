@@ -28,7 +28,7 @@ We have opened a free account in LicenseSpring which allows only 5000 monthly ap
 
 Once you activate your new account, log in and click Configure Products > Add new Product. We have created `Gluu Admin UI` product with the `license-key` authorization method. 
 Reference: https://docs.licensespring.com/docs/getting-started
-
+![](https://github.com/GluuFederation/gluu-admin-ui/blob/main/docs/admin-ui-product.png?raw=true)
 ### Create Licenses
 
 After the product is created, we have created 2 `time-limited` licenses under `Gluu Admin UI` product. The `license-key` of these licenses are used in development/testing environments.
