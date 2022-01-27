@@ -52,7 +52,7 @@ licenseSpring.enabled=true
 
 ![](https://raw.githubusercontent.com/GluuFederation/gluu-admin-ui/e2fa85cd06aaf7dcc1fa521b14dcd7ce669a4a56/docs/admin-ui-license-key.png)
 
-3. After login to Admin UI, the user will be able to see license details at the `Admin-->License Details` menu. Users can edit license expiry date, maximum activation of license allowed from different devices and activate/deactivate license from this page  
+3. After login to Admin UI, the user will be able to see license details at the `Admin-->License Details` menu. Users can edit license expiry date, maximum activation of license allowed from different devices and activate/deactivate the license from this page. We need to logout of admin-ui application in order to allow the modified changes to take effect. 
 
 ![](https://raw.githubusercontent.com/GluuFederation/gluu-admin-ui/e2fa85cd06aaf7dcc1fa521b14dcd7ce669a4a56/docs/admin-ui-license-details.png)
 
