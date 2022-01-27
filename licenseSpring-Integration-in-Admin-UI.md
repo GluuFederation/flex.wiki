@@ -22,7 +22,7 @@ For Admin UI we are using  **Key-based licensing** license Type.
 
 ### Open a LicenseSpring account
 
-We have opened a free account in LicenseSpring which allows only 5000 monthly api requests and 3 products.
+We have opened a free account in LicenseSpring which allows only 5000 monthly api requests and 3 products. This account is sufficient for development/testing.
 
 ### Create Product with LicenseSpring 
 
