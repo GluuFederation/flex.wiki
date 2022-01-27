@@ -32,7 +32,7 @@ Reference: https://docs.licensespring.com/docs/getting-started
 
 ### Create Licenses
 
-After the product is created, we have created 2 `time-limited` licenses under `Gluu Admin UI` product. The `license-key` of these licenses are used in development/testing environments.
+After the product is created, we have created 2 `time-limited` licenses under `Gluu Admin UI` product. The `license-key` of these licenses are used in development/testing environments. We can create a license key for each customer under the same `Gluu Admin UI` product.
 ![](https://github.com/GluuFederation/gluu-admin-ui/blob/main/docs/admin-ui-licenses.png?raw=true)
 
 ### Admin UI
