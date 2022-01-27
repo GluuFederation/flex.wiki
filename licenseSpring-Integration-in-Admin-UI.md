@@ -37,4 +37,28 @@ After the product is created, we have created 2 `time-limited` licenses under `G
 
 ### Admin UI
 
+1. To enable licensing feature in Admin UI we need to provide following properties in `/opt/jans/jetty/jans-config-api/custom/config/auiConfiguration.properties`. This properties file is used by admin-ui plugin of config-api. Set `licenseSpring.enabled` property to `true` to enable licensing feature in Admin UI. Restart config-api.
+
+```
+licenseSpring.apiKey=xxxx-xxxxx-xxxx-xxxxx-xxxx
+licenseSpring.productCode=xxxxxxxx
+licenseSpring.sharedKey=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+licenseSpring.managementKey=xxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+licenseSpring.enabled=true
+
+```
+
+2. After licensing is enabled in Admin UI, the user will get a pop-up asking license-key on the first time visiting the admin-ui URL. If the correct license-key is submitted the application will store license meta-data on the server. There will be no pop-up asking license-key from next time onwards.
+
+![](https://raw.githubusercontent.com/GluuFederation/gluu-admin-ui/e2fa85cd06aaf7dcc1fa521b14dcd7ce669a4a56/docs/admin-ui-license-key.png)
+
+3. After login to Admin UI, the user will be able to see license details at the `Admin-->License Details` menu. Users can edit license expiry date, maximum activation of license allowed from different devices and activate/deactivate license from this page  
+
+![](https://raw.githubusercontent.com/GluuFederation/gluu-admin-ui/e2fa85cd06aaf7dcc1fa521b14dcd7ce669a4a56/docs/admin-ui-license-details.png)
+
+
+ 
+
+
+
 
