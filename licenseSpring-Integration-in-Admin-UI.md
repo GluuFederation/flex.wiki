@@ -47,6 +47,10 @@ licenseSpring.managementKey=xxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 licenseSpring.enabled=true
 
 ```
+The keys can be copied from the `Setting` page of your licenseSpring account.
+
+![](https://github.com/GluuFederation/gluu-admin-ui/blob/main/docs/admin-ui-keys.png?raw=true)
+
 
 2. After licensing is enabled in Admin UI, the user will get a pop-up asking license-key on the first time visiting the admin-ui URL. If the correct license-key is submitted the application will store license meta-data on the server. There will be no pop-up asking license-key from next time onwards.
 
