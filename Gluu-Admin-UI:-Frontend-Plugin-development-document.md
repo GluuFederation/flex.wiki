@@ -152,8 +152,8 @@ There are 3 files placed in the `plugins` folder of the Admin-UI project to aggr
 
 To help bootstrap the plugin development, we have put together a sample plugin.
 
-1. Clone the base Admin UI project [here](https://github.com/GluuFederation/gluu-admin-ui).
-2. Switch to `plugin_template` branch of this project.
+1. Clone the base Admin UI project [here](https://github.com/GluuFederation/flex/tree/main/admin-ui).
+2. Switch to `admin-ui-plugin_template` branch of this project.
 3. Navigate under the plugins folder, there you will see a folder named myplugin, that folder represents and contains the code for a basic plugin that displays basic information and showcases some usages.
 4. Take the time to explore that folder and observes the relationship between his elements.
 
