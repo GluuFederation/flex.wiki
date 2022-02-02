@@ -4,6 +4,7 @@
   * [CLI commands to Add, Remove Frontend Plugins](https://github.com/GluuFederation/flex/wiki/CLI-commands-to-Add,-Remove-Frontend-Plugins)
   * [Developer localization guide](https://github.com/GluuFederation/flex/wiki/Developer-localization-guide)
   * [Gluu Admin UI: Frontend Plugin development document](https://github.com/GluuFederation/flex/wiki/Gluu-Admin-UI:-Frontend-Plugin-development-document)
+  * [Gluu Admin UI: Backend Plugin development document](https://github.com/GluuFederation/flex/wiki/Gluu-Admin-UI:-Backend-Plugin-development-document)
   * [Gluu Cloud Admin UI: Application Architecture](https://github.com/GluuFederation/flex/wiki/Gluu-Cloud-Admin-UI:-Application-Architecture)
   * [Internationalization in Gluu Admin UI](https://github.com/GluuFederation/flex/wiki/Internationalization-in-Gluu-Admin-UI)
   * [Jans Admin UI   Developers setup Guide](https://github.com/GluuFederation/flex/wiki/Jans-Admin-UI-Developers-setup-Guide)
