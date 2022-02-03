@@ -122,16 +122,16 @@ sudo apt -y install nodejs
 ```
 ### Installation Steps
 
-1. Clone `Janssen Admin UI Frontend` using the below command.
+1. Clone the `Gluu flex` project using the below command. 
 
 ```
-git clone https://github.com/GluuFederation/gluu-admin-ui
+https://github.com/GluuFederation/flex
 ```
 
-2. Change the directory to the cloned `gluu-admin-ui` project and execute the below commands. Set `API_BASE_URL` to `http://localhost:8080/jans-config-api/admin-ui` in `.env` file.
+2. Change the directory to the cloned `admin-ui` directory of cloned `Gluu flex` project and execute the below commands.
 
 ```
-cd gluu-admin-ui
+cd admin-ui
 rm -rf jans_config_api
 npm install @openapitools/openapi-generator-cli -g
 npm run api
