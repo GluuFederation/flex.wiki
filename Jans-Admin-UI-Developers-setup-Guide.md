@@ -10,7 +10,7 @@
 
 ### Installation Steps
 
-Note: Rather than following step 1 to 4 you can directly download war from `https://jenkins.jans.io/maven/io/jans/jans-config-api-server/1.0.0-SNAPSHOT/jans-config-api-server-1.0.0-SNAPSHOT.war` and rename it to `jans-config-api.war`.
+Note: Rather than following step 1 and 2 you can directly download war from `https://jenkins.jans.io/maven/io/jans/jans-config-api-server/1.0.0-SNAPSHOT/jans-config-api-server-1.0.0-SNAPSHOT.war` and rename it to `jans-config-api.war`.
 
 1. Clone `Jans Config Api` using the below command.
 
