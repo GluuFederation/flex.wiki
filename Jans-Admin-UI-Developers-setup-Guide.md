@@ -128,7 +128,7 @@ sudo apt -y install nodejs
 https://github.com/GluuFederation/flex
 ```
 
-2. Change the directory to the cloned `admin-ui` directory of cloned `Gluu flex` project and execute the below commands.
+2. Change the directory to the `admin-ui` directory of cloned `flex` project and execute the below commands.
 
 ```
 cd admin-ui
