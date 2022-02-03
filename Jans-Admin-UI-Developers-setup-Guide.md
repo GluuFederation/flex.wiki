@@ -106,7 +106,7 @@ licenseSpring.enabled=true
 ssh -L 1636:localhost:1636 -C -N -l root admin-ui-test.gluu.org -p 22222
 ```
 
-11. Start jetty server using the command. Check `http://localhost:8080/jans-config-api/admin-ui/oauth2/config`.
+11. Change directory to `$JETTY_HOME` folder and start the jetty server using the below command. Check `http://localhost:8080/jans-config-api/admin-ui/oauth2/config`.
 ```
 java -jar start.jar -Djans.base=<path_to_jetty_home_folder>/custom/config
 ```
