@@ -18,7 +18,7 @@ This is a user-facing GUI developed using React and Redux.
 ### Jans Config Api
 `Jans Config Api` enables access and updates to the configuration properties of `Jans Authorization Server`. This is a java based rest API using JAX-RS and [WELD](https://docs.jboss.org/weld/reference/latest/en-US/html_single/). 
 
-[Swagger Specification](https://gluu.org/swagger-ui/?url=https://raw.githubusercontent.com/JanssenProject/jans-config-api/master/docs/jans-config-api-swagger.yaml#/)
+[Swagger Specification](https://gluu.org/swagger-ui/?url=https://raw.githubusercontent.com/JanssenProject/jans/main/jans-config-api/docs/jans-config-api-swagger.yaml#/)
 
 [Swagger Source](https://raw.githubusercontent.com/JanssenProject/jans-config-api/master/docs/jans-config-api-swagger.yaml)
 
