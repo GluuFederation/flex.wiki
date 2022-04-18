@@ -80,7 +80,7 @@ For this quick start we will use a [single node Kubernetes install in docker wit
   - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window.
   - On the `Edit Options` tab which is the first one highlighted click on `Persistence`.
   - Change the `Gluu Persistence backend` to `ldap` and `Enable installation of OpenDJ`.
-  - Click on the next section labeled `Volumes`. Change `StorageClass provisioner` to `openebs-hostpath`, disable `Enable StorageClass volume expansion` and change `StorageClass reclaim policy` to `delete`.
+  - Click on the next section labeled `Volumes`. Change `StorageClass provisioner` to `openebs.io/local`, disable `Enable StorageClass volume expansion` and change `StorageClass reclaim policy` to `delete`.
   - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
   - Click on `Install` on the bottom right of the window
 
