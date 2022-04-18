@@ -70,7 +70,7 @@ For this quick start we will use a [single node Kubernetes install in docker wit
   - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window.
   - On the `Edit Options` tab which is the first one highlighted click on `Persistence`.
   - only change `SQL database host uri` to `my-release-mysql.gluu.svc.cluster.local`, `SQL database username` to `root` and `SQL password` to the password you chose when you installed mysql. For us that would be `Test1234#`.
-  - Click on the next section labeld `NGINX` and enable all the endpoints.
+  - Click on the next section labeled `NGINX` and enable all the endpoints.
   - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
   - Click on `Install` on the bottom right of the window
 
@@ -80,6 +80,7 @@ For this quick start we will use a [single node Kubernetes install in docker wit
   - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window.
   - On the `Edit Options` tab which is the first one highlighted click on `Persistence`.
   - Change the `Gluu Persistence backend` to `ldap` and `Enable installation of OpenDJ`.
+  - Click on the next section labeled `Volumes` and change `StorageClass provisioner` to `openebs-hostpath`.
   - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
   - Click on `Install` on the bottom right of the window
 
