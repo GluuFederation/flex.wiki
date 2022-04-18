@@ -10,3 +10,5 @@
   * [Jans Admin UI   Developers setup Guide](https://github.com/GluuFederation/flex/wiki/Jans-Admin-UI-Developers-setup-Guide)
   * [Jans Config Api Role Mapping](https://github.com/GluuFederation/flex/wiki/Jans-Config-Api-Role-Mapping)
   * [licenseSpring Integration in Admin UI](https://github.com/GluuFederation/flex/wiki/licenseSpring-Integration-in-Admin-UI)
+* [Gluu Flex](https://github.com/GluuFederation/flex/wiki/flex-home)
+  * [Getting Started](https://github.com/GluuFederation/flex/wiki/Getting-Started-GLUU-FLEX-using-RANCHER-on-SUSE-EL)
