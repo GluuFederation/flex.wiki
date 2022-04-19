@@ -33,7 +33,7 @@ mvn clean install -Dmaven.test.skip=true
 5. Create `$JETTY_HOME/custom/libs` and `$JETTY_HOME/custom/config` directories.
 
 6. Copy admin-ui plugin jar from `jans-config-api\plugins\admin-ui-plugin\target\admin-ui-plugin-distribution.jar` to `$JETTY_HOME/custom/libs`.
-Note: admin-ui-plugin-distribution.jar can be downloaded from `https://jenkins.jans.io/maven/io/jans/jans-config-api/plugins/admin-ui-plugin/1.0.0-SNAPSHOT/` (and rename to admin-ui-plugin-distribution.jar).
+Note: admin-ui-plugin-distribution.jar can be downloaded from `https://jenkins.jans.io/maven/io/jans/jans-config-api/plugins/admin-ui-plugin/1.0.0-SNAPSHOT/admin-ui-plugin-1.0.0-SNAPSHOT-distribution.jar` (and rename to admin-ui-plugin-distribution.jar).
 7. Create `$JETTY_HOME/custom/config/auiConfiguration.properties` with following contents.
 
 ```
