@@ -74,11 +74,11 @@ logging.level.org.springframework.web=debug
 
 ## licenseSpring details
 
-licenseSpring.apiKey=9816ef29-a5fa-4df7-bba7-b7ae83711d28
-licenseSpring.productCode=adminui001
-licenseSpring.sharedKey=FW4xYR1nFnY6ISWulhMOYSBqx1Li_10D74RznCZxVtQ
-licenseSpring.managementKey=raGfAOAy.y9oyJYZaBb8rlM4yfTbNUB7l8InWdE2l
-licenseSpring.enabled=true
+licenseSpring.apiKey=xxxxxxx-xxxxxxx-xxxxxx-xxxxxx
+licenseSpring.productCode=xxxxxx
+licenseSpring.sharedKey=xxxxxxx-xxxxxxx-xxxxxx-xxxxxx
+licenseSpring.managementKey=xxxxxxx-xxxxxxx-xxxxxx-xxxxxx
+licenseSpring.enabled=false
 ```
 
 8. Create `$JETTY_HOME/webapps/jans-config-api.xml`. Set absolute path of `admin-ui-plugin-distribution.jar` in `extraClasspath` tag.
