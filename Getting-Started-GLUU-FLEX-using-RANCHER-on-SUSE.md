@@ -69,7 +69,7 @@ metadata:
   name: rancher
   namespace: cattle-system
   annotations:
-    kubernetes.io/ingress.class: nginx
+    kubernetes.io/ingress.class: public
     nginx.ingress.kubernetes.io/ssl-redirect: "false"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
 spec:
@@ -87,7 +87,7 @@ spec:
               service:
                 name: rancher
                 port:
-                  number: 443
+                  number: 80
 EOF
 ```
 8. Open this URL`https://<VM-IP-ADDRESS-FROM-FIRST-STEP>` in a browser and log in with the username `admin` and the password from the previous step. If you are logging into Rancher for the first time, you'll need to enter just the password, and on the next step, Rancher will ask you to reset your current password.
