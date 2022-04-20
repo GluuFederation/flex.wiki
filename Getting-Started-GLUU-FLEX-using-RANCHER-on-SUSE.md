@@ -49,6 +49,8 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
    microk8s.enable dns registry ingress storage
    # set alias for microk8s kubectl
    sudo snap alias microk8s.kubectl kubectl
+   # Place kube config in root location. This is for demo purposes only
+   microk8s.config > ~/.kube/config
    ```
 5. Install [Helm](https://helm.sh/docs/intro/install/).
 6. After installing Microk8s. Follow [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/install-rancher-on-k8s/) to install Rancher.
