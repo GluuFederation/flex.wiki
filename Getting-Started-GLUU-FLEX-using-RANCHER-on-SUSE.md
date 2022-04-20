@@ -55,8 +55,9 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 5. Install [Helm](https://helm.sh/docs/intro/install/).
 6. In preparation for the next step we will generate a self signed certificate for our example domain `rancher.my.org`.
    ```
+   kubectl create ns cattle-system
    openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout tls.key -out tls.crt -subj "/CN=rancher.my.org/O=rancher.my.org"
-   kubectl create secret tls ranchertls --key tls.key --cert tls.crt
+   kubectl create secret tls secret --key tls.key --cert tls.crt -n cattle-system
    ```
 7. After installing Microk8s follow [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/install-rancher-on-k8s/) to install Rancher.
 8. Open this URL`https://<VM-IP-ADDRESS-FROM-FIRST-STEP>` in a browser and log in with the username `admin` and the password from the previous step. If you are logging into Rancher for the first time, you'll need to enter just the password, and on the next step, Rancher will ask you to reset your current password.
