@@ -49,7 +49,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
    microk8s.enable dns registry ingress storage
    ```
 5. Install [Helm](https://helm.sh/docs/intro/install/).
-6. After installing Microk8s. Follow [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/install-rancher-on-k8s/) to install 
+6. After installing Microk8s. Follow [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/install-rancher-on-k8s/) to install Rancher.
 7. Open this URL`https://<VM-IP-ADDRESS-FROM-FIRST-STEP>` in a browser and log in with the username `admin` and the password from the previous step. If you are logging into Rancher for the first time, you'll need to enter just the password, and on the next step, Rancher will ask you to reset your current password.
 8. Next you'll see the Rancher home page with a list of existing clusters. By default, the name of the newly created cluster would be `local`. Click on the cluster name to go to the dashboard.
 9. From the top-left menu expand `Apps & Marketplace` and click `charts`.
