@@ -98,9 +98,7 @@ EOF
 9. Open https://rancher.my.org in a browser and log in with the username `admin` and the password from the previous step. If you are logging into Rancher for the first time, you'll need to enter just the password, and on the next step, Rancher will ask you to reset your current password.
 10. Next you'll see the Rancher home page with a list of existing clusters. By default, the name of the newly created cluster would be `local`. Click on the cluster name to go to the dashboard.
 11. From the top-left menu expand `Apps & Marketplace` and click `charts`.
-12. Search  and install the nginx-ingress-controller chart. In the option select `NodePort` instead of `Loadbalancer` for the `Service`
-13.  Search and install the OpenEBS chart.
-14. [OPTIONAL IF USING SQL] To install a quick setup with `MySQl` as the backend you need to either provide the connection parameters to a fresh setup or follow the below instructions for a test setup :
+12. [OPTIONAL IF USING SQL] To install a quick setup with `MySQl` as the backend you need to either provide the connection parameters to a fresh setup or follow the below instructions for a test setup :
 
   - Since Rancher UI currently doesn't have a `MySQL` chart. Hence, we will install it manually.
   - Open a kubectl shell from the top right navigationl menue `>_`. 
@@ -117,7 +115,7 @@ EOF
   - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
   - Click on `Install` on the bottom right of the window
 
-15. [OPTIONAL IF USING OPENDJ INSTEAD OF MYSQL]:
+13. [OPTIONAL IF USING OPENDJ INSTEAD OF MYSQL]:
   - Head to the `Apps & Marketplace` --> `Charts` and search for `Gluu`
   - Click on `Install` on the right side of the window. 
   - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window.
