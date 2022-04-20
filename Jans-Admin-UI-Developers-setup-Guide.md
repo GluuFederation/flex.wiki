@@ -37,47 +37,37 @@ Note: admin-ui-plugin-distribution.jar can be downloaded from `https://jenkins.j
 7. Create `$JETTY_HOME/custom/config/auiConfiguration.properties` with following contents.
 
 ```
-authserver.clientId=3ef2a2b2-55ec-49cc-aa46-9c15b0ca46d6
-authserver.clientSecret=f6b4a057-126f-4e9d-bfcd-f73f9901fff5
-authserver.authzBaseUrl=https://admin-ui-test.gluu.org/jans-auth/authorize.htm
+authserver.clientId=2000.973d9216-4138-4a76-b082-faf428ee7c85
+authserver.clientSecret=L97WwQQJKya8
+authserver.authzBaseUrl=https://admin-ui-test.gluu.org/jans-auth/restv1/authorize
 authserver.scope=openid+profile+email+user_name
+authserver.acrValues=basic
 authserver.redirectUrl=http://localhost:4100
 authserver.frontChannelLogoutUrl=http://localhost:4100/logout
 authserver.postLogoutRedirectUri=http://localhost:4100
 authserver.tokenEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/token
 authserver.introspectionEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/introspection
 authserver.userInfoEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/userinfo
-authserver.healthCheckUrl=https://admin-ui-test.gluu.org/jans-auth/sys/health-check
 authserver.endSessionEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/end_session
-# sbp properties
-spring.sbp.runtimeMode = deployment
-spring.sbp.enabled = true
-spring.sbp.plugins-root = plugins
-# remember to add this line in case you are using IDEA
-spring.sbp.classes-directories = "out/production/classes, out/production/resources"
 
-tokenServer.clientId=cc5bfca9-45ba-4325-a0ea-26ce2cefdb5a
-tokenServer.clientSecret=a3f24171-db68-4fdd-87f6-0f7b7163b235
-tokenServer.authzBaseUrl=https://admin-ui-test.gluu.org/jans-auth/authorize.htm
+tokenServer.clientId=2000.973d9216-4138-4a76-b082-faf428ee7c85
+tokenServer.clientSecret=L97WwQQJKya8
+tokenServer.authzBaseUrl=https://admin-ui-test.gluu.org/jans-auth/restv1/authorize
 tokenServer.scope=openid+profile+email+user_name
+tokenServer.acrValues=basic
 tokenServer.redirectUrl=https://admin-ui-test.gluu.org/admin
-tokenServer.logoutUrl=https://admin-ui-test.gluu.org/admin/logout
+tokenServer.logoutUrl=https://admin-ui-test.gluu.org/admin
 tokenServer.tokenEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/token
 tokenServer.introspectionEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/introspection
 tokenServer.userInfoEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/userinfo
 
-## logging level
-
-logging.level.root=info
-logging.level.org.springframework.web=debug
-
 
 ## licenseSpring details
 
-licenseSpring.apiKey=xxxxxxx-xxxxxxx-xxxxxx-xxxxxx
-licenseSpring.productCode=xxxxxx
-licenseSpring.sharedKey=xxxxxxx-xxxxxxx-xxxxxx-xxxxxx
-licenseSpring.managementKey=xxxxxxx-xxxxxxx-xxxxxx-xxxxxx
+licenseSpring.apiKey=xxxx-xxxxx-xxxx-xxxxx-xxxx
+licenseSpring.productCode=xxxxxxxx
+licenseSpring.sharedKey=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+licenseSpring.managementKey=xxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 licenseSpring.enabled=false
 ```
 
