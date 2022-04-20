@@ -124,6 +124,8 @@ EOF
   - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
   - Click on `Install` on the bottom right of the window
 
+14. In order to access the setup from a browser or another VM the ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu.
+
 <!--- [Demonstrate a key functionality (include console commands or focused screenshots).  Be detailed enough for reader to follow the steps.] -->
 
 # Demonstration 
