@@ -44,14 +44,18 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 1. Provision a Linux 4 CPU, 16 GB RAM, and 50GB SSD VM with ports `443` and `80` open. Save the VM IP address. For development environments, the VM can be set up using VMWare Workstation Player or VirtualBox with a desired SUSE version running inside the VM.
 2. Install [snap](https://snapcraft.io/docs/installing-snap-on-opensuse) on SUSE.
 3. Install [Microk8s](https://microk8s.io/docs/getting-started).
-4. Install [Helm](https://helm.sh/docs/intro/install/).
-5. After installing Microk8s. Follow [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/install-rancher-on-k8s/) to install 
-6. Open this URL`https://<VM-IP-ADDRESS-FROM-FIRST-STEP>` in a browser and log in with the username `admin` and the password from the previous step. If you are logging into Rancher for the first time, you'll need to enter just the password, and on the next step, Rancher will ask you to reset your current password.
-7. Next you'll see the Rancher home page with a list of existing clusters. By default, the name of the newly created cluster would be `local`. Click on the cluster name to go to the dashboard.
-8. From the top-left menu expand `Apps & Marketplace` and click `charts`.
-9. Search  and install the nginx-ingress-controller chart. In the option select `NodePort` instead of `Loadbalancer` for the `Service`
-10.  Search and install the OpenEBS chart.
-11. [OPTIONAL IF USING SQL] To install a quick setup with `MySQl` as the backend you need to either provide the connection parameters to a fresh setup or follow the below instructions for a test setup :
+4. Enable Microk8s services `dns`, `storage`, `registry` and `ingress`.
+   ```bash
+   microk8s.enable dns registry ingress storage
+   ```
+5. Install [Helm](https://helm.sh/docs/intro/install/).
+6. After installing Microk8s. Follow [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/install-rancher-on-k8s/) to install 
+7. Open this URL`https://<VM-IP-ADDRESS-FROM-FIRST-STEP>` in a browser and log in with the username `admin` and the password from the previous step. If you are logging into Rancher for the first time, you'll need to enter just the password, and on the next step, Rancher will ask you to reset your current password.
+8. Next you'll see the Rancher home page with a list of existing clusters. By default, the name of the newly created cluster would be `local`. Click on the cluster name to go to the dashboard.
+9. From the top-left menu expand `Apps & Marketplace` and click `charts`.
+10. Search  and install the nginx-ingress-controller chart. In the option select `NodePort` instead of `Loadbalancer` for the `Service`
+11.  Search and install the OpenEBS chart.
+12. [OPTIONAL IF USING SQL] To install a quick setup with `MySQl` as the backend you need to either provide the connection parameters to a fresh setup or follow the below instructions for a test setup :
 
   - Since Rancher UI currently doesn't have a `MySQL` chart. Hence, we will install it manually.
   - Open a kubectl shell from the top right navigationl menue `>_`. 
@@ -68,7 +72,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
   - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
   - Click on `Install` on the bottom right of the window
 
-12. [OPTIONAL IF USING OPENDJ INSTEAD OF MYSQL]:
+13. [OPTIONAL IF USING OPENDJ INSTEAD OF MYSQL]:
   - Head to the `Apps & Marketplace` --> `Charts` and search for `Gluu`
   - Click on `Install` on the right side of the window. 
   - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window.
