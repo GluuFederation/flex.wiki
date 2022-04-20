@@ -105,7 +105,7 @@ EOF
   - Run `helm repo add bitnami https://charts.bitnami.com/bitnami`
   - Run `helm repo update`
   - Run `kubectl create ns gluu`
-  - Pass in a custom password for the database. Here we used `Test1234#`. The admin user will be left as `root`. Notice we are installing in the `gluu` namespace. Run `helm install my-release --set auth.rootPassword=Test1234#,auth.database=jans,global.storageClass=openebs-hostpath bitnami/mysql -n gluu`
+  - Pass in a custom password for the database. Here we used `Test1234#`. The admin user will be left as `root`. Notice we are installing in the `gluu` namespace. Run `helm install my-release --set auth.rootPassword=Test1234#,auth.database=jans bitnami/mysql -n gluu`
   - Once mysql is up and running. Head to the `Apps & Marketplace` --> `Charts` and search for `Gluu`
   - Click on `Install` on the right side of the window. 
   - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window.
@@ -121,7 +121,6 @@ EOF
   - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window.
   - On the `Edit Options` tab which is the first one highlighted click on `Persistence`.
   - Change the `Gluu Persistence backend` to `ldap` and `Enable installation of OpenDJ`.
-  - Click on the next section labeled `Volumes`. Change `StorageClass provisioner` to `"openebs.io/local"`, disable `Enable StorageClass volume expansion` and change `StorageClass reclaim policy` to `delete`.
   - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
   - Click on `Install` on the bottom right of the window
 
