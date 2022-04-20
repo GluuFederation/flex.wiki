@@ -62,10 +62,12 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 7. After installing Microk8s follow [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/install-rancher-on-k8s/) to install Rancher.
 8. Add an ingress to get immediate access to the rancher UI. 
 ```
-cat << EOF > kubectl apply -f -
+cat << EOF | kubectl apply -f -
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: rancher
+  namespace: cattle-system
   annotations:
     kubernetes.io/ingress.class: nginx
     nginx.ingress.kubernetes.io/ssl-redirect: "false"
