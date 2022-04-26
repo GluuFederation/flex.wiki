@@ -5,7 +5,7 @@
 1. JDK  11
 1. Maven 3+
 1. Git
-1. Jetty server 9(https://www.eclipse.org/jetty/)
+1. Jetty server 11(https://www.eclipse.org/jetty/)
 
 
 ### Installation Steps
@@ -26,7 +26,7 @@ cd jans-config-api
 mvn clean install -Dmaven.test.skip=true
 ```
 
-3. Download [jetty server 9](https://www.eclipse.org/jetty/). 
+3. Download [jetty server 11](https://www.eclipse.org/jetty/). 
 
 4. Now copy `jans-config-api\server\target\jans-config-api.war` to webapps directory of jetty server (`$JETTY_HOME/webapps`). 
 
