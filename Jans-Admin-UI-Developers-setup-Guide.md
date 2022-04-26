@@ -37,8 +37,8 @@ Note: admin-ui-plugin-distribution.jar can be downloaded from `https://jenkins.j
 7. Create `$JETTY_HOME/custom/config/auiConfiguration.properties` with following contents.
 
 ```
-authserver.clientId=2000.973d9216-4138-4a76-b082-faf428ee7c85
-authserver.clientSecret=L97WwQQJKya8
+authserver.clientId=2000.2c4cfe55-1f1f-4c8c-a1ec-c0ed2267860a
+authserver.clientSecret=DuoKBXueKkXm
 authserver.authzBaseUrl=https://admin-ui-test.gluu.org/jans-auth/restv1/authorize
 authserver.scope=openid+profile+email+user_name
 authserver.acrValues=basic
@@ -50,8 +50,8 @@ authserver.introspectionEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1
 authserver.userInfoEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/userinfo
 authserver.endSessionEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/end_session
 
-tokenServer.clientId=2000.973d9216-4138-4a76-b082-faf428ee7c85
-tokenServer.clientSecret=L97WwQQJKya8
+tokenServer.clientId=2000.2c4cfe55-1f1f-4c8c-a1ec-c0ed2267860a
+tokenServer.clientSecret=DuoKBXueKkXm
 tokenServer.authzBaseUrl=https://admin-ui-test.gluu.org/jans-auth/restv1/authorize
 tokenServer.scope=openid+profile+email+user_name
 tokenServer.acrValues=basic
@@ -61,14 +61,6 @@ tokenServer.tokenEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/token
 tokenServer.introspectionEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/introspection
 tokenServer.userInfoEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/userinfo
 
-
-## licenseSpring details
-
-licenseSpring.apiKey=xxxx-xxxxx-xxxx-xxxxx-xxxx
-licenseSpring.productCode=xxxxxxxx
-licenseSpring.sharedKey=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-licenseSpring.managementKey=xxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-licenseSpring.enabled=false
 ```
 
 8. Create `$JETTY_HOME/webapps/jans-config-api.xml`. Set absolute path of `admin-ui-plugin-distribution.jar` in `extraClasspath` tag.
