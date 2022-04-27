@@ -82,7 +82,7 @@ tokenServer.userInfoEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/use
       </Set>
       <Set name="extractWAR">true</Set>
 
-      <Set name="extraClasspath">$JETTY_BASE/custom/libs/admin-ui-plugin-distribution.jar</Set>
+      <Set name="extraClasspath"><path_to_jetty_base_folder>/custom/libs/admin-ui-plugin-distribution.jar</Set>
 
 </Configure>
 ```
