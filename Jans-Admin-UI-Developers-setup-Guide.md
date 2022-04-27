@@ -94,7 +94,7 @@ tokenServer.userInfoEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/use
 ssh -L 1636:localhost:1636 -C -N -l root admin-ui-test.gluu.org -p 22222
 ```
 
-11. Change directory to `$JETTY_HOME` folder and start the jetty server using the below command. Check `http://localhost:8080/jans-config-api/admin-ui/oauth2/config`.
+11. Change directory to `$JETTY_BASE` folder and start the jetty server using the below command. Check `http://localhost:8080/jans-config-api/admin-ui/oauth2/config`.
 ```
 java -jar $JETTY_HOME/start.jar -Djans.base=<path_to_jetty_base_folder>/custom/config
 ```
