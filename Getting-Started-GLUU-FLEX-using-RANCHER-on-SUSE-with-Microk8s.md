@@ -41,7 +41,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 
 **Summary of steps**:
 
-1. Provision a Linux 4 CPU, 16 GB RAM, and 50GB SSD VM with ports `443` and `80` open. Save the VM IP address. For development environments, the VM can be set up using VMWare Workstation Player or VirtualBox with a desired SUSE version running inside the VM.
+1. Provision a Linux 4 CPU, 16 GB RAM, and 50GB SSD VM with ports `443` ,`80` and `5000` open. Save the VM IP address. For development environments, the VM can be set up using VMWare Workstation Player or VirtualBox with a desired SUSE version running inside the VM.
 2. Install [snap](https://snapcraft.io/docs/installing-snap-on-opensuse) on SUSE.
 3. Install [Microk8s](https://microk8s.io/docs/getting-started).
 4. Enable Microk8s services `dns`, `storage`, `registry` and `ingress`.
@@ -60,45 +60,23 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
    kubectl create secret tls secret --key tls.key --cert tls.crt -n cattle-system
    ```
 7. After installing Microk8s follow [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/install-rancher-on-k8s/) to install Rancher.
-8. Add an ingress to get immediate access to the rancher UI. 
-```
-cat << EOF | kubectl apply -f -
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: rancher
-  namespace: cattle-system
-  annotations:
-    kubernetes.io/ingress.class: public
-    nginx.ingress.kubernetes.io/ssl-redirect: "false"
-    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
-spec:
-  tls:
-    - hosts:
-        - "rancher.my.org"
-      secretName: secret
-  rules:
-    - host: "rancher.my.org"
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: rancher
-                port:
-                  number: 80
-EOF
-```
-8. Map the ip of your SUSE VM with domain `rancher.my.org` in `/etc/hosts`.
+8. We will port forward to access the rancher ui publicly
+
+   ```
+   microk8s.kubectl port-forward deployment/rancher 5000:443 -n cattle-system --address 0.0.0.0
+   ```
+   
+   Keep the port open while you navigate through the UI in the next steps. Once you are finished you can hit `CTRL + C` and that will close access to the UI.
+
+9. Map the ip of your SUSE VM with domain `rancher.my.org` in `/etc/hosts`.
    ```
    .....
    3.65.27.95 rancher.my.org
    ```
-9. Open https://rancher.my.org in a browser and log in with the username `admin` and the password from the previous step. If you are logging into Rancher for the first time, you'll need to enter just the password, and on the next step, Rancher will ask you to reset your current password.
-10. Next you'll see the Rancher home page with a list of existing clusters. By default, the name of the newly created cluster would be `local`. Click on the cluster name to go to the dashboard.
-11. From the top-left menu expand `Apps & Marketplace` and click `charts`.
-12. [OPTIONAL IF USING SQL] To install a quick setup with `MySQl` as the backend you need to either provide the connection parameters to a fresh setup or follow the below instructions for a test setup :
+10. Open https://rancher.my.org in a browser and log in with the username `admin` and the password from the previous step. If you are logging into Rancher for the first time, you'll need to enter just the password, and on the next step, Rancher will ask you to reset your current password.
+11. Next you'll see the Rancher home page with a list of existing clusters. By default, the name of the newly created cluster would be `local`. Click on the cluster name to go to the dashboard.
+12. From the top-left menu expand `Apps & Marketplace` and click `charts`.
+13. [OPTIONAL IF USING SQL] To install a quick setup with `MySQl` as the backend you need to either provide the connection parameters to a fresh setup or follow the below instructions for a test setup :
 
   - Since Rancher UI currently doesn't have a `MySQL` chart. Hence, we will install it manually.
   - Open a kubectl shell from the top right navigationl menue `>_`. 
@@ -115,7 +93,7 @@ EOF
   - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
   - Click on `Install` on the bottom right of the window
 
-13. [OPTIONAL IF USING OPENDJ INSTEAD OF MYSQL]:
+14. [OPTIONAL IF USING OPENDJ INSTEAD OF MYSQL]:
   - Head to the `Apps & Marketplace` --> `Charts` and search for `Gluu`
   - Click on `Install` on the right side of the window. 
   - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window.
@@ -124,7 +102,13 @@ EOF
   - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
   - Click on `Install` on the bottom right of the window
 
-14. In order to access the setup from a browser or another VM the ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu.
+15. In order to access the setup from a browser or another VM the ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu. Make sure to remove the previous mapping done for your rancher ui access. 
+   ```
+   .....
+   #3.65.27.95 rancher.my.org
+   3.65.27.95 demoexample.gluu.org
+   ```
+
 
 <!--- [Demonstrate a key functionality (include console commands or focused screenshots).  Be detailed enough for reader to follow the steps.] -->
 
