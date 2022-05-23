@@ -87,7 +87,7 @@ tokenServer.userInfoEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/use
 </Configure>
 ```
 
-9. Download `/etc/jans/conf/jans.properties`, `/etc/jans/conf/jans-ldap.properties`, `/etc/jans/conf/salt` and `/etc/certs/opendj.pkcs12` from `admin-ui-test.gluu.org` server to `$JETTY_BASE/custom/config/conf` folder locally. Set `ssl.trustStoreFile=<path_to_jetty_base_folder>/custom/config/conf/opendj.pkcs12` value of `$JETTY_BASE/custom/config/conf/jans-ldap.properties`.
+9. Download `/etc/jans/conf/jans.properties`, `/etc/jans/conf/jans-ldap.properties`, `/etc/jans/conf/salt` and `/etc/certs/opendj.p12` from `admin-ui-test.gluu.org` server to `$JETTY_BASE/custom/config/conf` folder locally. Set `ssl.trustStoreFile=<path_to_jetty_base_folder>/custom/config/conf/opendj.pkcs12` value of `$JETTY_BASE/custom/config/conf/jans-ldap.properties`.
 
 10. Tunnel `admin-ui-test.gluu.org` database. 
 ```
