@@ -18,6 +18,10 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 <!--- [Provide an overview of the minimum viable architecture with hints or guidance for upscaling to fully-supported, enterprise deployment.  Include relevant images.] -->
 
+# Technical overview  
+
+![gluu-flex-arch-diagram](https://user-images.githubusercontent.com/47318409/174594448-305a34dd-fa25-489c-822b-faf61f2b2433.svg)
+
 ## Prerequisites for Installation 
 
 - Rancher already setup and a cluster provisioned. Follow [this link](https://rancher.com/docs/rancher/v2.6/en/installation/install-rancher-on-k8s/) to install rancher 
@@ -62,7 +66,7 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 6. NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the rancher UI -> Apps -> Search for the gluu chart -> Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
 
-### Accessing the Setup.
+### Connection to the Setup.
 
 The different gluu flex components like `casa`, `admin ui`, `scim`, `auth server`, etc can be viewed by navigating through the Rancher UI. Go to workloads and see the running pods, Go under service discovery and checkout the ingresses and services. All should be in a healthy and running state. 
 
