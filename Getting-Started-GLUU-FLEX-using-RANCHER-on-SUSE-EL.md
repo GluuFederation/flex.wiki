@@ -22,7 +22,10 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 <!--- [Provide an overview of the minimum viable architecture with hints or guidance for upscaling to fully-supported, enterprise deployment.  Include relevant images.] -->
 
-# Technical overview  
+# Technical overview
+
+![gluu-flex-arch-diagram](https://user-images.githubusercontent.com/47318409/174594448-305a34dd-fa25-489c-822b-faf61f2b2433.svg)
+ 
 
 <!--- [Be sure to clearly state prerequisites for this guide.  Reference other documents to provide guidance where possible.  Include any special consideration notes.] -->
 
