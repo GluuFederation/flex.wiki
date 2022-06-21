@@ -62,7 +62,7 @@ For this quick start we will use a [single node Kubernetes install in docker wit
 10. [OPTIONAL; IF USING SQL] To install a quick setup with `MySQl` as the backend, you need to either provide the connection parameters to a fresh setup or follow the below instructions for a test setup :
 
     - Since Rancher UI currently doesn't have a `MySQL` chart. Hence, we will install it manually.
-    - Open a kubectl shell from the top right navigationl menue `>_`. 
+    - Open a kubectl shell from the top right navigation menu `>_`. 
     - Run `helm repo add bitnami https://charts.bitnami.com/bitnami`
     - Run `helm repo update`
     - Run `kubectl create ns gluu`
