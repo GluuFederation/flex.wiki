@@ -1,6 +1,6 @@
 <!--- [Give the motivation for the guide, its scope, and its intended audience.] -->
 
-# Introduction 
+## Introduction 
 
 Gluu Flex is designed to support cloud-native deployments and it is a self-hosted software stack to enable your organization to build a world class digital identity platform to authenticate both people and software. 
 
@@ -22,17 +22,17 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 <!--- [Provide an overview of the minimum viable architecture with hints or guidance for upscaling to fully-supported, enterprise deployment.  Include relevant images.] -->
 
-# Technical overview
+## Technical overview
 
 ![gluu-flex-arch-diagram](https://user-images.githubusercontent.com/47318409/174594448-305a34dd-fa25-489c-822b-faf61f2b2433.svg)
  
 <!--- [Be sure to clearly state prerequisites for this guide.  Reference other documents to provide guidance where possible.  Include any special consideration notes.] -->
 
-# Prerequisites 
+## Prerequisites 
 
 <!--- [Provide step-by-step guide (provide console commands or focused screenshots) to installing the components of this solution, assuming the prerequisites are in place.  If it helps clarity, subdivide into sections for each component.] -->
 
-# Installation 
+## Installation 
 
 ## Rancher Marketplace
 
@@ -87,9 +87,9 @@ For this quick start we will use a [single node Kubernetes install in docker wit
     - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
     - Click on `Install` on the bottom right of the window
 
-12. NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the rancher UI -> Apps -> Search for the gluu chart -> Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
+12. NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the rancher UI -> Apps -> Installed Apps -> gluu -> Click on the 3 dots on the right, Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
 
-### Connection to the Setup.
+### Connecting to the Setup.
 
 The running deployment and services of different gluu flex components like `casa`, `admin ui`, `scim`, `auth server`, etc can be viewed by navigating through the Rancher UI. Go to workloads and see the running pods, Go under service discovery and checkout the ingresses and services. All should be in a healthy and running state. 
 
