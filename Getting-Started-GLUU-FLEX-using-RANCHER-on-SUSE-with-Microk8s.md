@@ -1,6 +1,6 @@
 <!--- [Give the motivation for the guide, its scope, and its intended audience.] -->
 
-# Introduction 
+## Introduction 
 
 Gluu Flex is designed to support cloud-native deployments and it is a self-hosted software stack to enable your organization to build a world class digital identity platform to authenticate both people and software. 
 
