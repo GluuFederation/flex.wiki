@@ -6,19 +6,19 @@ Gluu Flex is designed to support cloud-native deployments and it is a self-hoste
 
 With Helm charts available out of the box, Gluu Flex can handle the most demanding requirements for concurrency. Thanks to cloud native auto-scaling and zero downtime updates, you can build a robust, multi-datacenter topology. You can take advantage of new cloud databases like Amazon Aurora and Google Spanner. 
 
-This guide focuses on setting-up (installation and configuration) of the Gluu Flex using Rancher on Suse (Linux in general).  This guide also covers details on securing a web application using Gluu Flex. To secure a web application, this guide uses the mod_auth_openidc Apache module to add Relying Party (RP) functionality to existing Apache reverse proxy. RP implements authentication flows from OpenID Connect specification.   
+This guide focuses on setting up (installation and configuration) of the Gluu Flex using Rancher on Suse (Linux in general).  
 
 ## Motivation 
 
-The motivation behind this guide is to prepare detailed instructions for easy setup and understanding Gluu Flex. Following these instructions will quickly set up the environment and use it to secure a web application. 
+The motivation behind this guide is to prepare detailed instructions for easy setup and understanding Gluu Flex. 
 
 ## Scope 
 
-This guide will cover the Gluu Flex installation using Rancher and demonstrate using it for securing a web application. 
+This guide will cover the Gluu Flex installation using Rancher.
 
 ## Audience 
 
-This guide is intended as a quick start guide for the new users, it will help with easy setup and configuration of Gluu Flex using Rancher. This guide also covers securing a web application by using Gluu Flex which is an OpenID Connect Provider (OP). 
+This guide is intended as a quick start guide for the new users, it will help with easy setup and configuration of Gluu Flex using Rancher. 
 
 <!--- [Provide an overview of the minimum viable architecture with hints or guidance for upscaling to fully-supported, enterprise deployment.  Include relevant images.] -->
 
@@ -111,4 +111,4 @@ The running deployment and services of different gluu flex components like `casa
 
 Kindly note that you can also access those endpoints via curl command. 
 
-16. Even though it's tedious, you can do the same for every ingress of each component that you want to access publicly from the browser. 
+16. You can do the same for every ingress of each component that you want to access publicly from the browser. 
