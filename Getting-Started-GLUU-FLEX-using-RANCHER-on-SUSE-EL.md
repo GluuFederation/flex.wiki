@@ -32,34 +32,15 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 <!--- [Provide step-by-step guide (provide console commands or focused screenshots) to installing the components of this solution, assuming the prerequisites are in place.  If it helps clarity, subdivide into sections for each component.] -->
 
+- Rancher already setup and a cluster provisioned. For this quick start we will use a [single node Kubernetes install in docker with a self-signed certificate](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/single-node-docker/).
+- Ingress controller installed on cluster using `nginx-ingress-controller` chart from Marketplace with option `NodePort` selected for the `Service`
+- `OpenEBS` chart installed
+
 ## Installation 
-
-## Rancher Marketplace
-
-For this quick start we will use a [single node Kubernetes install in docker with a self-signed certificate](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/single-node-docker/). 
-
-> For a more generic setup, you may use Rancher UI to deploy the setup. For more options please follow this [link](https://rancher.com/docs/rancher/v2.6/en/installation/). 
-
 
 **Summary of steps**:
 
-1. Provision a Linux 4 CPU, 16 GB RAM, and 50GB SSD VM with ports `443` and `80` open. Save the VM IP address. For development environments, the VM can be set up using VMWare Workstation Player or VirtualBox with a desired SUSE version running inside the VM.
-2. Install Docker by by following appropriate instructions given in this [link](https://docs.docker.com/engine/install/).
-3. After Docker Install, execute the following
-    ```bash
-    docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:latest
-    ```
-    The final line of the returned text is the `container-id`, which you'll need for the next step.
-4. After a few moments, Execute the following command to get the [boostrap password] (https://rancher.com/docs/rancher/v2.6/en/installation/resources/bootstrap-password/#specifying-the-bootstrap-password-in-docker-installs) required for login.
-    ```bash
-    docker logs  <container-id>  2>&1 | grep "Bootstrap Password:"
-    ```
-5. Open this URL`https://<VM-IP-ADDRESS-FROM-FIRST-STEP>` in a browser and log in with the username `admin` and the password from the previous step. If you are logging into Rancher for the first time, you'll need to enter just the password, and on the next step, Rancher will ask you to reset your current password.
-6. Next you'll see the Rancher home page with a list of existing clusters. By default, the name of the newly created cluster would be `local`. Click on the cluster name to go to the dashboard.
-7. From the top-left menu expand `Apps & Marketplace` and click `charts`.
-8. Search  and install the nginx-ingress-controller chart. In the option select `NodePort` instead of `Loadbalancer` for the `Service`
-9.  Search and install the OpenEBS chart.
-10. [OPTIONAL; IF USING SQL] To install a quick setup with `MySQl` as the backend, you need to either provide the connection parameters to a fresh setup or follow the below instructions for a test setup :
+1. [OPTIONAL; IF USING SQL] To install a quick setup with `MySQl` as the backend, you need to either provide the connection parameters to a fresh setup or follow the below instructions for a test setup :
 
     - Since Rancher UI currently doesn't have a `MySQL` chart. Hence, we will install it manually.
     - Open a kubectl shell from the top right navigation menu `>_`. 
@@ -77,7 +58,7 @@ For this quick start we will use a [single node Kubernetes install in docker wit
     - You may also customize the settings for the Flex installation like. Specifically `Optional Services` from where you can enable different services like ClientApi and Jackrabbit.
     - Click on `Install` on the bottom right of the window
 
-11. [OPTIONAL; IF USING OPENDJ]:
+2. [OPTIONAL; IF USING OPENDJ]:
     - Head to the `Apps & Marketplace` --> `Charts` and search for `Gluu`
     - Click on `Install` on the right side of the window. 
     - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window. Note that to install the app into a new namespace enter it's name in the Namespace field and select it.
@@ -87,13 +68,13 @@ For this quick start we will use a [single node Kubernetes install in docker wit
     - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
     - Click on `Install` on the bottom right of the window
 
-12. NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the rancher UI -> Apps -> Installed Apps -> gluu -> Click on the 3 dots on the right, Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
+3. NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the rancher UI -> Apps -> Installed Apps -> gluu -> Click on the 3 dots on the right, Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
 
 ## Connecting to the Setup.
 
 The running deployment and services of different gluu flex components like `casa`, `admin ui`, `scim`, `auth server`, etc can be viewed by navigating through the Rancher UI. Go to workloads and see the running pods, Go under service discovery and checkout the ingresses and services. All should be in a healthy and running state. 
 
-13. In order to access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` E.g For the specific component you want to access publicly in the browser;
+4. In order to access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` E.g For the specific component you want to access publicly in the browser;
     - Navigate to through the rancher UI to `Service Discovery` -> `Ingresses`
     - Choose the name of the ingress for a component that points to a certain target / url e.g `gluu-nginx-ingress-fido2-configuration` for fido 
     - Click on the three dots in the top right corner 
@@ -101,14 +82,14 @@ The running deployment and services of different gluu flex components like `casa
     - On line 6, change the `kubernetes.io/ingress.class` annotation value from `nginx` to `public`
     - Click `Save`.
 
-14. The ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org, 
+5. The ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org, 
 
     ```3.65.27.95 demoexample.gluu.org```
 
-15. Go to the browser and try accessing some gluu flex endpoints like `https://demoexample.gluu.org/.well-known/fido2-configuration` that we worked with in this example. You should get a similar response like the one below;
+6. Go to the browser and try accessing some gluu flex endpoints like `https://demoexample.gluu.org/.well-known/fido2-configuration` that we worked with in this example. You should get a similar response like the one below;
 
 ```{"version":"1.1","issuer":"https://demoexample.gluu.org","attestation":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/attestation","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/result"},"assertion":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/assertion","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/result"}}```
 
 Kindly note that you can also access those endpoints via curl command. 
 
-16. You can do the same for every ingress of each component that you want to access publicly from the browser. 
+7. You can do the same for every ingress of each component that you want to access publicly from the browser. 
