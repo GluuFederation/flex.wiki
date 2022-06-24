@@ -42,7 +42,7 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 1. [OPTIONAL; IF USING SQL]:
 
-To install a quick setup with `MySQl` as the backend, you need to either provide the connection parameters of a fresh setup or follow the below instructions for a test setup :
+    To install a quick setup with `MySQl` as the backend, you need to either provide the connection parameters of a fresh setup or follow the below instructions for a test setup :
 
     - Since SUSE Rancher currently doesn't have a `MySQL` chart. Hence, we will install it manually.
     - Open a kubectl shell from the top right navigation menu `>_`. 
