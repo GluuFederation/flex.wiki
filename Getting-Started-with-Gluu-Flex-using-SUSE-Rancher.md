@@ -33,7 +33,7 @@ This guide is intended as a quick start guide for the new users, it will help wi
 <!--- [Provide step-by-step guide (provide console commands or focused screenshots) to installing the components of this solution, assuming the prerequisites are in place.  If it helps clarity, subdivide into sections for each component.] -->
 
 - SUSE Rancher already setup and a cluster provisioned. For this quick start we will use a [single node Kubernetes install in docker with a self-signed certificate](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/single-node-docker/).
-- Ingress controller installed on cluster using `nginx-ingress-controller` chart from Marketplace with option `NodePort` selected for the `Service`
+- Ingress controller installed on cluster using `nginx ingress controller` chart from Marketplace with option `NodePort` selected for the `Service`
 - `OpenEBS` chart installed
 
 ## Installation 
@@ -74,7 +74,7 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 The running deployment and services of different Gluu Flex components like `casa`, `admin ui`, `scim`, `auth server`, etc can be viewed by navigating through the SUSE Rancher. Go to workloads and see the running pods, Go under service discovery and checkout the ingresses and services. All should be in a healthy and running state. 
 
-4. In order to access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` E.g For the specific component you want to access publicly in the browser;
+4. In order to access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` e.g., for the specific component you want to access publicly in the browser;
     - Navigate to through the SUSE Rancher UI to `Service Discovery` -> `Ingresses`
     - Choose the name of the ingress for a component that points to a certain target / url e.g `gluu-nginx-ingress-fido2-configuration` for fido 
     - Click on the three dots in the top right corner 
