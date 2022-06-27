@@ -43,8 +43,8 @@ Note: admin-ui-plugin-distribution.jar can be downloaded from `https://jenkins.j
 7. Create `$JETTY_BASE/custom/config/auiConfiguration.properties` with following contents.
 
 ```
-authserver.clientId=2000.2c4cfe55-1f1f-4c8c-a1ec-c0ed2267860a
-authserver.clientSecret=DuoKBXueKkXm
+authserver.clientId=2000.6da7face-b696-4016-af17-422381c3fc2e
+authserver.clientSecret=A8TSkhKGjxox
 authserver.authzBaseUrl=https://admin-ui-test.gluu.org/jans-auth/restv1/authorize
 authserver.scope=openid+profile+email+user_name
 authserver.acrValues=basic
@@ -56,8 +56,8 @@ authserver.introspectionEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1
 authserver.userInfoEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/userinfo
 authserver.endSessionEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/end_session
 
-tokenServer.clientId=2000.2c4cfe55-1f1f-4c8c-a1ec-c0ed2267860a
-tokenServer.clientSecret=DuoKBXueKkXm
+tokenServer.clientId=2000.6da7face-b696-4016-af17-422381c3fc2e
+tokenServer.clientSecret=A8TSkhKGjxox
 tokenServer.authzBaseUrl=https://admin-ui-test.gluu.org/jans-auth/restv1/authorize
 tokenServer.scope=openid+profile+email+user_name
 tokenServer.acrValues=basic
