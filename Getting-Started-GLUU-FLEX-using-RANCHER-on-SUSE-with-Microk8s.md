@@ -24,7 +24,8 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 ## Technical overview  
 
-![gluu-flex-arch-diagram](https://user-images.githubusercontent.com/47318409/174594448-305a34dd-fa25-489c-822b-faf61f2b2433.svg)
+![gluu-flex-arch](https://user-images.githubusercontent.com/47318409/175854297-f6e191a8-41f7-43fd-a906-e2066b39559a.png)
+
 
 <!--- [Be sure to clearly state prerequisites for this guide.  Reference other documents to provide guidance where possible.  Include any special consideration notes.] -->
 
