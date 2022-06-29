@@ -38,9 +38,9 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 <!--- [Provide step-by-step guide (provide console commands or focused screenshots) to installing the components of this solution, assuming the prerequisites are in place.  If it helps clarity, subdivide into sections for each component.] -->
 
-- SUSE Rancher already setup and a cluster provisioned. For this quick start we will use a [single node Kubernetes install in docker with a self-signed certificate](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/single-node-docker/).
-- Ingress controller installed on cluster using `nginx ingress controller` chart from Marketplace with option `NodePort` selected for the `Service`
-- `OpenEBS` chart installed
+- SUSE Rancher already setup and a [cluster provisioned](https://rancher.com/docs/rancher/v2.6/en/cluster-provisioning/). Instructions would work for single node or multi node clusters. For simplicity, this guide uses a [single node Kubernetes install in docker with a self-signed certificate](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/single-node-docker/).
+- Ingress controller installed on cluster. This guide uses [nginx ingress controller](https://github.com/rancher/partner-charts/tree/main-source/charts/nginx-ingress/nginx-ingress/0.13.0) chart from Marketplace with option `NodePort` selected for the `Service`
+- [OpenEBS](https://github.com/rancher/partner-charts/tree/main-source/charts/openebs/openebs/3.0.0) chart installed
 
 ## Installation 
 
