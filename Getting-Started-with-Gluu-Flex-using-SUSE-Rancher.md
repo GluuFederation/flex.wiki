@@ -146,7 +146,7 @@ The proxy integrates with multiple external services like `Keycloak`, `Github`, 
 
 SUSE Rancher supports integration with Keycloak using both the OpenID Connect (OIDC) protocol and the SAML protocol. Both implementations are functionally equivalent.
 
-#### Configuring Keycloak (SAML)
+### Configuring Keycloak (SAML)
 
 Prerequisites
 
@@ -198,7 +198,7 @@ All other settings ON/OFF | OFF
 
 5. To get the IDP metadata, head over to `Configure` -> `Realm Settings` -> `General` -> `Endpoints` -> `SAML 2.0 Identity Provider Metadata` and verify the IDP metadata contains the required attributes to identify a user.
 
-#### Configuring Keycloak in Rancher
+### Configuring Keycloak in Rancher
 
 1. Go to the SUSE Rancher UI
 2. In the top left corner, click `Users & Authentication`
