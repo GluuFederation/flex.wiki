@@ -100,4 +100,114 @@ The running deployment and services of different Gluu Flex components like `casa
 
 Kindly note that you can also access those endpoints via curl command. 
 
-7. You can do the same for every ingress of each component that you want to access publicly from the browser. 
+7. You can do the same for every ingress of each component that you want to access publicly from the browser.
+
+
+## Server Configuration with the Jans-cli.
+
+
+jans-cli is a Command Line Interface for Gluu Configuration. It also has menu-driven interface that makes it easier to understand how to use Gluu Server through the Interactive Mode.
+
+The cli can be installed either locally or it can also be deployed on a server.
+
+1. Download [jans-cli.pyz](https://github.com/JanssenProject/jans-cli/releases). This package can be built [manually](https://github.com/JanssenProject/jans/tree/main/jans-cli#build-jans-clipyz-manually)
+
+2. Get a client and its associated password (jans role based client). Here, we will use the client id and secret created for the setup. In the SUSE rancher UI, open a kubectl shell from the top right navigation menu `>_` and run the following commands
+
+    ```TESTCLIENT=$(kubectl get cm cn -o json -n gluu | grep '"role_based_client_id":' | sed -e 's#.*:\(\)#\1#' | tr -d '"' | tr -d "," | tr -d '[:space:]')```
+
+    ```TESTCLIENTSECRET=$(kubectl get secret cn -o json -n gluu | grep '"role_based_client_pw":' | sed -e 's#.*:\(\)#\1#' | tr -d '"' | tr -d "," | tr -d '[:space:]' | base64 -d)```
+
+    To see other configmaps and secrets created during the setup, run `kubectl get cm cn -o json -n gluu` and `kubectl get secret cn -o json -n gluu`. What we do above is grep for the 2 `role based client id` and `role based client password` values that we need.
+
+3. In the same open kubectl shell, Print and save the values of the test client and test client secret
+
+    ```echo $TESTCLIENT```
+
+    ```echo $TESTCLIENTSECRET```
+
+4. To run this atep, make sure the fqdn that you use is reachable. Map the vm IP to the domain (demoexample.gluu.org) in `/etc/hosts`. From where you installed it, run the `jans-cli` and try it out
+
+    ```./config-cli.pyz``` 
+
+    Note that the config values are stored in `$Home/.config/jans-cli.ini`. You can edit that file directly to fill in the values, or you can provide them with the command as shown below.
+
+    ```python3 config-cli.pyz --host demoexample.gluu.org --client-id TESTCLIENT_VALUE --client_secret TESTCLIENTSECRET_VALUE```
+
+    You will get a menu with a list from which you can choose any options by selecting its number. For example, number 2, to get Default Authentication Method.
+
+5. Please, follow this [link](https://github.com/JanssenProject/jans/blob/main/docs/user/using-jans-cli) to read the jans-cli docs for a better understanding of the Janssen Command-Line functionalities.
+   
+
+## External Authentication Service for Rancher.
+
+
+Using Rancher authentication proxy feature, you can attain centralised user authentication. With this configuration, you can easily authenticate your users and have their requests hit gluu flex.
+
+The proxy integrates with multiple external services like `Keycloak`, `Github`, `OpenLDAP`, `FreeIPA`, `PingIdentity`, `Okta`, `Google OAuth`, `Shibboleth etc`. However in this guide we shall be looking at `Keycloak Identity Provider (Idp)`
+
+SUSE Rancher supports integration with Keycloak using both the OpenID Connect (OIDC) protocol and the SAML protocol. Both implementations are functionally equivalent.
+
+### Configuring Keycloak (SAML)
+
+Prerequisites
+
+1. You must have a [Keycloak IdP Server](https://www.keycloak.org/docs/latest/server_installation/) configured. You could follow this [link](https://www.keycloak.org/docs/11.0/getting_started/) for more summarised steps to install a sample keycloak instance.
+
+2. Create a new SAML client in the keycloak dashboard. Most important settings 
+
+Sign Documents | ON
+-- | --
+
+
+
+
+Sign Assertions | ON
+-- | --
+
+
+
+
+Client ID | https://rancher.gluu.org/v1-saml/keycloak/saml/metadata
+-- | --
+
+
+
+
+Client Name | rancher
+-- | --
+
+
+
+Client Protocol | SAML
+-- | --
+
+
+
+
+Valid Redirect URI | https://rancher.gluu.org/v1-saml/keycloak/saml/acs
+-- | --
+
+
+
+
+All other settings ON/OFF | OFF
+-- | --
+
+3. Click on the new SAML client and go ahead to create mappers to expose the users field. Navigate to `clients` -> `Mappers` -> `Builtin Protocol Mappers`. Check the boxes and click `Add selected`
+
+4. Next, create a new `Group list` mapper to link a user's groups to the member attribute. Navigate to `clients` -> `Mappers` -> `Create Protocol Mappers`. Set `SAML Attribute NameFormat` -> `Basic`. Set `Single Group Attribute` and `Full group path` to `ON`. Finally click `Save`
+
+5. To get the IDP metadata, head over to `Configure` -> `Realm Settings` -> `General` -> `Endpoints` -> `SAML 2.0 Identity Provider Metadata` and verify the IDP metadata contains the required attributes to identify a user.
+
+### Configuring Keycloak in Rancher
+
+1. Go to the SUSE Rancher UI
+2. In the top left corner, click `Users & Authentication`
+3. Choose `Auth Provider` in the left navigation menu 
+4. Select Keycloak with a blue (SAML) badge.
+5. Complete the Configure Keycloak Account form. For help with filling the form, see the [configuration reference](https://rancher.com/docs/rancher/v2.6/en/admin-settings/authentication/keycloak-saml/#configuration-reference).
+6. Click Enable after you complete the Configure a Keycloak Account form
+7. Rancher redirects you to the IdP login page. Enter credentials that authenticate with Keycloak IdP to validate your Rancher Keycloak configuration.
+8. Note that the user you authenticate will be associated as an alternate way to login to the Rancher user you are currently logged in as `admin`. 
+All the global permissions, project, and cluster role bindings of this Rancher user will also apply to the Keycloak use
