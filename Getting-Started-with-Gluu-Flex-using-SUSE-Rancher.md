@@ -105,7 +105,6 @@ Kindly note that you can also access those endpoints via curl command.
 
 ## Server Configuration with the Jans-cli.
 
-
 jans-cli is a Command Line Interface for Gluu Configuration. It also has menu-driven interface that makes it easier to understand how to use Gluu Server through the Interactive Mode.
 
 The cli can be installed either locally or it can also be deployed on a server.
@@ -126,7 +125,7 @@ The cli can be installed either locally or it can also be deployed on a server.
 
     ```echo $TESTCLIENTSECRET```
 
-4. To run this atep, make sure the fqdn that you use is reachable. Map the vm IP to the domain (demoexample.gluu.org) in `/etc/hosts`. From where you installed it, run the `jans-cli` and try it out
+4. To run this step, make sure the fqdn that you used in the setup is reachable. For our case, we'll map the vm IP to the domain (demoexample.gluu.org) in `/etc/hosts`. From where you installed it, run the `jans-cli` and try it out
 
     ```./config-cli.pyz``` 
 
@@ -140,7 +139,6 @@ The cli can be installed either locally or it can also be deployed on a server.
    
 
 ## External Authentication Service for Rancher.
-
 
 Using Rancher authentication proxy feature, you can attain centralised user authentication. With this configuration, you can easily authenticate your users and have their requests hit gluu flex.
 
