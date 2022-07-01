@@ -46,7 +46,7 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 **Summary of steps**:
 
-1. [OPTIONAL; IF USING SQL]:
+1. USING MYSQL:
 
     To install a quick setup with `MySQl` as the backend, you need to either provide the connection parameters of a fresh setup or follow the below instructions for a test setup :
 
@@ -66,23 +66,13 @@ This guide is intended as a quick start guide for the new users, it will help wi
     - You may also customize the settings for the Flex installation like. Specifically `Optional Services` from where you can enable different services like ClientApi and Jackrabbit.
     - Click on `Install` on the bottom right of the window
 
-2. [OPTIONAL; IF USING OPENDJ]:
-    - Head to the `Apps & Marketplace` --> `Charts` and search for `Gluu`
-    - Click on `Install` on the right side of the window. 
-    - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window. Note that to install the app into a new namespace enter it's name in the Namespace field and select it.
-    - On the `Edit Options` tab which is the first one highlighted click on `Persistence`.
-    - Change the `Gluu Persistence backend` to `ldap` and `Enable installation of OpenDJ`.
-    - Enable Casa and the Admin UI. Navigate to Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes.
-    - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
-    - Click on `Install` on the bottom right of the window
-
-3. NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the SUSE Rancher Dashboard -> Apps -> Installed Apps -> gluu -> Click on the 3 dots on the right, Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
+2. NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the SUSE Rancher Dashboard -> Apps -> Installed Apps -> gluu -> Click on the 3 dots on the right, Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
 
 ## Connecting to the Setup.
 
 The running deployment and services of different Gluu Flex components like `casa`, `admin ui`, `scim`, `auth server`, etc can be viewed by navigating through the SUSE Rancher. Go to workloads and see the running pods, Go under service discovery and checkout the ingresses and services. All should be in a healthy and running state. 
 
-4. In order to access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` e.g., for the specific component you want to access publicly in the browser;
+3. In order to access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` e.g., for the specific component you want to access publicly in the browser;
     - Navigate to through the SUSE Rancher UI to `Service Discovery` -> `Ingresses`
     - Choose the name of the ingress for a component that points to a certain target / url e.g `gluu-nginx-ingress-fido2-configuration` for fido 
     - Click on the three dots in the top right corner 
@@ -90,17 +80,17 @@ The running deployment and services of different Gluu Flex components like `casa
     - On line 6, change the `kubernetes.io/ingress.class` annotation value from `nginx` to `public`
     - Click `Save`.
 
-5. The ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org, 
+4. The ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org, 
 
     ```3.65.27.95 demoexample.gluu.org```
 
-6. Go to the browser and try accessing some Gluu Flex endpoints like `https://demoexample.gluu.org/.well-known/fido2-configuration` that we worked with in this example. You should get a similar response like the one below;
+5. Go to the browser and try accessing some Gluu Flex endpoints like `https://demoexample.gluu.org/.well-known/fido2-configuration` that we worked with in this example. You should get a similar response like the one below;
 
 ```{"version":"1.1","issuer":"https://demoexample.gluu.org","attestation":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/attestation","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/result"},"assertion":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/assertion","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/result"}}```
 
 Kindly note that you can also access those endpoints via curl command. 
 
-7. You can do the same for every ingress of each component that you want to access publicly from the browser.
+6. You can do the same for every ingress of each component that you want to access publicly from the browser.
 
 
 ## Server Configuration with the Jans-cli.
