@@ -24,7 +24,11 @@ The key services of Flex include:
 
 ## Scope 
 
-In this Quickstart Guide, we’ll deploy Flex, add some users, and enable two-factor authentication.  Authentication is not useful unless it protects something. So in this Quickstart, we’ll show how to protect the Rancher UI with Flex. And finally, we’ll show how to protect content on an Apache web server.
+In this Quickstart Guide, we’ll; 
+1. deploy Flex and add some users
+2. Enable two-factor authentication.
+3. Authentication is not useful unless it protects something. So in this Quickstart, we’ll show how to protect the Rancher UI with Flex
+4. And finally, we’ll show how to protect content on an Apache web server.
 
 ## Audience 
 
