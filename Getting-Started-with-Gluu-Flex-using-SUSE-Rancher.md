@@ -2,23 +2,33 @@
 
 ## Introduction 
 
-Gluu Flex is designed to support cloud-native deployments and it is a self-hosted software stack to enable your organization to build a world class digital identity platform to authenticate both people and software. 
+Gluu Flex (“Flex”) is a cloud native digital identity platform which enables organisations to authenticate and authorize people and software through the use of open standards like OpenID Connect, OAuth and FIDO. 
 
-With Helm charts available out of the box, Gluu Flex can handle the most demanding requirements for concurrency. Thanks to cloud native auto-scaling and zero downtime updates, you can build a robust, multi-datacenter topology. You can take advantage of new cloud databases like Amazon Aurora and Google Spanner. 
+It is a downstream commercial distribution of the Linux Foundation Janssen Project software, plus two tools from Gluu: a web administration tool and a self-service web portal.
 
-This guide focuses on the installation and configuration of the Gluu Flex using SUSE Rancher.  
+Rancher’s helm-based deployment approach simplifies the deployment and configuration of Flex, enabling organisations to take advantage of Flex’s modular design to improve their security posture while simultaneously enabling just-in-time auto-scaling.
 
-## Motivation 
+The key services of Flex include:
 
-The motivation behind this guide is to prepare detailed instructions for easy setup and understanding Gluu Flex. 
+- **Jans Auth Server**:  OAuth Authorization Server and OpenID Connect Provider APIs for person and software authentication.
+ 
+- **Jans Fido**: API for enrolment and authentication with physical tokens (USB or Bluetooth), platform authenticators or passkeys.
+ 
+- **Jans SCIM**: API for user management.
+
+- **Jans Config API**: Configures all Janssen.
+
+- **Gluu Casa**: Self-service web portal which enables people to manage their credentials.
+
+- **Gluu Admin UI**: Web admin tool.  
 
 ## Scope 
 
-This guide will cover the Gluu Flex installation using SUSE Rancher.
+In this Quickstart Guide, we’ll deploy Flex, add some users, and enable two-factor authentication.  Authentication is not useful unless it protects something. So in this Quickstart, we’ll show how to protect the Rancher UI with Flex. And finally, we’ll show how to protect content on an Apache web server.
 
 ## Audience 
 
-This guide is intended as a quick start guide for the new users, it will help with easy setup and configuration of Gluu Flex using SUSE Rancher. 
+This document is intended for DevOps engineers, site reliability engineers (SREs), platform engineers, software engineers, and developers who are responsible for managing and running stateful workloads in Kubernetes clusters. 
 
 <!--- [Provide an overview of the minimum viable architecture with hints or guidance for upscaling to fully-supported, enterprise deployment.  Include relevant images.] -->
 
@@ -30,23 +40,42 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 ![gluu-flex-building-blocks](https://user-images.githubusercontent.com/47318409/175858209-9bb04bff-4943-4a93-8e3e-ff5c6e059a5a.png)
 
+In addition to the core services listed in the Introduction above, the Rancher deployment includes the following components:
 
- 
+- **MySQL**:
+- **Nginx**:
+- **Key Rotation**:
+- **Cert Manager**:
+- **Configuration job**:
+- **ConfigMap**: 
+- **Secrets store**:
+- **Persistence job**:
+
 <!--- [Be sure to clearly state prerequisites for this guide.  Reference other documents to provide guidance where possible.  Include any special consideration notes.] -->
 
 ## Prerequisites 
 
 <!--- [Provide step-by-step guide (provide console commands or focused screenshots) to installing the components of this solution, assuming the prerequisites are in place.  If it helps clarity, subdivide into sections for each component.] -->
 
-- SUSE Rancher already setup and a [cluster provisioned](https://rancher.com/docs/rancher/v2.6/en/cluster-provisioning/). Instructions would work for single node or multi node clusters. For simplicity, this guide uses a [single node Kubernetes install in docker with a self-signed certificate](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/single-node-docker/).
-- Ingress controller installed on cluster. This guide uses [nginx ingress controller](https://github.com/rancher/partner-charts/tree/main-source/charts/nginx-ingress/nginx-ingress/0.13.0) chart from Marketplace with option `NodePort` selected for the `Service`
-- [OpenEBS](https://github.com/rancher/partner-charts/tree/main-source/charts/openebs/openebs/3.0.0) chart installed
+- Kubernetes cluster with 3 worker nodes
+
+- Sufficient RBAC permissions to deploy and manage applications in the cluster.
+
+- LinuxIO kernel modules on the worker nodes
+
+- Essential CLI utilities installed on your local workstation and are available in your $PATH
+  Kubectl
+
+- The ip of the SUSE vm need to get mapped inside /etc/hosts with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org
+
+```3.65.27.95 demoexample.gluu.org```
+
 
 ## Installation 
 
 **Summary of steps**:
 
-1. USING MYSQL:
+1. Install MYSQL:
 
     To install a quick setup with `MySQl` as the backend, you need to either provide the connection parameters of a fresh setup or follow the below instructions for a test setup :
 
@@ -56,6 +85,9 @@ This guide is intended as a quick start guide for the new users, it will help wi
     - Run `helm repo update`
     - Run `kubectl create ns gluu`
     - Pass in a custom password for the database. Here we used `Test1234#`. The admin user will be left as `root`. Notice we are installing in the `gluu` namespace. Run `helm install my-release --set auth.rootPassword=Test1234#,auth.database=jans bitnami/mysql -n gluu`
+
+2. Install Gluu Flex:
+
     - Once mysql is up and running. Head to the `Apps & Marketplace` --> `Charts` and search for `Gluu`
     - Click on `Install` on the right side of the window. 
     - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window.
@@ -66,13 +98,13 @@ This guide is intended as a quick start guide for the new users, it will help wi
     - You may also customize the settings for the Flex installation like. Specifically `Optional Services` from where you can enable different services like ClientApi and Jackrabbit.
     - Click on `Install` on the bottom right of the window
 
-2. NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the SUSE Rancher Dashboard -> Apps -> Installed Apps -> gluu -> Click on the 3 dots on the right, Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
+NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the SUSE Rancher Dashboard -> Apps -> Installed Apps -> gluu -> Click on the 3 dots on the right, Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
 
-## Connecting to the Setup.
+## Connecting to the Setup
 
 The running deployment and services of different Gluu Flex components like `casa`, `admin ui`, `scim`, `auth server`, etc can be viewed by navigating through the SUSE Rancher. Go to workloads and see the running pods, Go under service discovery and checkout the ingresses and services. All should be in a healthy and running state. 
 
-3. In order to access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` e.g., for the specific component you want to access publicly in the browser;
+1. In order to access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` e.g., for the specific component you want to access publicly in the browser;
     - Navigate to through the SUSE Rancher UI to `Service Discovery` -> `Ingresses`
     - Choose the name of the ingress for a component that points to a certain target / url e.g `gluu-nginx-ingress-fido2-configuration` for fido 
     - Click on the three dots in the top right corner 
@@ -80,18 +112,21 @@ The running deployment and services of different Gluu Flex components like `casa
     - On line 6, change the `kubernetes.io/ingress.class` annotation value from `nginx` to `public`
     - Click `Save`.
 
-4. The ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org, 
+2. The ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org, 
 
     ```3.65.27.95 demoexample.gluu.org```
 
-5. Go to the browser and try accessing some Gluu Flex endpoints like `https://demoexample.gluu.org/.well-known/fido2-configuration` that we worked with in this example. You should get a similar response like the one below;
+## Testing Configuration endpoints
+
+3. Go to the browser and try accessing some Gluu Flex endpoints like `https://demoexample.gluu.org/.well-known/fido2-configuration` that we worked with in this example. You should get a similar response like the one below;
 
 ```{"version":"1.1","issuer":"https://demoexample.gluu.org","attestation":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/attestation","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/result"},"assertion":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/assertion","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/result"}}```
 
-Kindly note that you can also access those endpoints via curl command. 
+4. Kindly note that you can also access those endpoints via curl command, E.g.
 
-6. You can do the same for every ingress of each component that you want to access publicly from the browser.
+```curl -k https://demoexample.gluu.org/.well-known/openid-configuration```
 
+5. You can do the same for every ingress of each component that you want to access publicly from the browser.
 
 ## Server Configuration with the Jans-cli.
 
@@ -126,3 +161,35 @@ The cli can be installed either locally or it can also be deployed on a server.
     You will get a menu with a list from which you can choose any options by selecting its number. For example, number 2, to get Default Authentication Method.
 
 5. Please, follow this [link](https://github.com/JanssenProject/jans/blob/main/docs/user/using-jans-cli) to read the jans-cli docs for a better understanding of the Janssen Command-Line functionalities.
+
+## Testing Admin UI
+
+Login to the Gluu Admin UI. To do this, you’ll have to make an ssh tunnel, because the Admin UI is not Internet facing. 
+
+You should be able to login as user admin. Remember, the password was set during installation.
+
+You should also add another test user for foo via the admin UI, and this user should be used for testing Casa and 2FA. 
+
+## Testing Casa
+
+Although you have not enabled two-factor authentication yet, you should still be able to login to Casa as the admin user. Point your browser to [https://{hostname}/casa](about:blank)
+
+## Enabling Two Factor Authentication
+
+In this part we are going to enable two standard authentication mechanisms: OTP and FIDO. 
+
+This can be done through the admin UI. The scripts have to be enabled in the AS. Then the OTP and FIDO components have to be enabled in the Casa admin UI. 
+
+After the AS and Casa are enabled, go back to Casa as an end user, and register an OTP device (i.e. Google Authenticator) and a FIDO device. 
+
+## Protecting Rancher with Flex
+
+In this part we are going to configure the Rancher Admin UI to be an OpenID Connect relying party, and route to the Flex server for authentication.
+
+1. Create a client in Flex Admin UI with the correct response type and scopes
+2. Configure Rancher to use Gluu Flex for authentication
+
+
+## Protecting an Apache Website
+
+In this part we are going to create a new node with an apache web server, and then install the mod_auth_openidc module and configure it accordingly.
