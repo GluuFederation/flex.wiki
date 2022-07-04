@@ -137,7 +137,7 @@ The running deployment and services of different Gluu Flex components like `casa
 3. Go to the browser and try accessing some Gluu Flex endpoints like `https://demoexample.gluu.org/.well-known/fido2-configuration` that we worked with in this example. You should get a similar response like the one below;
 
     ```
-{"version":"1.1","issuer":"https://demoexample.gluu.org","attestation":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/attestation","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/result"},"assertion":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/assertion","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/result"}}
+    {"version":"1.1","issuer":"https://demoexample.gluu.org","attestation":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/attestation","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/result"},"assertion":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/assertion","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/result"}}
      ```
 
 4. Kindly note that you can also access those endpoints via curl command, E.g.
@@ -317,21 +317,21 @@ AddOutputFilter INCLUDES .shtml
 
 2. Start an Apache container serving some static content. This container will play the role of an application being protected by the authenticating reverse proxy.
 
-```
-docker run -dit -p 8110:80 \
-       -v "$PWD/app.conf":/usr/local/apache2/conf/httpd.conf \
-       -v "$PWD/index.html":/usr/local/apache2/htdocs/index.html \
-       -v "$PWD/user.shtml":/usr/local/apache2/htdocs/user.shtml \
-       --name apache-app httpd:2.4
-```
+    ```
+    docker run -dit -p 8110:80 \
+           -v "$PWD/app.conf":/usr/local/apache2/conf/httpd.conf \
+           -v "$PWD/index.html":/usr/local/apache2/htdocs/index.html \
+           -v "$PWD/user.shtml":/usr/local/apache2/htdocs/user.shtml \
+           --name apache-app httpd:2.4
+    ```
 
 Note that we are using a popular pre-built image useful for acting as a reverse proxy for authentication in front of an application. It contains a stripped down Apache with minimal modules, and adds the `mod_auth_openidc` module for performing OpenID Connect authentication.
 
 3. Make a test curl command call to ensure you get back some content
 
-```
-curl http://localhost:8110/user.shtml
-```
+    ```
+    curl http://localhost:8110/user.shtml
+    ```
 
 #### Create an Authenticating Reverse Proxy Container
 
