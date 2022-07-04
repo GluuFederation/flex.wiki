@@ -147,52 +147,6 @@ The running deployment and services of different Gluu Flex components like `casa
 
 5. You can do the same for every ingress of each component that you want to access publicly from the browser.
 
-## Server Configuration with the Jans-cli.
-
-jans-cli is a Command Line Interface for Gluu Configuration. It also has menu-driven interface that makes it easier to understand how to use Gluu Server through the Interactive Mode.
-
-The cli can be installed either locally or it can also be deployed on a server.
-
-1. Download [jans-cli.pyz](https://github.com/JanssenProject/jans-cli/releases). This package can be built [manually](https://github.com/JanssenProject/jans/tree/main/jans-cli#build-jans-clipyz-manually)
-
-2. Get a client and its associated password (jans role based client). Here, we will use the client id and secret created for the setup. In the SUSE rancher UI, open a kubectl shell from the top right navigation menu `>_` and run the following commands
-
-    ```
-    TESTCLIENT=$(kubectl get cm cn -o json -n gluu | grep '"role_based_client_id":' | sed -e 's#.*:\(\)#\1#' | tr -d '"' | tr -d "," | tr -d '[:space:]')
-    ```
-
-    ```
-    TESTCLIENTSECRET=$(kubectl get secret cn -o json -n gluu | grep '"role_based_client_pw":' | sed -e 's#.*:\(\)#\1#' | tr -d '"' | tr -d "," | tr -d '[:space:]' | base64 -d)
-    ```
-
-To see other configmaps and secrets created during the setup, run `kubectl get cm cn -o json -n gluu` and `kubectl get secret cn -o json -n gluu`. What we do above is grep for the 2 `role based client id` and `role based client password` values that we need.
-
-3. In the same open kubectl shell, Print and save the values of the test client and test client secret
-
-    ```
-    echo $TESTCLIENT
-    ```
-
-    ```
-    echo $TESTCLIENTSECRET
-    ```
-
-4. To run this step, make sure the fqdn that you used in the setup is reachable. For our case, we'll map the vm IP to the domain (demoexample.gluu.org) in `/etc/hosts`. From where you installed it, run the `jans-cli` and try it out
-
-    ```
-    ./config-cli.pyz
-    ``` 
-
-    Note that the config values are stored in `$Home/.config/jans-cli.ini`. You can edit that file directly to fill in the values, or you can provide them with the command as shown below.
-
-    ```
-    python3 config-cli.pyz --host demoexample.gluu.org --client-id TESTCLIENT_VALUE --client_secret TESTCLIENTSECRET_VALUE
-    ```
-
-    You will get a menu with a list from which you can choose any options by selecting its number. For example, number 2, to get Default Authentication Method.
-
-5. Please, follow this [link](https://github.com/JanssenProject/jans/blob/main/docs/user/using-jans-cli) to read the jans-cli docs for a better understanding of the Janssen Command-Line functionalities.
-
 ## Testing Admin UI
 
 Login to the Gluu Admin UI. To do this, you’ll have to make an ssh tunnel, because the Admin UI is not Internet facing. 
@@ -219,7 +173,6 @@ In this part we are going to configure the Rancher Admin UI to be an OpenID Conn
 
 1. Create a client in Flex Admin UI with the correct response type and scopes
 2. Configure Rancher to use Gluu Flex for authentication
-
 
 ## Protecting an Apache Website
 
