@@ -28,7 +28,7 @@ In this Quickstart Guide, we’ll;
 1. Deploy Flex and add some users
 2. Enable two-factor authentication
 3. Authentication is not useful unless it protects something. So in this Quickstart, we’ll show how to protect the Rancher UI with Flex
-4. Finally, we’ll show how to protect content on an Apache web server
+4. Finally, we’ll show how to protect content on an Apache web server or testing Apache OIDC locally
 
 ## Audience 
 
@@ -176,13 +176,33 @@ In this part we are going to configure the Rancher Admin UI to be an OpenID Conn
 1. Create a client in Flex Admin UI with the correct response type and scopes
 2. Configure Rancher to use Gluu Flex for authentication
 
-## Protecting an Apache Website
+## Testing Apache OIDC Locally
 
 In this part we are going to use docker to locally configure an apache web server, and then install the mod_auth_openidc module and configure it accordingly.
 
-Using local docker containers, our approach is to spin up two Apache containers, one serving static content (with server-side includes configured so we can display headers and environment information), and one acting as the OpenID Connect authenticating reverse proxy.
+Using local docker containers, our approach is to first register a client, then spin up two Apache containers, one serving static content (with server-side includes configured so we can display headers and environment information), and one acting as the OpenID Connect authenticating reverse proxy.
 
-#### Create an Application Container
+### Register an OpenID Connect client 
+
+1. On Janssen server, register a new client. Do this in the Flex Admin UI. Take key note on the following properties.
+    
+    ```
+    displayName: <name-of-choice>
+    application Type: web
+    includeClaimsInIdToken  [false]: 
+    Populate optional fields? y
+    clientSecret: <secret-of-your-choice>
+    subjectType: public
+    tokenEndpointAuthMethod: client_secret_basic
+    redirectUris: http://localhost:8111/oauth2callback
+    scopes: email_,openid_,profile
+    responseTypes: code
+    grantTypes: authorization_code
+    ```
+
+2. After the client is successfully registered, there will be data that describes the newly registered client. Some of these values, like `inum` and `clientSecret`, will be required before we configure `mod_auth_openidc` So keep in mind that we shall get back to this.
+
+### Create an Application Container
 
 1. Create a project folder named `test` and add the following files;
 
@@ -269,6 +289,43 @@ AddOutputFilter INCLUDES .shtml
 </html>
 ```
 
+`Dockerfile`
+
+```
+FROM httpd:2.4.54@sha256:c9eba4494b9d856843b49eb897f9a583a0873b1c14c86d5ab77e5bdedd6ad05d
+# "Created": "2022-06-08T18:45:46.260791323Z" , "Version":"2.4.54"
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends wget ca-certificates libcjose0 libhiredis0.14 apache2-api-20120211 apache2-bin\
+  && wget https://github.com/zmartzone/mod_auth_openidc/releases/download/v2.4.11.2/libapache2-mod-auth-openidc_2.4.11.2-1.buster+1_amd64.deb \
+  && dpkg -i libapache2-mod-auth-openidc_2.4.11.2-1.buster+1_amd64.deb \
+  && ln -s /usr/lib/apache2/modules/mod_auth_openidc.so /usr/local/apache2/modules/mod_auth_openidc.so \
+  && rm -rf /var/log/dpkg.log /var/log/alternatives.log /var/log/apt \
+  && touch /usr/local/apache2/conf/extra/secret.conf \
+  && touch /usr/local/apache2/conf/extra/oidc.conf
+
+RUN echo "\n\nLoadModule auth_openidc_module modules/mod_auth_openidc.so\n\nInclude conf/extra/secret.conf\nInclude conf/extra/oidc.conf\n" >> /usr/local/apache2/conf/httpd.conf
+```
+
+`gluu.secret.conf`
+
+```
+OIDCProviderMetadataURL https://janssen.op.io/jans-auth/.well-known/openid-configuration
+OIDCClientID <inum-as-received-in-client-registration-response>
+OIDCClientSecret <as-provided-in-client-registration-request>
+OIDCResponseType code
+OIDCScope "openid email profile"
+OIDCProviderTokenEndpointAuth client_secret_basic
+OIDCSSLValidateServer Off
+OIDCProviderIssuer https://janssen.op.io
+OIDCRedirectURI https://test.apache.rp.io/callback
+OIDCCryptoPassphrase <crypto-passphrase-of-choice>
+<Location "/">
+    Require valid-user
+    AuthType openid-connect
+</Location>
+```
+
 2. Start an Apache container serving some static content. This container will play the role of an application being protected by the authenticating reverse proxy.
 
     ```
@@ -287,6 +344,198 @@ Note that we are using a popular pre-built image useful for acting as a reverse 
     curl http://localhost:8110/user.shtml
     ```
 
-#### Create an Authenticating Reverse Proxy Container
+### Create an Authenticating Reverse Proxy Container
 
+We shall use Apache, but this time we use a Docker image that has `mod_auth_oidc` installed and configured. This proxy will require authentication, handle the authentication flow with redirects, and then forward requests to the application.
+
+In order to use this, you will need to register a new OpenID Connect client on Janssen server. 
+
+In our setup, the relying party (Apache with mod_auth-openidc) is the OIDC client. There are two ways you can register OIDC client with Janssen server, Manual Client Registration and Dynamic Client Registration (DCR)
+
+1. Add the following files in the `test` folder.
+
+`oidc.conf`
+
+```
+# Unset to make sure clients can't control these
+RequestHeader unset X-Remote-User
+RequestHeader unset X-Remote-User-Name
+RequestHeader unset X-Remote-User-Email
+
+# If you want to see tons of logs for your experimentation
+#LogLevel trace8
+
+OIDCClientID <inum-as-received-in-client-registration-response>
+OIDCProviderMetadataURL https://idp-proxy.med.stanford.edu/auth/realms/med-all/.well-known/openid-configuration
+#OIDCProviderMetadataURL https://idp-proxy-stage.med.stanford.edu/auth/realms/choir/.well-known/openid-configuration
+OIDCRedirectURI http://localhost:8111/oauth2callback
+
+OIDCScope "openid email profile"
+OIDCRemoteUserClaim principal
+OIDCPassClaimsAs environment
+
+<Location />
+   AuthType openid-connect
+   Require valid-user
+
+   ProxyPass http://app:80/
+   ProxyPassReverse http://app:80/
+
+   RequestHeader set X-Remote-User %{OIDC_CLAIM_principal}e
+   RequestHeader set X-Remote-User-Name %{OIDC_CLAIM_name}e
+   RequestHeader set X-Remote-User-Email %{OIDC_CLAIM_email}e
+</Location>
+```
+
+`proxy.conf`
+
+```
+# This is the main Apache HTTP server configuration file. For documentation, see:
+#   http://httpd.apache.org/docs/2.4/
+#   http://httpd.apache.org/docs/2.4/mod/directives.html
+#
+# This is intended to be a hardened configuration, with minimal security surface area necessary
+# to run mod_auth_openidc.
+
+ServerRoot "/usr/local/apache2"
+Listen 80
+
+LoadModule mpm_event_module modules/mod_mpm_event.so
+LoadModule authn_file_module modules/mod_authn_file.so
+LoadModule authn_core_module modules/mod_authn_core.so
+LoadModule authz_host_module modules/mod_authz_host.so
+LoadModule authz_groupfile_module modules/mod_authz_groupfile.so
+LoadModule authz_user_module modules/mod_authz_user.so
+LoadModule authz_core_module modules/mod_authz_core.so
+LoadModule access_compat_module modules/mod_access_compat.so
+LoadModule auth_basic_module modules/mod_auth_basic.so
+LoadModule reqtimeout_module modules/mod_reqtimeout.so
+LoadModule filter_module modules/mod_filter.so
+LoadModule mime_module modules/mod_mime.so
+LoadModule log_config_module modules/mod_log_config.so
+LoadModule env_module modules/mod_env.so
+LoadModule headers_module modules/mod_headers.so
+LoadModule setenvif_module modules/mod_setenvif.so
+#LoadModule version_module modules/mod_version.so
+LoadModule proxy_module modules/mod_proxy.so
+LoadModule proxy_http_module modules/mod_proxy_http.so
+LoadModule unixd_module modules/mod_unixd.so
+#LoadModule status_module modules/mod_status.so
+#LoadModule autoindex_module modules/mod_autoindex.so
+LoadModule dir_module modules/mod_dir.so
+LoadModule alias_module modules/mod_alias.so
+
+<IfModule unixd_module>
+    User daemon
+    Group daemon
+</IfModule>
+
+ServerAdmin you@example.com
+
+<Directory />
+    AllowOverride none
+    Require all denied
+</Directory>
+
+DocumentRoot "/usr/local/apache2/htdocs"
+<Directory "/usr/local/apache2/htdocs">
+    Options Indexes FollowSymLinks
+    AllowOverride None
+    Require all granted
+</Directory>
+<IfModule dir_module>
+    DirectoryIndex index.html
+</IfModule>
+<Directory /opt/apache/htdocs>
+    Options None
+    Require all denied
+</Directory>
+<Files ".ht*">
+    Require all denied
+</Files>
+ErrorLog /proc/self/fd/2
+LogLevel warn
+<IfModule log_config_module>
+    LogFormat "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"" combined
+    LogFormat "%h %l %u %t \"%r\" %>s %b" common
+    <IfModule logio_module>
+      LogFormat "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\" %I %O" combinedio
+    </IfModule>
+    CustomLog /proc/self/fd/1 common
+</IfModule>
+<IfModule alias_module>
+    ScriptAlias /cgi-bin/ "/usr/local/apache2/cgi-bin/"
+</IfModule>
+<Directory "/usr/local/apache2/cgi-bin">
+    AllowOverride None
+    Options None
+    Require all granted
+</Directory>
+
+<IfModule headers_module>
+    RequestHeader unset Proxy early
+</IfModule>
+
+<IfModule mime_module>
+    TypesConfig conf/mime.types
+    AddType application/x-compress .Z
+    AddType application/x-gzip .gz .tgz
+</IfModule>
+<IfModule proxy_html_module>
+Include conf/extra/proxy-html.conf
+</IfModule>
+<IfModule ssl_module>
+SSLRandomSeed startup builtin
+SSLRandomSeed connect builtin
+</IfModule>
+TraceEnable off
+ServerTokens Prod
+ServerSignature Off
+LoadModule auth_openidc_module modules/mod_auth_openidc.so
+Include conf/extra/secret.conf
+Include conf/extra/oidc.conf
+```
+
+2. Copy the provided sample secret.conf file
+
+    ```
+    cp gluu.secret.conf local.secret.conf
+    ```
+
+3. Edit the file to include the client secret for the client you created during DCR, and add a securely generated pass phrase for the session keys
+
+    ```
+    docker build --pull -t apache-oidc -f Dockerfile .
+
+    docker run -dit -p 8111:80 \
+           -v "$PWD/proxy.conf":/usr/local/apache2/conf/httpd.conf \
+           -v "$PWD/local.secret.conf":/usr/local/apache2/conf/extra/secret.conf \
+           -v "$PWD/oidc.conf":/usr/local/apache2/conf/extra/oidc.conf \
+           --link apache-app:app \
+           --name apache-proxy apache-oidc
+    ```
+
+4. Now open a fresh web browser with private (incognito) mode, and go to this url
+
+    ```
+    http://localhost:8111/user.shtml
+    ```
+
+5. To check the proxy logs
+
+    ```
+    docker logs -f apache-proxy
+    ```
+
+6. To see the app logs
+
+    ```
+    docker logs -f apache-app
+    ```
+
+7. Should you modify the configuration files, just restart the proxy.
+
+    ```
+    docker restart apache-proxy
+    ```
 
