@@ -38,11 +38,13 @@ This document is intended for DevOps engineers, site reliability engineers (SREs
 
 ## Technical overview
 
-![gluu-flex-arch](https://user-images.githubusercontent.com/47318409/175854297-f6e191a8-41f7-43fd-a906-e2066b39559a.png)
+
+![gluucloudnative-jans](https://user-images.githubusercontent.com/47318409/177173069-2d2d6c79-e226-4cca-a14e-92caf3cd7353.png)
 
 ---
 
-![gluu-flex-building-blocks](https://user-images.githubusercontent.com/47318409/175858209-9bb04bff-4943-4a93-8e3e-ff5c6e059a5a.png)
+![gluu-flex-building-blocks](https://user-images.githubusercontent.com/47318409/177173095-360d0224-d26a-4182-9c49-1076cccf03ba.png)
+
 
 In addition to the core services listed in the Introduction above, the Rancher deployment includes the following components:
 
