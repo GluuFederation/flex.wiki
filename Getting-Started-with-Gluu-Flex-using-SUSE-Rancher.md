@@ -25,10 +25,10 @@ The key services of Flex include:
 ## Scope 
 
 In this Quickstart Guide, we’ll; 
-1. deploy Flex and add some users
-2. Enable two-factor authentication.
+1. Deploy Flex and add some users
+2. Enable two-factor authentication
 3. Authentication is not useful unless it protects something. So in this Quickstart, we’ll show how to protect the Rancher UI with Flex
-4. And finally, we’ll show how to protect content on an Apache web server.
+4. Finally, we’ll show how to protect content on an Apache web server
 
 ## Audience 
 
@@ -46,14 +46,14 @@ This document is intended for DevOps engineers, site reliability engineers (SREs
 
 In addition to the core services listed in the Introduction above, the Rancher deployment includes the following components:
 
-- **MySQL**:
-- **Nginx**:
-- **Key Rotation**:
-- **Cert Manager**:
-- **Configuration job**:
-- **ConfigMap**: 
-- **Secrets store**:
-- **Persistence job**:
+- MySQL:
+- Nginx:
+- Key Rotation:
+- Cert Manager:
+- Configuration job:
+- ConfigMap: 
+- Secrets store:
+- Persistence job:
 
 <!--- [Be sure to clearly state prerequisites for this guide.  Reference other documents to provide guidance where possible.  Include any special consideration notes.] -->
 
@@ -61,7 +61,7 @@ In addition to the core services listed in the Introduction above, the Rancher d
 
 <!--- [Provide step-by-step guide (provide console commands or focused screenshots) to installing the components of this solution, assuming the prerequisites are in place.  If it helps clarity, subdivide into sections for each component.] -->
 
-- Docker running locally (Linux preferred). 
+- Docker running locally (Linux preferred) 
 
 - Kubernetes cluster with 3 worker nodes
 
@@ -69,10 +69,9 @@ In addition to the core services listed in the Introduction above, the Rancher d
 
 - LinuxIO kernel modules on the worker nodes
 
-- Essential CLI utilities installed on your local workstation and are available in your $PATH
-  Kubectl
+- Essential tools and CLI utilities installed on your local workstation and are available in your $PATH E.g. Kubectl, helm
 
-- The ip of the SUSE vm need to get mapped inside /etc/hosts with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org
+- The IP of the SUSE vm need to get mapped inside /etc/hosts with the domain chosen for gluu, E.g. if it's the domain you used in the setup is demoexample.gluu.org
 
 ```
 3.65.27.95 demoexample.gluu.org
@@ -204,7 +203,7 @@ You should also add another test user for foo via the admin UI, and this user sh
 
 ## Testing Casa
 
-Although you have not enabled two-factor authentication yet, you should still be able to login to Casa as the admin user. Point your browser to [https://{hostname}/casa](about:blank)
+Although you have not enabled two-factor authentication yet, you should still be able to login to Casa as the admin user. Point your browser to [https://demoexample.gluu.org/casa](https://demoexample.gluu.org)
 
 ## Enabling Two Factor Authentication
 
