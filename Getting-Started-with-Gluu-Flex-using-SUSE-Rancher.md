@@ -74,8 +74,9 @@ In addition to the core services listed in the Introduction above, the Rancher d
 
 - The ip of the SUSE vm need to get mapped inside /etc/hosts with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org
 
-```3.65.27.95 demoexample.gluu.org```
-
+```
+3.65.27.95 demoexample.gluu.org
+```
 
 ## Installation 
 
@@ -87,10 +88,17 @@ In addition to the core services listed in the Introduction above, the Rancher d
 
     - Since SUSE Rancher currently doesn't have a `MySQL` chart. Hence, we will install it manually.
     - Open a kubectl shell from the top right navigation menu `>_`. 
-    - Run `helm repo add bitnami https://charts.bitnami.com/bitnami`
-    - Run `helm repo update`
-    - Run `kubectl create ns gluu`
-    - Pass in a custom password for the database. Here we used `Test1234#`. The admin user will be left as `root`. Notice we are installing in the `gluu` namespace. Run `helm install my-release --set auth.rootPassword=Test1234#,auth.database=jans bitnami/mysql -n gluu`
+    - Run 
+    ```
+    helm repo add bitnami https://charts.bitnami.com/bitnami
+    helm repo update
+    kubectl create ns gluu
+    ```
+    - Pass in a custom password for the database. Here we used `Test1234#`. The admin user will be left as `root`. Notice we are installing in the `gluu` namespace. Run 
+
+    ```
+    helm install my-release --set auth.rootPassword=Test1234#,auth.database=jans bitnami/mysql -n gluu
+    ```
 
 2. Install Gluu Flex:
 
@@ -120,17 +128,23 @@ The running deployment and services of different Gluu Flex components like `casa
 
 2. The ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org, 
 
-    ```3.65.27.95 demoexample.gluu.org```
+```
+3.65.27.95 demoexample.gluu.org
+```
 
 ## Testing Configuration endpoints
 
 3. Go to the browser and try accessing some Gluu Flex endpoints like `https://demoexample.gluu.org/.well-known/fido2-configuration` that we worked with in this example. You should get a similar response like the one below;
 
-```{"version":"1.1","issuer":"https://demoexample.gluu.org","attestation":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/attestation","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/result"},"assertion":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/assertion","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/result"}}```
+```
+{"version":"1.1","issuer":"https://demoexample.gluu.org","attestation":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/attestation","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/result"},"assertion":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/assertion","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/result"}}
+```
 
 4. Kindly note that you can also access those endpoints via curl command, E.g.
 
-```curl -k https://demoexample.gluu.org/.well-known/openid-configuration```
+```
+curl -k https://demoexample.gluu.org/.well-known/openid-configuration
+```
 
 5. You can do the same for every ingress of each component that you want to access publicly from the browser.
 
@@ -144,25 +158,37 @@ The cli can be installed either locally or it can also be deployed on a server.
 
 2. Get a client and its associated password (jans role based client). Here, we will use the client id and secret created for the setup. In the SUSE rancher UI, open a kubectl shell from the top right navigation menu `>_` and run the following commands
 
-    ```TESTCLIENT=$(kubectl get cm cn -o json -n gluu | grep '"role_based_client_id":' | sed -e 's#.*:\(\)#\1#' | tr -d '"' | tr -d "," | tr -d '[:space:]')```
+```
+TESTCLIENT=$(kubectl get cm cn -o json -n gluu | grep '"role_based_client_id":' | sed -e 's#.*:\(\)#\1#' | tr -d '"' | tr -d "," | tr -d '[:space:]')
+```
 
-    ```TESTCLIENTSECRET=$(kubectl get secret cn -o json -n gluu | grep '"role_based_client_pw":' | sed -e 's#.*:\(\)#\1#' | tr -d '"' | tr -d "," | tr -d '[:space:]' | base64 -d)```
+```
+TESTCLIENTSECRET=$(kubectl get secret cn -o json -n gluu | grep '"role_based_client_pw":' | sed -e 's#.*:\(\)#\1#' | tr -d '"' | tr -d "," | tr -d '[:space:]' | base64 -d)
+```
 
-    To see other configmaps and secrets created during the setup, run `kubectl get cm cn -o json -n gluu` and `kubectl get secret cn -o json -n gluu`. What we do above is grep for the 2 `role based client id` and `role based client password` values that we need.
+To see other configmaps and secrets created during the setup, run `kubectl get cm cn -o json -n gluu` and `kubectl get secret cn -o json -n gluu`. What we do above is grep for the 2 `role based client id` and `role based client password` values that we need.
 
 3. In the same open kubectl shell, Print and save the values of the test client and test client secret
 
-    ```echo $TESTCLIENT```
+```
+echo $TESTCLIENT
+```
 
-    ```echo $TESTCLIENTSECRET```
+```
+echo $TESTCLIENTSECRET
+```
 
 4. To run this step, make sure the fqdn that you used in the setup is reachable. For our case, we'll map the vm IP to the domain (demoexample.gluu.org) in `/etc/hosts`. From where you installed it, run the `jans-cli` and try it out
 
-    ```./config-cli.pyz``` 
+```
+./config-cli.pyz
+``` 
 
     Note that the config values are stored in `$Home/.config/jans-cli.ini`. You can edit that file directly to fill in the values, or you can provide them with the command as shown below.
 
-    ```python3 config-cli.pyz --host demoexample.gluu.org --client-id TESTCLIENT_VALUE --client_secret TESTCLIENTSECRET_VALUE```
+```
+python3 config-cli.pyz --host demoexample.gluu.org --client-id TESTCLIENT_VALUE --client_secret TESTCLIENTSECRET_VALUE
+```
 
     You will get a menu with a list from which you can choose any options by selecting its number. For example, number 2, to get Default Authentication Method.
 
