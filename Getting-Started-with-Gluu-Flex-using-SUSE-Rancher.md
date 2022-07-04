@@ -61,6 +61,8 @@ In addition to the core services listed in the Introduction above, the Rancher d
 
 <!--- [Provide step-by-step guide (provide console commands or focused screenshots) to installing the components of this solution, assuming the prerequisites are in place.  If it helps clarity, subdivide into sections for each component.] -->
 
+- Docker running locally (Linux preferred). 
+
 - Kubernetes cluster with 3 worker nodes
 
 - Sufficient RBAC permissions to deploy and manage applications in the cluster.
@@ -196,4 +198,115 @@ In this part we are going to configure the Rancher Admin UI to be an OpenID Conn
 
 ## Protecting an Apache Website
 
-In this part we are going to create a new node with an apache web server, and then install the mod_auth_openidc module and configure it accordingly.
+In this part we are going to use docker to locally configure an apache web server, and then install the mod_auth_openidc module and configure it accordingly.
+
+Using local docker containers, our approach is to spin up two Apache containers, one serving static content (with server-side includes configured so we can display headers and environment information), and one acting as the OpenID Connect authenticating reverse proxy.
+
+#### Create an Application Container
+
+1. Create a project folder named `test` and add the following files;
+
+`app.conf`
+
+```
+ServerRoot "/usr/local/apache2"
+Listen 80
+
+LoadModule mpm_event_module modules/mod_mpm_event.so
+LoadModule authz_core_module modules/mod_authz_core.so
+LoadModule include_module modules/mod_include.so
+LoadModule filter_module modules/mod_filter.so
+LoadModule mime_module modules/mod_mime.so
+LoadModule log_config_module modules/mod_log_config.so
+LoadModule setenvif_module modules/mod_setenvif.so
+LoadModule unixd_module modules/mod_unixd.so
+LoadModule dir_module modules/mod_dir.so
+
+User daemon
+Group daemon
+
+<Directory />
+  AllowOverride none
+  Require all denied
+</Directory>
+
+DocumentRoot "/usr/local/apache2/htdocs"
+<Directory "/usr/local/apache2/htdocs">
+  Options Indexes FollowSymLinks Includes
+  AllowOverride None
+  Require all granted
+
+  SetEnvIf X-Remote-User "(.*)" REMOTE_USER=$0
+  SetEnvIf X-Remote-User-Name "(.*)" REMOTE_USER_NAME=$0
+  SetEnvIf X-Remote-User-Email "(.*)" REMOTE_USER_EMAIL=$0
+</Directory>
+
+DirectoryIndex index.html
+<Files ".ht*">
+    Require all denied
+</Files>
+
+ErrorLog /proc/self/fd/2
+LogLevel warn
+LogFormat "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"" combined
+LogFormat "%h %l %u %t \"%r\" %>s %b" common
+CustomLog /proc/self/fd/1 common
+
+TypesConfig conf/mime.types
+AddType application/x-compress .Z
+AddType application/x-gzip .gz .tgz
+AddType text/html .shtml
+AddOutputFilter INCLUDES .shtml
+```
+
+`user.shtml`
+
+```
+<html>
+<head>
+<title>Hello User</title>
+</head>
+<body>
+<p>Hello <!--#echo var=REMOTE_USER_NAME -->!</p>
+<p>You authenticated as: <!--#echo var=REMOTE_USER --></p>
+<p>Your email address is: <!--#echo var=REMOTE_USER_EMAIL --></p>
+<p>Environment:</>
+<p><!--#printenv -->!</p>
+</body>
+</html>
+```
+
+`index.html`
+
+```
+<html>
+<head>
+<title>Hello World</title>
+</head>
+<body>
+<p>Hello world!</p>
+</body>
+</html>
+```
+
+2. Start an Apache container serving some static content. This container will play the role of an application being protected by the authenticating reverse proxy.
+
+```
+docker run -dit -p 8110:80 \
+       -v "$PWD/app.conf":/usr/local/apache2/conf/httpd.conf \
+       -v "$PWD/index.html":/usr/local/apache2/htdocs/index.html \
+       -v "$PWD/user.shtml":/usr/local/apache2/htdocs/user.shtml \
+       --name apache-app httpd:2.4
+```
+
+Note that we are using a popular pre-built image useful for acting as a reverse proxy for authentication in front of an application. It contains a stripped down Apache with minimal modules, and adds the `mod_auth_openidc` module for performing OpenID Connect authentication.
+
+3. Make a test curl command call to ensure you get back some content
+
+```
+curl http://localhost:8110/user.shtml
+```
+
+#### Create an Authenticating Reverse Proxy Container
+
+
