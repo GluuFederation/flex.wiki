@@ -24,11 +24,13 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 ## Technical overview  
 
-![gluu-flex-arch](https://user-images.githubusercontent.com/47318409/175854297-f6e191a8-41f7-43fd-a906-e2066b39559a.png)
+
+![gluucloudnative-jans](https://user-images.githubusercontent.com/47318409/177173240-e1d83aa2-a2c2-47a5-9b0b-053d73cadd04.png)
 
 ---
 
-![gluu-flex-building-blocks](https://user-images.githubusercontent.com/47318409/175858209-9bb04bff-4943-4a93-8e3e-ff5c6e059a5a.png)
+![gluu-flex-building-blocks](https://user-images.githubusercontent.com/47318409/177173201-fde7f785-e733-4012-bf44-f6ce6cb3fb4b.png)
+
 
 <!--- [Be sure to clearly state prerequisites for this guide.  Reference other documents to provide guidance where possible.  Include any special consideration notes.] -->
 
