@@ -346,11 +346,15 @@ OIDCRedirectURI https://test.apache.rp.io/callback
 
 Note that we are using a popular pre-built image useful for acting as a reverse proxy for authentication in front of an application. It contains a stripped down Apache with minimal modules, and adds the `mod_auth_openidc` module for performing OpenID Connect authentication.
 
-3. Make a test curl command call to ensure you get back some content
+3. Make a test curl command call to ensure you get back some content as shown in the screenshot below
 
     ```
     curl http://localhost:8110/user.shtml
     ```
+
+    <img width="752" alt="Screenshot 2022-07-05 at 23 30 25" src="https://user-images.githubusercontent.com/17182751/177411203-62b386d8-3c87-443c-b04c-6c24108ace46.png">
+
+    
 
 ### Create an Authenticating Reverse Proxy Container
 
