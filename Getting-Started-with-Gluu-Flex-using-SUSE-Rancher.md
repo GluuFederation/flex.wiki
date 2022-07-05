@@ -63,9 +63,9 @@ In addition to the core services listed in the Introduction above, the SUSE Ranc
 
 <!--- [Provide step-by-step guide (provide console commands or focused screenshots) to installing the components of this solution, assuming the prerequisites are in place.  If it helps clarity, subdivide into sections for each component.] -->
 
-- SUSE Rancher  
+- SUSE Rancher installed with an accessible UI
 
-- Kubernetes cluster running on SUSE Rancher with at least 1 worker nodes
+- Kubernetes cluster running on SUSE Rancher with at least 1 worker node
 
 - Sufficient RBAC permissions to deploy and manage applications in the cluster.
 
