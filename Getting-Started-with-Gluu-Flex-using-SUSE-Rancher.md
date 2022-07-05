@@ -6,7 +6,7 @@ Gluu Flex (“Flex”) is a cloud native digital identity platform which enables
 
 It is a downstream commercial distribution of the Linux Foundation Janssen Project software, plus two tools from Gluu: a web administration tool and a self-service web portal.
 
-Rancher’s helm-based deployment approach simplifies the deployment and configuration of Flex, enabling organisations to take advantage of Flex’s modular design to improve their security posture while simultaneously enabling just-in-time auto-scaling.
+SUSE Rancher’s helm-based deployment approach simplifies the deployment and configuration of Flex, enabling organisations to take advantage of Flex’s modular design to improve their security posture while simultaneously enabling just-in-time auto-scaling.
 
 The key services of Flex include:
 
@@ -27,7 +27,7 @@ The key services of Flex include:
 In this Quickstart Guide, we’ll; 
 1. Deploy Flex and add some users
 2. Enable two-factor authentication
-3. Authentication is not useful unless it protects something. So in this Quickstart, we’ll show how to protect the Rancher UI with Flex
+3. Authentication is not useful unless it protects something. So in this Quickstart, we’ll show how to protect the SUSE Rancher UI with Flex
 4. Finally, we’ll show how to protect content on an Apache web server or testing Apache OIDC locally
 
 ## Audience 
@@ -46,7 +46,7 @@ This document is intended for DevOps engineers, site reliability engineers (SREs
 ![gluu-flex-building-blocks](https://user-images.githubusercontent.com/47318409/177173095-360d0224-d26a-4182-9c49-1076cccf03ba.png)
 
 
-In addition to the core services listed in the Introduction above, the Rancher deployment includes the following components:
+In addition to the core services listed in the Introduction above, the SUSE Rancher deployment includes the following components:
 
 - MySQL:
 - Nginx:
@@ -169,12 +169,12 @@ This can be done through the admin UI. The scripts have to be enabled in the AS.
 
 After the AS and Casa are enabled, go back to Casa as an end user, and register an OTP device (i.e. Google Authenticator) and a FIDO device. 
 
-## Protecting Rancher with Flex
+## Protecting SUSE Rancher with Flex
 
-In this part we are going to configure the Rancher Admin UI to be an OpenID Connect relying party, and route to the Flex server for authentication.
+In this part we are going to configure the SUSE Rancher Admin UI to be an OpenID Connect relying party, and route to the Flex server for authentication.
 
 1. Create a client in Flex Admin UI with the correct response type and scopes
-2. Configure Rancher to use Gluu Flex for authentication
+2. Configure SUSE Rancher to use Gluu Flex for authentication
 
 ## Testing Apache OIDC Locally
 
