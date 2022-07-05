@@ -102,6 +102,9 @@ In addition to the core services listed in the Introduction above, the SUSE Ranc
     ```
     helm install my-release --set auth.rootPassword=Test1234#,auth.database=jans bitnami/mysql -n gluu
     ```
+    - After the installation is successful, you should have a MYSQL statefulset active in the rancher UI as shown in the screenshot below.
+
+    [screenshot showing rancher mysql here]
 
 2. Install Gluu Flex:
 
