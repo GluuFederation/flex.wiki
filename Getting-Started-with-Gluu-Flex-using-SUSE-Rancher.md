@@ -319,16 +319,15 @@ RUN echo "\n\nLoadModule auth_openidc_module modules/mod_auth_openidc.so\n\nIncl
 `gluu.secret.conf`
 
 ```
-OIDCProviderMetadataURL https://janssen.op.io/jans-auth/.well-known/openid-configuration
 OIDCClientID <inum-as-received-in-client-registration-response>
+OIDCCryptoPassphrase <crypto-passphrase-of-choice>
 OIDCClientSecret <as-provided-in-client-registration-request>
 OIDCResponseType code
 OIDCScope "openid email profile"
 OIDCProviderTokenEndpointAuth client_secret_basic
 OIDCSSLValidateServer Off
-OIDCProviderIssuer https://janssen.op.io
 OIDCRedirectURI https://test.apache.rp.io/callback
-OIDCCryptoPassphrase <crypto-passphrase-of-choice>
+
 <Location "/">
     Require valid-user
     AuthType openid-connect
