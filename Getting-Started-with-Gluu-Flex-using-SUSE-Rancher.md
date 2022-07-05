@@ -359,7 +359,7 @@ Note that we are using a popular pre-built image useful for acting as a reverse 
 
 We shall use Apache, but this time we use a Docker image that has `mod_auth_oidc` installed and configured. This proxy will require authentication, handle the authentication flow with redirects, and then forward requests to the application.
 
-In order to use this, you will need to register a new OpenID Connect client on Janssen server. 
+In order to use this, you will need to register a new OpenID Connect client on Janssen server. We did that in the steps above
 
 In our setup, the relying party (Apache with mod_auth-openidc) is the OIDC client. There are two ways you can register OIDC client with Janssen server, Manual Client Registration and Dynamic Client Registration (DCR)
 
