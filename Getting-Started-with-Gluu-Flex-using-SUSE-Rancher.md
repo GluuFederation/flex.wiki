@@ -354,8 +354,7 @@ Note that we are using a popular pre-built image useful for acting as a reverse 
 
     <img width="752" alt="Screenshot 2022-07-05 at 23 30 25" src="https://user-images.githubusercontent.com/17182751/177411203-62b386d8-3c87-443c-b04c-6c24108ace46.png">
 
-    
-
+   
 ### Create an Authenticating Reverse Proxy Container
 
 We shall use Apache, but this time we use a Docker image that has `mod_auth_oidc` installed and configured. This proxy will require authentication, handle the authentication flow with redirects, and then forward requests to the application.
@@ -364,7 +363,7 @@ In order to use this, you will need to register a new OpenID Connect client on J
 
 In our setup, the relying party (Apache with mod_auth-openidc) is the OIDC client. There are two ways you can register OIDC client with Janssen server, Manual Client Registration and Dynamic Client Registration (DCR)
 
-1. Add the following files in the `test` folder.
+4. Add the following files in the `test` folder.
 
 `oidc.conf`
 
@@ -508,13 +507,13 @@ Include conf/extra/secret.conf
 Include conf/extra/oidc.conf
 ```
 
-2. Copy the provided sample secret.conf file
+5. Copy the provided sample secret.conf file
 
     ```
     cp gluu.secret.conf local.secret.conf
     ```
 
-3. Edit the file to include the client secret for the client you created during DCR, and add a securely generated pass phrase for the session keys
+6. Edit the file to include the client secret for the client you created during DCR, and add a securely generated pass phrase for the session keys
 
     ```
     docker build --pull -t apache-oidc -f Dockerfile .
@@ -527,25 +526,25 @@ Include conf/extra/oidc.conf
            --name apache-proxy apache-oidc
     ```
 
-4. Now open a fresh web browser with private (incognito) mode, and go to this url
+7. Now open a fresh web browser with private (incognito) mode, and go to this url
 
     ```
     http://localhost:8111/user.shtml
     ```
 
-5. To check the proxy logs
+8. To check the proxy logs
 
     ```
     docker logs -f apache-proxy
     ```
 
-6. To see the app logs
+9. To see the app logs
 
     ```
     docker logs -f apache-app
     ```
 
-7. Should you modify the configuration files, just restart the proxy.
+10. Should you modify the configuration files, just restart the proxy.
 
     ```
     docker restart apache-proxy
