@@ -104,7 +104,7 @@ In addition to the core services listed in the Introduction above, the SUSE Ranc
     ```
     - After the installation is successful, you should have a MYSQL statefulset active in the rancher UI as shown in the screenshot below.
 
-<img width="1504" alt="Screenshot 2022-07-05 at 14 54 26" src="https://user-images.githubusercontent.com/17182751/177326700-9215436c-f1c2-467f-94ff-601ff7fbdbfb.png">
+    <img width="1504" alt="Screenshot 2022-07-05 at 14 54 26" src="https://user-images.githubusercontent.com/17182751/177326700-9215436c-f1c2-467f-94ff-601ff7fbdbfb.png">
 
 2. Install Gluu Flex:
 
@@ -134,7 +134,7 @@ The running deployment and services of different Gluu Flex components like `casa
     - On line 6, change the `kubernetes.io/ingress.class` annotation value from `nginx` to `public`
     - Click `Save`.
 
-<img width="1508" alt="Screenshot 2022-07-05 at 11 54 17" src="https://user-images.githubusercontent.com/17182751/177326471-49bb4f33-d0c4-4202-b84a-3dd2514cff65.png">
+    <img width="1508" alt="Screenshot 2022-07-05 at 11 54 17" src="https://user-images.githubusercontent.com/17182751/177326471-49bb4f33-d0c4-4202-b84a-3dd2514cff65.png">
 
 2. The ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org, 
 
