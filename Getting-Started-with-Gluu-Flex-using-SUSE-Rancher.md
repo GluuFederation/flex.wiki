@@ -104,7 +104,7 @@ In addition to the core services listed in the Introduction above, the SUSE Ranc
     ```
     - After the installation is successful, you should have a MYSQL statefulset active in the rancher UI as shown in the screenshot below.
 
-    [screenshot showing rancher mysql here]
+<img width="1504" alt="Screenshot 2022-07-05 at 14 54 26" src="https://user-images.githubusercontent.com/17182751/177326700-9215436c-f1c2-467f-94ff-601ff7fbdbfb.png">
 
 2. Install Gluu Flex:
 
@@ -120,11 +120,11 @@ In addition to the core services listed in the Introduction above, the SUSE Ranc
 
 NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the SUSE Rancher Dashboard -> Apps -> Installed Apps -> gluu -> Click on the 3 dots on the right, Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
 
+The running deployment and services of different Gluu Flex components like `casa`, `admin ui`, `scim`, `auth server`, etc can be viewed by navigating through the SUSE Rancher. Go to workloads and see the running pods, Go under service discovery and checkout the ingresses and services. All should be in a healthy and running state like in the screenshot shown below.
+
+<img width="1488" alt="Screenshot 2022-07-05 at 11 53 06" src="https://user-images.githubusercontent.com/17182751/177325882-e2819b8d-b2cb-4be2-8c4c-d90815d02093.png">
+
 ## Connecting to the Setup
-
-The running deployment and services of different Gluu Flex components like `casa`, `admin ui`, `scim`, `auth server`, etc can be viewed by navigating through the SUSE Rancher. Go to workloads and see the running pods, Go under service discovery and checkout the ingresses and services. All should be in a healthy and running state.
-
-[screenshot showing deployments here] 
 
 1. In order to access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` e.g., for the specific component you want to access publicly in the browser;
     - Navigate to through the SUSE Rancher UI to `Service Discovery` -> `Ingresses`
@@ -134,7 +134,7 @@ The running deployment and services of different Gluu Flex components like `casa
     - On line 6, change the `kubernetes.io/ingress.class` annotation value from `nginx` to `public`
     - Click `Save`.
 
-[screenshot showing rancher ingress here]
+<img width="1508" alt="Screenshot 2022-07-05 at 11 54 17" src="https://user-images.githubusercontent.com/17182751/177326471-49bb4f33-d0c4-4202-b84a-3dd2514cff65.png">
 
 2. The ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org, 
 
