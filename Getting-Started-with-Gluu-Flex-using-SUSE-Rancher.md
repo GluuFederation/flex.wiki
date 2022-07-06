@@ -104,11 +104,11 @@ In addition to the core services listed in the Introduction above, the SUSE Ranc
 
 2. Install Gluu Flex:
 
-    - Once mysql is up and running. Head to the `Apps & Marketplace` --> `Charts` and search for `Gluu`
+    - Once MySQL is up and running. Head to the `Apps & Marketplace` --> `Charts` and search for `Gluu`
     - Click on `Install` on the right side of the window. 
     - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window.
     - On the `Edit Options` tab which is the first one highlighted click on `Persistence`.
-    - only change `SQL database host uri` to `my-release-mysql.gluu.svc.cluster.local`, `SQL database username` to `root` and `SQL password` to the password you chose when you installed mysql. For us that would be `Test1234#`.
+    - only change `SQL database host uri` to `my-release-mysql.gluu.svc.cluster.local`, `SQL database username` to `root` and `SQL password` to the password you chose when you installed MySql. For us that would be `Test1234#`.
     - Click on the next section labeled `NGINX` and enable all the endpoints.
     - Enable Casa and the Admin UI. Navigate to Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes. 
     - You may also customize the settings for the Flex installation like. Specifically `Optional Services` from where you can enable different services like ClientApi and Jackrabbit.
