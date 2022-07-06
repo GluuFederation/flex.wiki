@@ -20,7 +20,7 @@ The key services of Flex include:
 
 - **Gluu Casa**: Self-service web portal which enables people to manage their MFA credentials.
 
-- **Gluu Admin UI**: Web admin tool.  
+- **Gluu Admin UI**: Web admin tool for ad hoc configuration.
 
 ## Scope 
 
