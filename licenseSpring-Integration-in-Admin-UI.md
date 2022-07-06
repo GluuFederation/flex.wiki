@@ -37,26 +37,14 @@ After the product is created, we have created 2 `time-limited` licenses under `G
 
 ### Admin UI
 
-1. To enable licensing feature in Admin UI we need to provide following properties in `/opt/jans/jetty/jans-config-api/custom/config/auiConfiguration.properties`. This properties file is used by admin-ui plugin of config-api. Set `licenseSpring.enabled` property to `true` to enable licensing feature in Admin UI. Restart config-api.
+1. On visiting Admin UI after installation it will show the below screen asking for `api_key`, `product_code`, `shared_key`and management_key.
+![](https://github.com/duttarnab/test/blob/master/license_api_screen.png?raw=true)
 
-```
-licenseSpring.apiKey=xxxx-xxxxx-xxxx-xxxxx-xxxx
-licenseSpring.productCode=xxxxxxxx
-licenseSpring.sharedKey=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-licenseSpring.managementKey=xxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-licenseSpring.enabled=true
+2. User will need to enter the asked credentials and submit. On submitting the correct credentials it will ask `License-Key` on the next page. The user will need to enter a valid license key and submit.
 
-```
-The keys can be copied from the `Setting` page of your licenseSpring account.
+3. This will be one time activity and the application will not ask for license credentials again until their expiry.
 
-![](https://github.com/GluuFederation/gluu-admin-ui/blob/main/docs/admin-ui-keys.png?raw=true)
-
-
-2. After licensing is enabled in Admin UI, the user will get a pop-up asking license-key on the first time visiting the admin-ui URL. If the correct license-key is submitted the application will store license meta-data on the server. There will be no pop-up asking license-key from next time onwards.
-
-![](https://raw.githubusercontent.com/GluuFederation/gluu-admin-ui/e2fa85cd06aaf7dcc1fa521b14dcd7ce669a4a56/docs/admin-ui-license-key.png)
-
-3. After login to Admin UI, the user will be able to see license details at the `Admin-->License Details` menu. 
+4. After login to Admin UI, the user will be able to see license details at the `Home-->License Details` menu. 
 
 ![](https://github.com/GluuFederation/gluu-admin-ui/blob/main/docs/admin-ui-license-details.png?raw=true)
 
