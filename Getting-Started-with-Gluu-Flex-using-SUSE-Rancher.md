@@ -27,8 +27,8 @@ The key services of Flex include:
 In this Quickstart Guide, we will: 
 1. Deploy Flex and add some users
 2. Enable two-factor authentication
-3. Authentication is not useful unless it protects something. So in this Quickstart, we’ll show how to protect the SUSE Rancher UI with Flex
-4. Finally, we’ll show how to protect content on an Apache web server or testing Apache OIDC locally
+3. Configure the SUSE Rancher UI as an OpenID Connect Relying Party
+4. Protect content on an Apache web server with OpenID Connect.
 
 ## Audience 
 
