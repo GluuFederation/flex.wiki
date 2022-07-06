@@ -48,9 +48,9 @@ This document is intended for DevOps engineers, site reliability engineers (SREs
 
 In addition to the core services listed in the Introduction above, the SUSE Rancher deployment includes the following components:
 
-- MySQL:
-- Nginx:
-- Key Rotation:
+- MySQL: The database used to store configuration, people clients, sessions and other data needed for Gluu Flex operation.
+- Nginx: 
+- Key Rotation: 
 - Cert Manager:
 - Configuration job:
 - ConfigMap: 
@@ -76,10 +76,6 @@ In addition to the core services listed in the Introduction above, the SUSE Ranc
 - Essential tools and CLI utilities installed on your local workstation and are available in your `$PATH`: `curl`, `kubectl`
 
 - An entry in the `/etc/hosts` file of your local workstation to resolve the hostname of the Gluu Flex installation. 
-
-```
-3.65.27.95 demoexample.gluu.org
-```
 
 ## Installation 
 
