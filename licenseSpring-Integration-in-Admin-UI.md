@@ -39,7 +39,7 @@ After the product is created, we have created 2 `time-limited` licenses under `G
 
 The License credentials can be seen on the Setting --> Keys. Here `API key` and `Shared key` is displayed, and the Management key can be generated.
 
-![](https://github.com/duttarnab/test/blob/master/Management_Keys.png?raw=true)
+![](https://github.com/duttarnab/test/blob/master/License_cred.png?raw=true)
 
 ### Admin UI
 
