@@ -10,17 +10,17 @@ SUSE Rancher’s helm-based deployment approach simplifies the deployment and co
 
 The key services of Flex include:
 
-- **Jans Auth Server**:  OAuth Authorization Server and OpenID Connect Provider APIs for person and software authentication.
+- **Jans Auth Server**:  This component is the OAuth Authorization Server, the OpenID Connect Provider, the UMA Authorization Server for person and software authentication. This service must be internet facing.
  
-- **Jans Fido**: API for enrollment and authentication with physical tokens (USB or Bluetooth), platform authenticators or passkeys.
+- **Jans Fido**: This component provides the server side endpoints to enroll and validate devices that use FIDO. It provides both FIDO U2F (register, authenticate) and FIDO 2 (attestation, assertion) endpoints. This service must be internet facing.
  
-- **Jans SCIM**: API for user management.
+- **Jans SCIM**: System for Cross-domain Identity Management (SCIM) is JSON/REST API to manage user data. Use it to add, edit and update user information. This service should not be Internet facing.
 
-- **Jans Config API**: Configures all Janssen components.
+- **Jans Config API**: The API to configure the auth-server and other components is consolidated in this component. This service should not be Internet-facing.
 
-- **Gluu Casa**: Self-service web portal which enables people to manage their MFA credentials.
+- **Gluu Casa**: Casa ('Casa') is a self-service web portal for end-users to manage authentication and authorization preferences for their account in the Server. Self-service web portal which enables people to manage their MFA credentials.
 
-- **Gluu Admin UI**: Web admin tool for ad hoc configuration.
+- **Gluu Admin UI**: Web admin tool for ad-hoc configuration.
 
 ## Scope 
 
@@ -48,10 +48,9 @@ This document is intended for DevOps engineers, site reliability engineers (SREs
 
 In addition to the core services listed in the Introduction above, the SUSE Rancher deployment includes the following components:
 
-- MySQL: The database used to store configuration, people clients, sessions and other data needed for Gluu Flex operation.
-- Nginx: 
-- Key Rotation: 
-- Cert Manager:
+- MySQL: SQL database dialect used to store configuration, people clients, sessions and other data needed for Gluu Flex operation.
+- Key Rotation: Key rotation is a cronjob that implements Cert Manager to rotate the auth keys
+- Cert Manager: Cert Manager is used for managing certificates lifecycle.
 - Configuration job:
 - ConfigMap: 
 - Secrets store:
@@ -156,6 +155,15 @@ The running deployment and services of different Gluu Flex components like `casa
 
 ## Testing Admin UI
 
+You would need to provide 4 keys to log into the Admin UI as shown in the screenshot below.
+
+    - Api Key
+    - Product Code
+    - Shared Key
+    - Management Key
+
+<img width="1507" alt="Screenshot 2022-07-06 at 22 34 47" src="https://user-images.githubusercontent.com/17182751/177629024-2f113b9e-b2d9-4046-841b-ef57f8329a1c.png">
+
 Login to the Gluu Admin UI. To do this, you’ll have to make an ssh tunnel, because the Admin UI is not Internet facing. 
 
 You should be able to login as user admin. Remember, the password was set during installation.
@@ -164,7 +172,9 @@ You should also add another test user for foo via the admin UI, and this user sh
 
 ## Testing Casa
 
-Although you have not enabled two-factor authentication yet, you should still be able to login to Casa as the admin user. Point your browser to [https://demoexample.gluu.org/casa](https://demoexample.gluu.org)
+Although you have not enabled two-factor authentication yet, you should still be able to login to Casa as the admin user. Point your browser to https://demoexample.gluu.org/casa and you should be welcomed by the Casa login page as shown below.
+
+<img width="1503" alt="Screenshot 2022-07-06 at 22 39 49" src="https://user-images.githubusercontent.com/17182751/177629838-20b3140f-3d28-4b63-a275-c8ce54f6a096.png">
 
 ## Enabling Two Factor Authentication
 
