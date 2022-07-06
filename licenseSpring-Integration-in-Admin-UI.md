@@ -1,6 +1,6 @@
 ## License Types
 
-The LicenseSpring platform can currently handle the following license models:
+The [LicenseSpring](https://licensespring.com/) platform can currently handle the following license models:
 
 - **Perpetual **: Once Activated, the license never expires
 - **Time Limited**: The license will expire at a predetermined time in the future after it has been activated
@@ -35,16 +35,23 @@ Reference: https://docs.licensespring.com/docs/getting-started
 After the product is created, we have created 2 `time-limited` licenses under `Gluu Admin UI` product. The `license-key` of these licenses are used in development/testing environments. We can create a license key for each customer under the same `Gluu Admin UI` product.
 ![](https://github.com/GluuFederation/gluu-admin-ui/blob/main/docs/admin-ui-licenses.png?raw=true)
 
+### Management keys
+
+The Management keys can be generated from the Setting --> Keys tab.
+
+![](https://github.com/duttarnab/test/blob/master/Management_Keys.png?raw=true)
+
 ### Admin UI
 
-1. On visiting Admin UI after installation it will show the below screen asking for `api_key`, `product_code`, `shared_key`and management_key.
+1. On visiting Admin UI after installation it will show the below screen asking for `api_key`, `product_code`, `shared_key`and `management_key`.
+
 ![](https://github.com/duttarnab/test/blob/master/license_api_screen.png?raw=true)
 
 2. User will need to enter the asked credentials and submit. On submitting the correct credentials it will ask `License-Key` on the next page. The user will need to enter a valid license key and submit.
 
-3. This will be one time activity and the application will not ask for license credentials again until their expiry.
+3. This is one-time activity and the application will not ask for license credentials again until their expiry.
 
-4. After login to Admin UI, the user will be able to see license details at the `Home-->License Details` menu. 
+4. After login to Admin UI, the user will be able to see license details at the `Home--> License Details` menu. 
 
 ![](https://github.com/GluuFederation/gluu-admin-ui/blob/main/docs/admin-ui-license-details.png?raw=true)
 
