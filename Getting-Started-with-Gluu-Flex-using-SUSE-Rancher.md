@@ -16,9 +16,9 @@ The key services of Flex include:
  
 - **Jans SCIM**: API for user management.
 
-- **Jans Config API**: Configures all Janssen.
+- **Jans Config API**: Configures all Janssen components.
 
-- **Gluu Casa**: Self-service web portal which enables people to manage their credentials.
+- **Gluu Casa**: Self-service web portal which enables people to manage their MFA credentials.
 
 - **Gluu Admin UI**: Web admin tool.  
 
