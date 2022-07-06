@@ -219,9 +219,11 @@ Using local docker containers, our approach is to first register a client, then 
 
 ### Create an Application Container
 
-1. Create a project folder named `test` and add the following files;
+An application docker container will be run locally which will act as the protected resource (PR) / external application. The following files have code for the small application. We shall create a directory locally / on your machine called `test` and add the files.
 
-`app.conf`
+1. First create a project folder named `test` by running `mkdir test && cd test` and add the following files with their content; 
+
+`app.conf `
 
 ```
 ServerRoot "/usr/local/apache2"
@@ -340,7 +342,7 @@ OIDCRedirectURI https://test.apache.rp.io/callback
 </Location>
 ```
 
-2. Start an Apache container serving some static content. This container will play the role of an application being protected by the authenticating reverse proxy.
+2. After, run an Apache container which will play the role of an application being protected by the authenticating reverse proxy.
 
     ```
     docker run -dit -p 8110:80 \
