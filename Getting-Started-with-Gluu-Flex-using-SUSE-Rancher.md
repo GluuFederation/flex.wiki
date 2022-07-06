@@ -137,7 +137,7 @@ The running deployment and services of different Gluu Flex components like `casa
 3.65.27.95 demoexample.gluu.org
 ```
 
-## Testing Configuration endpoints
+#### Testing Configuration endpoints
 
 3. Go to the browser and try accessing some Gluu Flex endpoints like `https://demoexample.gluu.org/.well-known/fido2-configuration` that we worked with in this example. You should get a similar response like the one below;
 
