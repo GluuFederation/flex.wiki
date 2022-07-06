@@ -73,9 +73,9 @@ In addition to the core services listed in the Introduction above, the SUSE Ranc
 
 - Docker running locally (Linux preferred)
 
-- Essential tools and CLI utilities installed on your local workstation and are available in your $PATH E.g. curl, Kubectl
+- Essential tools and CLI utilities installed on your local workstation and are available in your `$PATH`: `curl`, `kubectl`
 
-- The IP of the SUSE vm need to get mapped inside /etc/hosts with the domain chosen for gluu, E.g. if it's the domain you used in the setup is demoexample.gluu.org
+- An entry in the `/etc/hosts` file of your local workstation to resolve the hostname of the Gluu Flex installation. 
 
 ```
 3.65.27.95 demoexample.gluu.org
