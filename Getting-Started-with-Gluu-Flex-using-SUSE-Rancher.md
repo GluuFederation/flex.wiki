@@ -24,7 +24,7 @@ The key services of Flex include:
 
 ## Scope 
 
-In this Quickstart Guide, we’ll; 
+In this Quickstart Guide, we will: 
 1. Deploy Flex and add some users
 2. Enable two-factor authentication
 3. Authentication is not useful unless it protects something. So in this Quickstart, we’ll show how to protect the SUSE Rancher UI with Flex
