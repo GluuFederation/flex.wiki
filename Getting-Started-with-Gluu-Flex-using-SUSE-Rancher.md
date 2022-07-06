@@ -12,7 +12,7 @@ The key services of Flex include:
 
 - **Jans Auth Server**:  OAuth Authorization Server and OpenID Connect Provider APIs for person and software authentication.
  
-- **Jans Fido**: API for enrolment and authentication with physical tokens (USB or Bluetooth), platform authenticators or passkeys.
+- **Jans Fido**: API for enrollment and authentication with physical tokens (USB or Bluetooth), platform authenticators or passkeys.
  
 - **Jans SCIM**: API for user management.
 
