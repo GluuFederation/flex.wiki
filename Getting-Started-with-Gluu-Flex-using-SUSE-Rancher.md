@@ -199,7 +199,14 @@ Using local docker containers, our approach is to first register a client, then 
 
 ### Register an OpenID Connect client 
 
-1. On Janssen server, register a new client. Do this in the Flex Admin UI. There are two ways you can register OIDC client with Janssen server, Manual Client Registration and Dynamic Client Registration (DCR). Take key note on the following properties.
+On Janssen server, register a new client. Do this in the Flex Admin UI. There are two ways you can register OIDC client with Janssen server, Manual Client Registration and Dynamic Client Registration (DCR).
+
+1. Get schema file using this command
+
+    `/opt/jans/jans-cli/config-cli.py --schema /components/schemas/Client`
+
+2. Add values for required params and store this JSON in a text file. Take key note on the following properties.
+
     
     ```
     displayName: <name-of-choice>
@@ -215,13 +222,17 @@ Using local docker containers, our approach is to first register a client, then 
     grantTypes: authorization_code
     ```
 
-2. After the client is successfully registered, there will be data that describes the newly registered client. Some of these values, like `inum` and `clientSecret`, will be required before we configure `mod_auth_openidc` So keep in mind that we shall get back to this.
+3. Now you can use this text file as input to the command below and register your client
+
+    `/opt/jans/jans-cli/config-cli.py --operation-id post-oauth-openid-clients --data <path>/schema-json-file.json`
+
+4. After the client is successfully registered, there will be data that describes the newly registered client. Some of these values, like `inum` and `clientSecret`, will be required before we configure `mod_auth_openidc` So keep in mind that we shall get back to this.
 
 ### Create an Application Container
 
 An application docker container will be run locally which will act as the protected resource (PR) / external application. The following files have code for the small application. We shall create a directory locally / on your machine called `test` and add the files.
 
-1. First create a project folder named `test` by running `mkdir test && cd test` and add the following files with their content; 
+5. First create a project folder named `test` by running `mkdir test && cd test` and add the following files with their content; 
 
 `app.conf `
 
@@ -342,7 +353,7 @@ OIDCRedirectURI https://test.apache.rp.io/callback
 </Location>
 ```
 
-2. After, run an Apache container which will play the role of an application being protected by the authenticating reverse proxy.
+6. After, run an Apache container which will play the role of an application being protected by the authenticating reverse proxy.
 
     ```
     docker run -dit -p 8110:80 \
@@ -354,7 +365,7 @@ OIDCRedirectURI https://test.apache.rp.io/callback
 
 Note that we are using a popular pre-built image useful for acting as a reverse proxy for authentication in front of an application. It contains a stripped down Apache with minimal modules, and adds the `mod_auth_openidc` module for performing OpenID Connect authentication.
 
-3. Make a test curl command call to ensure you get back some content as shown in the screenshot below
+7. Make a test curl command call to ensure you get back some content as shown in the screenshot below
 
     ```
     curl http://localhost:8110/user.shtml
@@ -369,7 +380,7 @@ We shall use Apache, but this time we use a Docker image that has `mod_auth_oidc
 
 In order to use this, you will need to have registered a new OpenID Connect client on Janssen server. We did that in the step 1 above
 
-4. Add the following files in the `test` folder.
+8. Add the following files in the `test` folder.
 
 `oidc.conf`
 
@@ -513,13 +524,13 @@ Include conf/extra/secret.conf
 Include conf/extra/oidc.conf
 ```
 
-5. Copy the provided sample secret.conf file
+9. Copy the provided sample secret.conf file
 
     ```
     cp gluu.secret.conf local.secret.conf
     ```
 
-6. Edit the file to include the client secret for the client you created during DCR, and add a securely generated pass phrase for the session keys
+10. Edit the file to include the client secret for the client you created during DCR, and add a securely generated pass phrase for the session keys
 
     ```
     docker build --pull -t apache-oidc -f Dockerfile .
@@ -532,25 +543,25 @@ Include conf/extra/oidc.conf
            --name apache-proxy apache-oidc
     ```
 
-7. Now open a fresh web browser with private (incognito) mode, and go to this url
+11. Now open a fresh web browser with private (incognito) mode, and go to this url
 
     ```
     http://localhost:8111/user.shtml
     ```
 
-8. To check the proxy logs
+12. To check the proxy logs
 
     ```
     docker logs -f apache-proxy
     ```
 
-9. To see the app logs
+13. To see the app logs
 
     ```
     docker logs -f apache-app
     ```
 
-10. Should you modify the configuration files, just restart the proxy.
+14. Should you modify the configuration files, just restart the proxy.
 
     ```
     docker restart apache-proxy
