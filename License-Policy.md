@@ -1,8 +1,6 @@
 # License Policy
 
-## Overview
-
-We using licenseSpring in Admin UI to enforce licensing. 
+Admin UI uses [licenseSpring](https://licensespring.com) platform to enforce licensing. Users can generate license credentials from Gluu public website.
 
 ## Trial License Policy
 
