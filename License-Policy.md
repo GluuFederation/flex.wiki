@@ -2,7 +2,7 @@
 
 Admin UI uses [licenseSpring](https://licensespring.com) platform to enforce licensing. The new customer can try Gluu Flex for 30 days by generating a trial license from Gluu public website. 
 
-Once the customer is accustomed to working with Flex then can generate a Standard (Paid) Flex license from the Gluu website.
+Once accustomed to working with Flex then the customer can generate a Standard (Paid) Flex license from the Gluu website.
 
 ## Trial License Policy
 
