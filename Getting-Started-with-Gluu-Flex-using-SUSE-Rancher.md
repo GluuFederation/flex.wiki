@@ -1,9 +1,5 @@
 <!--- [Give the motivation for the guide, its scope, and its intended audience.] -->
 
-
-![gluu-flex-building-blocks](https://user-images.githubusercontent.com/47318409/177173095-360d0224-d26a-4182-9c49-1076cccf03ba.png)
-
-
 ## Introduction 
 
 Gluu Flex (“Flex”) is a cloud native digital identity platform which enables organisations to authenticate and authorize people and software through the use of open standards like OpenID Connect, OAuth and FIDO. 
@@ -25,6 +21,9 @@ The key services of Flex include:
 - **Gluu Casa**: Casa ('Casa') is a self-service web portal for end-users to manage authentication and authorization preferences for their account in the Server. Self-service web portal which enables people to manage their MFA credentials.
 
 - **Gluu Admin UI**: Web admin tool for ad-hoc configuration.
+
+
+![gluu-flex-building-blocks](https://user-images.githubusercontent.com/47318409/177173095-360d0224-d26a-4182-9c49-1076cccf03ba.png| width=400)
 
 ## Scope 
 
