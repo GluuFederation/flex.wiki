@@ -1,5 +1,9 @@
 <!--- [Give the motivation for the guide, its scope, and its intended audience.] -->
 
+
+![gluu-flex-building-blocks](https://user-images.githubusercontent.com/47318409/177173095-360d0224-d26a-4182-9c49-1076cccf03ba.png)
+
+
 ## Introduction 
 
 Gluu Flex (“Flex”) is a cloud native digital identity platform which enables organisations to authenticate and authorize people and software through the use of open standards like OpenID Connect, OAuth and FIDO. 
@@ -40,11 +44,6 @@ This document is intended for DevOps engineers, site reliability engineers (SREs
 
 
 ![gluucloudnative-jans](https://user-images.githubusercontent.com/47318409/177173069-2d2d6c79-e226-4cca-a14e-92caf3cd7353.png)
-
----
-
-![gluu-flex-building-blocks](https://user-images.githubusercontent.com/47318409/177173095-360d0224-d26a-4182-9c49-1076cccf03ba.png)
-
 
 In addition to the core services listed in the Introduction above, the SUSE Rancher deployment includes the following components:
 
