@@ -10,17 +10,19 @@ SUSE Rancher’s helm-based deployment approach simplifies the deployment and co
 
 The key services of Flex include:
 
-- **Jans Auth Server**:  This component is the OAuth Authorization Server, the OpenID Connect Provider, the UMA Authorization Server for person and software authentication. This service must be internet facing.
+- **Jans Auth Server**:  REQUIRED: This component is the OAuth Authorization Server, the OpenID Connect Provider, the UMA Authorization Server for person and software authentication. This service must be internet facing.
  
-- **Jans Fido**: This component provides the server side endpoints to enroll and validate devices that use FIDO. It provides both FIDO U2F (register, authenticate) and FIDO 2 (attestation, assertion) endpoints. This service must be internet facing.
- 
-- **Jans SCIM**: System for Cross-domain Identity Management (SCIM) is JSON/REST API to manage user data. Use it to add, edit and update user information. This service should not be Internet facing.
-
-- **Jans Config API**: The API to configure the auth-server and other components is consolidated in this component. This service should not be Internet-facing.
-
-- **Gluu Casa**: Casa ('Casa') is a self-service web portal for end-users to manage authentication and authorization preferences for their account in the Server. Self-service web portal which enables people to manage their MFA credentials.
+- **Jans Config API**: REQUIRED: The API to configure the auth-server and other components is consolidated in this component. This service should not be Internet-facing.
 
 - **Gluu Admin UI**: Web admin tool for ad-hoc configuration.
+
+- **Jans Fido**: This component provides the server side endpoints to enroll and validate devices that use FIDO. It provides both FIDO U2F (register, authenticate) and FIDO 2 (attestation, assertion) endpoints. This service must be Internet facing.
+ 
+- **Jans SCIM**: System for Cross-domain Identity Management ([SCIM](http://www.simplecloud.info/)) is JSON/REST API to manage user data. Use it to add, edit and update user information. This service should not be Internet facing.
+
+- **Gluu Casa**: A self-service web portal for end-users to manage authentication and authorization preferences for their account in Gluu Flex server. Typically, it enables people to manage their MFA credentials, like FIDO tokens and OTP authenticators. It's also extensible, if your organization has any other self-service requirements.
+
+#### Building Blocks
 
 ![building_blocks_small](https://user-images.githubusercontent.com/3717101/179056897-99ac7c2b-49f5-4fe3-9029-a355f3aee45c.png)
 
