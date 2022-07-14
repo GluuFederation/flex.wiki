@@ -23,7 +23,7 @@ The key services of Flex include:
 - **Gluu Admin UI**: Web admin tool for ad-hoc configuration.
 
 
-![gluu-flex-building-blocks](https://user-images.githubusercontent.com/47318409/177173095-360d0224-d26a-4182-9c49-1076cccf03ba.png | width=400)
+![gluu-flex-building-blocks](https://user-images.githubusercontent.com/47318409/177173095-360d0224-d26a-4182-9c49-1076cccf03ba.png | width=400px)
 
 ## Scope 
 
