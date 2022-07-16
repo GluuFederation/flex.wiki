@@ -138,17 +138,21 @@ The running deployment and services of different Gluu Flex components like `casa
 
 #### Testing Configuration endpoints
 
-3. Go to the browser and try accessing some Gluu Flex endpoints like `https://demoexample.gluu.org/.well-known/fido2-configuration` that we worked with in this example. You should get a similar response like the one below;
+3. Try accessing some Gluu Flex endpoints like `https://demoexample.gluu.org/.well-known/openid-configuration` in the browser and you'll get back a json response;
 
-    ```
-    {"version":"1.1","issuer":"https://demoexample.gluu.org","attestation":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/attestation","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/result"},"assertion":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/assertion","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/result"}}
-     ```
+<img width="1508" alt="Screenshot 2022-07-17 at 02 27 17" src="https://user-images.githubusercontent.com/17182751/179374985-479aff51-85bb-4f13-bf23-bb31047a50d3.png">
 
-4. Kindly note that you can also access those endpoints via curl command, E.g.
+4. Note that you can also access those endpoints via curl command, E.g.
 
     ```
     curl -k https://demoexample.gluu.org/.well-known/openid-configuration
     ```
+
+    You should get a similar response like the one below;
+
+    ```
+    {"version":"1.1","issuer":"https://demoexample.gluu.org","attestation":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/attestation","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/result"},"assertion":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/assertion","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/result"}}
+     ```
 
 5. You can do the same for every ingress of each component that you want to access publicly from the browser.
 
