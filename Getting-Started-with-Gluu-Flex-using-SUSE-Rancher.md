@@ -150,24 +150,20 @@ The running deployment and services of different Gluu Flex components like `casa
 
     You should get a similar response like the one below;
 
-    ```
-    {"version":"1.1","issuer":"https://demoexample.gluu.org","attestation":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/attestation","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/result"},"assertion":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/assertion","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/result"}}
-     ```
+    `{"version":"1.1","issuer":"https://demoexample.gluu.org","attestation":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/attestation","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/result"},"assertion":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/assertion","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/result"}}`
 
 5. You can do the same for every ingress of each component that you want to access publicly from the browser.
 
 ## Testing Admin UI
 
-You would need to provide 4 keys to log into the Admin UI as shown in the screenshot below.
+You would need to provide 4 keys to log into the Admin UI as shown in the screenshot below. Reach out to get test keys that you can test with.
 
     - Api Key
     - Product Code
     - Shared Key
     - Management Key
 
-<img width="1507" alt="Screenshot 2022-07-06 at 22 34 47" src="https://user-images.githubusercontent.com/17182751/177629024-2f113b9e-b2d9-4046-841b-ef57f8329a1c.png">
-
-Login to the Gluu Admin UI. To do this, you’ll have to make an ssh tunnel, because the Admin UI is not Internet facing. 
+<img width="1507" alt="Screenshot 2022-07-06 at 22 34 47" src="https://user-images.githubusercontent.com/17182751/177629024-2f113b9e-b2d9-4046-841b-ef57f8329a1c.png"> 
 
 You should be able to login as user admin. Remember, the password was set during installation.
 
@@ -210,22 +206,93 @@ On Janssen server, register a new client. Do this in the Flex Admin UI. There ar
 
 2. Add values for required params and store this JSON in a text file. Take key note on the following properties.
 
+    `schema-json-file.json`
     
     ```
-    displayName: <name-of-choice>
-    application Type: web
-    includeClaimsInIdToken  [false]: 
-    Populate optional fields? y
-    clientSecret: <secret-of-your-choice>
-    subjectType: public
-    tokenEndpointAuthMethod: client_secret_basic
-    redirectUris: http://localhost:8111/oauth2callback
-    scopes: email_,openid_,profile
-    responseTypes: code
-    grantTypes: authorization_code
+    {
+        "dn": null,
+        "inum": null,
+        "displayName": "flux",
+        "clientSecret": "flux",
+        "frontChannelLogoutUri": null,
+        "frontChannelLogoutSessionRequired": null,
+        "registrationAccessToken": null,
+        "clientIdIssuedAt": null,
+        "clientSecretExpiresAt": null,
+        "redirectUris": [
+            "https://demoexample.gluu.org/device-code"
+        ],
+        "claimRedirectUris": null,
+        "responseTypes": [
+            "code"
+        ],
+        "grantTypes": [
+            "authorization_code"
+        ],
+        "applicationType": "web",
+        "contacts": null,
+        "idTokenTokenBindingCnf": null,
+        "logoUri": null,
+        "clientUri": null,
+        "policyUri": null,
+        "tosUri": null,
+        "jwksUri": null,
+        "jwks": null,
+        "sectorIdentifierUri": null,
+        "subjectType": "public",
+        "idTokenSignedResponseAlg": null,
+        "idTokenEncryptedResponseAlg": null,
+        "idTokenEncryptedResponseEnc": null,
+        "userInfoSignedResponseAlg": null,
+        "userInfoEncryptedResponseAlg": null,
+        "userInfoEncryptedResponseEnc": null,
+        "requestObjectSigningAlg": null,
+        "requestObjectEncryptionAlg": null,
+        "requestObjectEncryptionEnc": null,
+        "tokenEndpointAuthMethod": "client_secret_basic",
+        "tokenEndpointAuthSigningAlg": null,
+        "defaultMaxAge": null,
+        "requireAuthTime": null,
+        "defaultAcrValues": null,
+        "initiateLoginUri": null,
+        "postLogoutRedirectUris": null,
+        "requestUris": null,
+        "scopes": [
+            "email",
+            "openid",
+            "profile"
+        ],
+        "claims": null,
+        "trustedClient": false,
+        "lastAccessTime": null,
+        "lastLogonTime": null,
+        "persistClientAuthorizations": null,
+        "includeClaimsInIdToken": false,
+        "refreshTokenLifetime": null,
+        "accessTokenLifetime": null,
+        "customAttributes": null,
+        "customObjectClasses": null,
+        "rptAsJwt": null,
+        "accessTokenAsJwt": null,
+        "accessTokenSigningAlg": null,
+        "disabled": false,
+        "authorizedOrigins": null,
+        "softwareId": null,
+        "softwareVersion": null,
+        "softwareStatement": null,
+        "attributes": null,
+        "backchannelTokenDeliveryMode": null,
+        "backchannelClientNotificationEndpoint": null,
+        "backchannelAuthenticationRequestSigningAlg": null,
+        "backchannelUserCodeParameter": null,
+        "expirationDate": null,
+        "deletable": false,
+        "jansId": null,
+        "description": null
+    }
     ```
 
-3. Now you can use this text file as input to the command below and register your client
+3. Now you can use that json file as input to the command below and register your client
 
     `/opt/jans/jans-cli/config-cli.py --operation-id post-oauth-openid-clients --data <path>/schema-json-file.json`
 
