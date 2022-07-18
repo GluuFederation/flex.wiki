@@ -212,15 +212,15 @@ On Janssen server, register a new client. Do this in the Flex Admin UI. There ar
     {
         "dn": null,
         "inum": null,
-        "displayName": "flux",
-        "clientSecret": "flux",
+        "displayName": "<name-of-choice>",
+        "clientSecret": "<secret-of-your-choice>",
         "frontChannelLogoutUri": null,
         "frontChannelLogoutSessionRequired": null,
         "registrationAccessToken": null,
         "clientIdIssuedAt": null,
         "clientSecretExpiresAt": null,
         "redirectUris": [
-            "https://demoexample.gluu.org/device-code"
+            "<your-uri-here>"
         ],
         "claimRedirectUris": null,
         "responseTypes": [
