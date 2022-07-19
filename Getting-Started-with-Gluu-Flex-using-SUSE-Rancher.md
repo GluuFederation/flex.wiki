@@ -29,6 +29,7 @@ The key services of Flex include:
 ## Scope 
 
 In this Quickstart Guide, we will: 
+
 1. Deploy Flex and add some users
 2. Enable two-factor authentication
 3. Configure the SUSE Rancher UI as an OpenID Connect Relying Party
@@ -42,18 +43,95 @@ This document is intended for DevOps engineers, site reliability engineers (SREs
 
 ## Technical overview
 
-
 ![gluucloudnative-jans](https://user-images.githubusercontent.com/47318409/177173069-2d2d6c79-e226-4cca-a14e-92caf3cd7353.png)
 
 In addition to the core services listed in the Introduction above, the SUSE Rancher deployment includes the following components:
 
 - MySQL: SQL database dialect used to store configuration, people clients, sessions and other data needed for Gluu Flex operation.
 - Key Rotation: Key rotation is a cronjob that implements Cert Manager to rotate the auth keys
-- Cert Manager: Cert Manager is used for managing certificates lifecycle.
-- Configuration job:
-- ConfigMap: 
-- Secrets store:
-- Persistence job:
+- Cert Manager: Cert Manager is used for managing X.509 certificates and crypto keys lifecycle in Janssen Server.
+- Configuration job: This job loads (generate/restore) and dumps (backup) the configuration and secrets.
+- ConfigMap: Stores configuration about Flex environment setup.
+- Secrets: Contains sensitive or confidential data such as a password, a token, or a key.
+- Persistence job: This job loads initial data for LDAP or Couchbase.
+
+## Config and Secret keys
+
+The Configuration job creates a set of secrets and configurations used by all services in the Flex setup.
+
+To check the values of the secret keys in the deployment run:
+
+```bash
+kubectl get secrets gluu -n <namespace> -o yaml
+```
+
+To check the values of the configuration keys on the current deployment run :
+
+```bash
+kubectl get configmap  gluu -n <namespace> -o yaml
+```
+
+### Gluu Config Keys
+
+| Key                                           | Example Values                                     |
+| --------------------------------------------- | -------------------------------------------------- |
+| `admin_email`                                 | `support@gluu.org`                                 |
+| `admin_inum`                                  | `d3afef58-c026-4514-9d4c-e0a3efb4c29d `            |
+| `admin_ui_client_id`                          | `1901.a6575c1e-4688-4c11-8c95-d9e570b13ee8`        |
+| `auth_enc_keys`                               | `RSA1_5 RSA-OAEP`                                  |
+| `auth_key_rotated_at`                         | `1653517558`                                       |
+| `auth_legacyIdTokenClaims`                    | `false`                                            |
+| `auth_openidScopeBackwardCompatibility`       | `false`                                            |
+| `auth_openid_jks_fn`                          | `/etc/certs/auth-keys.jks`                         |
+| `auth_openid_jwks_fn`                         | `/etc/certs/auth-keys.json`                        |
+| `casa_client_id`                              | `0008-db36db1f-025e-4164-aeed-f82df064eee8`        |
+| `auth_sig_keys`                               | `RS256 RS384 RS512 ES256 ES384 ES512 PS256 PS384 PS512` |
+| `city`                                        | `Austin`                                           |
+| `country_code`                                | `US`                                               |
+| `default_openid_jks_dn_name`                  | `CN=Janssen Auth CA Certificate`                   |
+| `fido2ConfigFolder`                           | `/etc/jans/conf/fido2`                             |
+| `hostname`                                    | `demoexample.gluu.org`                             |
+| `jca_client_id`                               | `1801.4df6c3ba-ebf6-4836-8fb5-6da927586f61`        |
+| `optional_scopes`                             | `[\"casa\", \"sql\", \"fido2\", \"scim\"]`         |
+| `orgName`                                     | `Gluu`                                             |
+| `role_based_client_id`                        | `2000.9313cd4b-147c-4a67-96be-8a69ddbaf7e9`        |
+| `scim_client_id`                              | `1201.1cbcc731-3fca-4668-a480-1b5f5a7d6a53`        |
+| `state`                                       | `TX`                                               |
+| `token_server_admin_ui_client_id`             | `1901.57a858dc-69f3-4967-befe-e089fe376638`        |
+
+
+### Gluu Secret Keys
+
+| Key                                           | Example Values                                     |
+| --------------------------------------------- | -------------------------------------------------- |
+| `admin_ui_client_encoded_pw`                  | `QlBMMTZUZWVYeWczVlpNUk1XN0pzdzrg`                 |
+| `admin_ui_client_pw`                          | `WnJYZEcyVlNBWG9d `                                |
+| `auth_jks_base64`                             | `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`           |
+| `auth_openid_jks_pass`                        | `TWZoR3Rlb0NnUHEP`                                 |
+| `auth_openid_key_base64`                      | `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`           |
+| `casa_client_encoded_pw`                      | `b3NabG9oVGNncFVVWFpxNEJMU3V0dzrg`                 |
+| `casa_client_pw`                              | `M1g0Z1dEbGNPQ19d `                                |
+| `encoded_admin_password`                      | `e3NzaGF9eGpOaDRyblU3dzJZbmpPclovMUlheTdkR0RrOTdLejFVK2p3TWc9PQe8` |
+| `encoded_salt`                                | `Um9NSEJnOU9IbTRvRkJHVVZETVZIeXEP`                 |
+| `jca_client_encoded_pw`                       | `Um9NSEJnOU9IbTRvRkJHVVZETVZIeX58`                 |
+| `jca_client_pw`                               | `Um9NSEJnOU9IbTRvR`                                |
+| `otp_configuration`                           | `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`           |
+| `pairwiseCalculationKey`                      | `ZHd2VW01Y3VOUW6638ZHd2VW`                         |
+| `pairwiseCalculationSalt`                     | `ZHd2VW01Y3VOUW6638ZHd2VW0`                        |
+| `plugins_admin_ui_properties`                 | `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`           |
+| `role_based_client_encoded_pw`                | `ZHd2VW01Y3VOUW66388PS512`                         |
+| `role_based_client_pw`                        | `AusZHd2VW01Y3VOUW6638`                            |
+| `scim_client_encoded_pw`                      | `UZHd2VW01Y3VOUW6638ZHd2VW01Y3VOUW6638`            |
+| `scim_client_pw`                              | `ZHd2VW01Y3VOUW6638`                               |
+| `sql_password`                                | `ZHd2VW01Y3V638`                                   |
+| `ssl_ca_cert`                                 | `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`           |
+| `ssl_ca_key`                                  | `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`           |
+| `ssl_cert`                                    | `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`           |
+| `ssl_csr`                                     | `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`           |
+| `ssl_key`                                     | `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`           |
+| `super_gluu_creds`                            | `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx3`          |
+| `token_server_admin_ui_client_encoded_pw`     | `Q1Z1cmtYWUlYSVg4U2tLTldVcnZVTUF`                  |
+| `token_server_admin_ui_client_pw`             | `ZHd2VW01Y3VOUW6638`                               |
 
 <!--- [Be sure to clearly state prerequisites for this guide.  Reference other documents to provide guidance where possible.  Include any special consideration notes.] -->
 
@@ -73,7 +151,7 @@ In addition to the core services listed in the Introduction above, the SUSE Ranc
 
 - Essential tools and CLI utilities installed on your local workstation and are available in your `$PATH`: `curl`, `kubectl`
 
-- An entry in the `/etc/hosts` file of your local workstation to resolve the hostname of the Gluu Flex installation. 
+- An entry in the `/etc/hosts` file of your local workstation to resolve the hostname of the Gluu Flex installation. This step is for testing purposes. 
 
 ## Installation 
 
