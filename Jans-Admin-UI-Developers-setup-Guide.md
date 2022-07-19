@@ -16,7 +16,7 @@
 The last command creates a $JETTY_BASE/start.d/ directory and other directories that contain the configuration of the server, including the $JETTY_BASE/webapps/ directory, in which standard *.war files can be deployed.
 ### Installation Steps
 
-Note: Rather than following step 1 and 2 you can directly download war from `https://jenkins.jans.io/maven/io/jans/jans-config-api-server/1.0.0-SNAPSHOT/jans-config-api-server-1.0.0-SNAPSHOT.war` and rename it to `jans-config-api.war`.
+Note: Rather than following step 1 and 2 you can directly download war from `https://jenkins.jans.io/maven/io/jans/jans-config-api-server/<latest_version>/jans-config-api-server-1.0.0-SNAPSHOT.war` and rename it to `jans-config-api.war`.
 
 1. Clone `Jans Config Api` using the below command.
 
@@ -39,7 +39,7 @@ mvn clean install -Dmaven.test.skip=true
 5. Create `$JETTY_BASE/custom/libs` and `$JETTY_BASE/custom/config` directories.
 
 6. Copy admin-ui plugin jar from `jans-config-api\plugins\admin-ui-plugin\target\admin-ui-plugin-distribution.jar` to `$JETTY_BASE/custom/libs`.
-Note: admin-ui-plugin-distribution.jar can be downloaded from `https://jenkins.jans.io/maven/io/jans/jans-config-api/plugins/admin-ui-plugin/1.0.0-SNAPSHOT/admin-ui-plugin-1.0.0-SNAPSHOT-distribution.jar` (and rename to admin-ui-plugin-distribution.jar).
+Note: admin-ui-plugin-distribution.jar can be downloaded from `https://jenkins.jans.io/maven/io/jans/jans-config-api/plugins/admin-ui-plugin/<latest_version>/admin-ui-plugin-1.0.0-SNAPSHOT-distribution.jar` (and rename to admin-ui-plugin-distribution.jar).
 7. Create `$JETTY_BASE/custom/config/auiConfiguration.properties` with following contents.
 
 ```
