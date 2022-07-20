@@ -493,8 +493,8 @@ OIDCResponseType code
 OIDCScope "openid email profile"
 OIDCProviderTokenEndpointAuth client_secret_basic
 OIDCSSLValidateServer Off
-OIDCRedirectURI https://test.apache.rp.io/callback
-
+OIDCRedirectURI http://localhost:8111/oauth2callback
+OIDCCryptoPassphrase <crypto-passphrase-of-choice>
 <Location "/">
     Require valid-user
     AuthType openid-connect
@@ -672,44 +672,38 @@ Include conf/extra/secret.conf
 Include conf/extra/oidc.conf
 ```
 
-9. Copy the provided sample secret.conf file
-
-    ```
-    cp gluu.secret.conf local.secret.conf
-    ```
-
-10. Edit the file to include the client secret for the client you created during DCR, and add a securely generated pass phrase for the session keys
+9. Edit the file to include the client secret for the client you created during DCR, and add a securely generated pass phrase for the session keys
 
     ```
     docker build --pull -t apache-oidc -f Dockerfile .
 
     docker run -dit -p 8111:80 \
            -v "$PWD/proxy.conf":/usr/local/apache2/conf/httpd.conf \
-           -v "$PWD/local.secret.conf":/usr/local/apache2/conf/extra/secret.conf \
+           -v "$PWD/gluu.secret.conf":/usr/local/apache2/conf/extra/secret.conf \
            -v "$PWD/oidc.conf":/usr/local/apache2/conf/extra/oidc.conf \
            --link apache-app:app \
            --name apache-proxy apache-oidc
     ```
 
-11. Now open a fresh web browser with private (incognito) mode, and go to this url
+10. Now open a fresh web browser with private (incognito) mode, and go to this url
 
     ```
     http://localhost:8111/user.shtml
     ```
 
-12. To check the proxy logs
+11. To check the proxy logs
 
     ```
     docker logs -f apache-proxy
     ```
 
-13. To see the app logs
+12. To see the app logs
 
     ```
     docker logs -f apache-app
     ```
 
-14. Should you modify the configuration files, just restart the proxy.
+13. Should you modify the configuration files, just restart the proxy.
 
     ```
     docker restart apache-proxy
