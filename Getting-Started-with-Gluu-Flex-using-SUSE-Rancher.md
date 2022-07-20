@@ -47,28 +47,28 @@ This document is intended for DevOps engineers, site reliability engineers (SREs
 
 In addition to the core services listed in the Introduction above, the SUSE Rancher deployment includes the following components:
 
-- MySQL: SQL database dialect used to store configuration, people clients, sessions and other data needed for Gluu Flex operation.
-- Key Rotation: Key rotation is a cronjob that implements Cert Manager to rotate the auth keys
-- Cert Manager: Cert Manager is used for managing X.509 certificates and crypto keys lifecycle in Janssen Server.
-- Configuration job: This job loads (generate/restore) and dumps (backup) the configuration and secrets.
-- ConfigMap: Stores configuration about Flex environment setup.
-- Secrets: Contains sensitive or confidential data such as a password, a token, or a key.
-- Persistence job: This job loads initial data for LDAP or Couchbase.
+- `MySQL`: SQL database dialect used to store configuration, people clients, sessions and other data needed for Gluu Flex operation.
+- `Key Rotation`: Key rotation is a cronjob that implements Cert Manager to rotate the auth keys
+- `Cert Manager`: Cert Manager is used for managing X.509 certificates and crypto keys lifecycle in Janssen Server.
+- `Configuration job`: This job loads (generate/restore) and dumps (backup) the configuration and secrets.
+- `ConfigMap`: Stores configuration about Flex environment setup.
+- `Secrets`: Contains sensitive or confidential data such as a password, a token, or a key.
+- `Persistence job`: This job loads initial data for LDAP or Couchbase.
 
 ## Config and Secret keys
 
 The Configuration job creates a set of secrets and configurations used by all services in the Flex setup.
 
+To check the values of the configuration keys in deployment run:
+
+```bash
+kubectl get cm cn -o json -n gluu
+```
+
 To check the values of the secret keys in the deployment run:
 
 ```bash
-kubectl get secrets gluu -n <namespace> -o yaml
-```
-
-To check the values of the configuration keys on the current deployment run :
-
-```bash
-kubectl get configmap  gluu -n <namespace> -o yaml
+kubectl get secret cn -o json -n gluu
 ```
 
 ### Gluu Config Keys
