@@ -85,7 +85,7 @@ kubectl get secret cn -o json -n gluu
 | `auth_openid_jks_fn`                          | `/etc/certs/auth-keys.jks`                         |
 | `auth_openid_jwks_fn`                         | `/etc/certs/auth-keys.json`                        |
 | `casa_client_id`                              | `0008-db36db1f-025e-4164-aeed-f82df064eee8`        |
-| `auth_sig_keys`                               | `RS256 RS384 RS512 ES256 ES384 ES512 PS256 PS384 PS512` |
+| `auth_sig_keys`                               | `RS256 RS384 RS512 ES256 ES384 ES512 PS384 PS512`|
 | `city`                                        | `Austin`                                           |
 | `country_code`                                | `US`                                               |
 | `default_openid_jks_dn_name`                  | `CN=Janssen Auth CA Certificate`                   |
@@ -111,7 +111,7 @@ kubectl get secret cn -o json -n gluu
 | `auth_openid_key_base64`                      | `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`           |
 | `casa_client_encoded_pw`                      | `b3NabG9oVGNncFVVWFpxNEJMU3V0dzrg`                 |
 | `casa_client_pw`                              | `M1g0Z1dEbGNPQ19d `                                |
-| `encoded_admin_password`                      | `e3NzaGF9eGpOaDRyblU3dzJZbmpPclovMUlheTdkR0RrOTdLejFVK2p3TWc9PQe8` |
+| `encoded_admin_password`                      | `e3NzaGF9eGpOaDRyblU3dzJZbmpPclovMUlheTdkR0RrOTdLe`|
 | `encoded_salt`                                | `Um9NSEJnOU9IbTRvRkJHVVZETVZIeXEP`                 |
 | `jca_client_encoded_pw`                       | `Um9NSEJnOU9IbTRvRkJHVVZETVZIeX58`                 |
 | `jca_client_pw`                               | `Um9NSEJnOU9IbTRvR`                                |
