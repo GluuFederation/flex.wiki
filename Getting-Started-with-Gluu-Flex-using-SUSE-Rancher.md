@@ -289,9 +289,9 @@ After the AS and Casa are enabled, go back to Casa as an end user, and register 
 
 In this part we are going to protect SUSE Rancher with Flex. To do this, we will configure the SUSE Rancher Admin UI to be an OpenID Connect relying party, and route to the Flex server for authentication.
 
-####. Create a client in Flex Admin UI with the correct response type and scopes
+#### Create a client in Flex Admin UI with the correct response type and scopes
 
-####. Configure SUSE Rancher to use Gluu Flex for authentication
+#### Configure SUSE Rancher to use Gluu Flex for authentication
 
 ## Testing Apache OIDC Locally
 
