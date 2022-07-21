@@ -234,14 +234,16 @@ The running deployment and services of different Gluu Flex components like `casa
 
 #### Testing Admin UI
 
-You would need to provide 4 keys to log into the Admin UI as shown in the screenshot below. Reach out to get test keys that you can test with.
+You would need to provide 4 keys to log into the Admin UI as shown in the screenshot below.
 
     - Api Key
     - Product Code
     - Shared Key
     - Management Key
 
-<img width="1507" alt="Screenshot 2022-07-06 at 22 34 47" src="https://user-images.githubusercontent.com/17182751/177629024-2f113b9e-b2d9-4046-841b-ef57f8329a1c.png"> 
+<img width="1507" alt="Screenshot 2022-07-06 at 22 34 47" src="https://user-images.githubusercontent.com/17182751/177629024-2f113b9e-b2d9-4046-841b-ef57f8329a1c.png">
+
+Reach out to us if you need test-keys that you can test with.
 
 #### Testing Casa
 
@@ -249,11 +251,11 @@ Gluu Casa ("Casa") is a self-service web portal for managing account security pr
 
 Although you have not enabled two-factor authentication yet, you should still be able to login to Casa as the admin user and the password is the one you set during installation. 
 
-You could also add another test user via the admin UI that will be used for testing Casa and 2FA.
-
 Point your browser to https://demoexample.gluu.org/casa and you should be welcomed by the Casa login page as shown below.
 
 <img width="1503" alt="Screenshot 2022-07-06 at 22 39 49" src="https://user-images.githubusercontent.com/17182751/177629838-20b3140f-3d28-4b63-a275-c8ce54f6a096.png">
+
+You could also add another test user via the admin UI that will be used for testing Casa and 2FA.
 
 #### Enabling Two Factor Authentication
 
