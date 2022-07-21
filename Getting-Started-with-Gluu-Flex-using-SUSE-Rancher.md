@@ -245,6 +245,8 @@ You would need to provide 4 keys to log into the Admin UI as shown in the screen
 
 #### Testing Casa
 
+Gluu Casa ("Casa") is a self-service web portal for managing account security preferences. The primary use-case for Casa is self-service 2FA, but other use cases and functionalities can be supported via Casa plugins.
+
 Although you have not enabled two-factor authentication yet, you should still be able to login to Casa as the admin user and the password is the one you set during installation. 
 
 You could also add another test user via the admin UI that will be used for testing Casa and 2FA.
@@ -253,20 +255,41 @@ Point your browser to https://demoexample.gluu.org/casa and you should be welcom
 
 <img width="1503" alt="Screenshot 2022-07-06 at 22 39 49" src="https://user-images.githubusercontent.com/17182751/177629838-20b3140f-3d28-4b63-a275-c8ce54f6a096.png">
 
-## Enabling Two Factor Authentication
+#### Enabling Two Factor Authentication
 
 In this part we are going to enable two standard authentication mechanisms: OTP and FIDO. 
 
-This can be done through the admin UI. The scripts have to be enabled in the AS. Then the OTP and FIDO components have to be enabled in the Casa admin UI. 
+This can be done through the admin UI. 2FA can be turned on by clicking the switch in the Second Factor Authentication widget. 
 
-After the AS and Casa are enabled, go back to Casa as an end user, and register an OTP device (i.e. Google Authenticator) and a FIDO device. 
+By default, you will be able to choose from a few 2FA policies:
 
-## Protecting SUSE Rancher with Flex
+- Always (upon every login attempt)
+- If the location (e.g. city) detected in the login attempt is unrecognized
+- If the device used to login is unrecognized
 
-In this part we are going to configure the SUSE Rancher Admin UI to be an OpenID Connect relying party, and route to the Flex server for authentication.
+To reduce the chance of account lockout, enroll at least two different types of 2FA credentials -- e.g. one security key and one OTP app; or one OTP app and one SMS phone number, etc. This way, regardless which device you're using to access a protected resource, you will have a usable option for passing strong authentication.
 
-1. Create a client in Flex Admin UI with the correct response type and scopes
-2. Configure SUSE Rancher to use Gluu Flex for authentication
+The scripts have to be enabled in the AS. Then the OTP and FIDO components have to be enabled in the Casa admin UI. 
+
+After the AS and Casa are enabled, go back to Casa as an end user, and register an OTP device (i.e. Google Authenticator) and a FIDO device.
+
+`Register Fido sevice`
+
+- To add a new FIDO 2 credential, navigate to 2FA credentials > Security Keys. Insert the fido key and click Ready. Casa will prompt to press the button on the key.
+- Add a nickname and click Add. Once added, the new device will appear in a list on the same page. Click the pencil to edit the device's nickname
+
+`Register OTP device`
+
+- To add a new OTP token, navigate to 2FA credentials > OTP Tokens.
+- You can either add a soft OTP token by choose the `Soft token` option or a hard token by choosing the `Hard Token` Option
+
+## Configure the Rancher UI as an OpenID Connect RP (relying party)
+
+In this part we are going to protect SUSE Rancher with Flex. To do this, we will configure the SUSE Rancher Admin UI to be an OpenID Connect relying party, and route to the Flex server for authentication.
+
+####. Create a client in Flex Admin UI with the correct response type and scopes
+
+####. Configure SUSE Rancher to use Gluu Flex for authentication
 
 ## Testing Apache OIDC Locally
 
