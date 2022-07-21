@@ -196,7 +196,7 @@ The running deployment and services of different Gluu Flex components like `casa
 
 <img width="1488" alt="Screenshot 2022-07-05 at 11 53 06" src="https://user-images.githubusercontent.com/17182751/177325882-e2819b8d-b2cb-4be2-8c4c-d90815d02093.png">
 
-## Connecting to the Setup
+#### Connecting to the Setup
 
 1. In order to access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` e.g., for the specific component you want to access publicly in the browser;
     - Navigate to through the SUSE Rancher UI to `Service Discovery` -> `Ingresses`
@@ -232,7 +232,7 @@ The running deployment and services of different Gluu Flex components like `casa
 
 5. You can do the same for every ingress of each component that you want to access publicly from the browser.
 
-## Testing Admin UI
+#### Testing Admin UI
 
 You would need to provide 4 keys to log into the Admin UI as shown in the screenshot below. Reach out to get test keys that you can test with.
 
@@ -243,13 +243,13 @@ You would need to provide 4 keys to log into the Admin UI as shown in the screen
 
 <img width="1507" alt="Screenshot 2022-07-06 at 22 34 47" src="https://user-images.githubusercontent.com/17182751/177629024-2f113b9e-b2d9-4046-841b-ef57f8329a1c.png"> 
 
-You should be able to login as user admin. Remember, the password was set during installation.
+#### Testing Casa
 
-You should also add another test user for foo via the admin UI, and this user should be used for testing Casa and 2FA. 
+Although you have not enabled two-factor authentication yet, you should still be able to login to Casa as the admin user and the password is the one you set during installation. 
 
-## Testing Casa
+You could also add another test user via the admin UI that will be used for testing Casa and 2FA.
 
-Although you have not enabled two-factor authentication yet, you should still be able to login to Casa as the admin user. Point your browser to https://demoexample.gluu.org/casa and you should be welcomed by the Casa login page as shown below.
+Point your browser to https://demoexample.gluu.org/casa and you should be welcomed by the Casa login page as shown below.
 
 <img width="1503" alt="Screenshot 2022-07-06 at 22 39 49" src="https://user-images.githubusercontent.com/17182751/177629838-20b3140f-3d28-4b63-a275-c8ce54f6a096.png">
 
