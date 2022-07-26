@@ -234,7 +234,9 @@ The running deployment and services of different Gluu Flex components like `casa
 
 #### Testing Admin UI
 
-You would need to provide 4 keys to log into the Admin UI as shown in the screenshot below.
+Go to the browser and open https://demoexample.gluu.org/admin which should load the AdminUI licence page.
+
+You would need to provide 4 keys to get access the Admin UI as shown in the screenshot below. Reach out to support management of Gluu on how to acquire the license keys which have an expiry date but can be renewed.
 
     - Api Key
     - Product Code
@@ -244,6 +246,16 @@ You would need to provide 4 keys to log into the Admin UI as shown in the screen
 <img width="1507" alt="Screenshot 2022-07-06 at 22 34 47" src="https://user-images.githubusercontent.com/17182751/177629024-2f113b9e-b2d9-4046-841b-ef57f8329a1c.png">
 
 Reach out to us if you need test-keys that you can test with.
+
+#### Login 
+
+After inputting the license keys, you can then use `admin` and the password you set to login to the AdminUI and you should see the AdminUI dashboard.
+
+You could also add another test user via the admin UI that will be used for testing Casa and 2FA as shown in the screenshot below.
+
+Navigate to `Users` and click on `+` in the top right corner to add a user.
+
+<img width="1077" alt="Screenshot 2022-07-26 at 15 51 58" src="https://user-images.githubusercontent.com/17182751/181010315-b900bfba-5863-40aa-b791-e7711a69675d.png">
 
 #### Testing Casa
 
