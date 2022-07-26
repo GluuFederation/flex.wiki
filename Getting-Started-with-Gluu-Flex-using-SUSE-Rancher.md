@@ -234,28 +234,28 @@ The running deployment and services of different Gluu Flex components like `casa
 
 #### Testing Admin UI
 
-Go to the browser and open https://demoexample.gluu.org/admin which should load the AdminUI licence page.
+6. Go to the browser and open https://demoexample.gluu.org/admin which should load the Admin UI licence page.
 
-You would need to provide 4 keys to get access the Admin UI as shown in the screenshot below. Reach out to support management of Gluu on how to acquire the license keys which have an expiry date but can be renewed.
+    You would need to provide 4 keys to get access the Admin UI as shown in the screenshot below. Reach out to support management of Gluu on how to acquire the license keys which have an expiry date but can be renewed.
 
     - Api Key
     - Product Code
     - Shared Key
     - Management Key
 
-<img width="1507" alt="Screenshot 2022-07-06 at 22 34 47" src="https://user-images.githubusercontent.com/17182751/177629024-2f113b9e-b2d9-4046-841b-ef57f8329a1c.png">
+    <img width="1507" alt="Screenshot 2022-07-06 at 22 34 47" src="https://user-images.githubusercontent.com/17182751/177629024-2f113b9e-b2d9-4046-841b-ef57f8329a1c.png">
 
-Reach out to us if you need test-keys that you can test with.
+    Reach out if you need test-keys that you can test with.
 
-#### Login 
+#### Login and Add a New User.
 
-After inputting the license keys, you can then use `admin` and the password you set to login to the AdminUI and you should see the AdminUI dashboard.
+After inputting the license keys, you can then use `admin` and the password you set to login to the Admin UI and you should see the Admin UI dashboard.
 
-You could also add another test user via the admin UI that will be used for testing Casa and 2FA as shown in the screenshot below.
+7. You could also add another test user via the admin UI that will be used for testing Casa and 2FA as shown in the screenshot below.
 
-Navigate to `Users` and click on `+` in the top right corner to add a user.
+    Navigate to `Users` and click on `+` in the top right corner to add a user.
 
-<img width="1077" alt="Screenshot 2022-07-26 at 15 51 58" src="https://user-images.githubusercontent.com/17182751/181010315-b900bfba-5863-40aa-b791-e7711a69675d.png">
+    <img width="1077" alt="Screenshot 2022-07-26 at 15 51 58" src="https://user-images.githubusercontent.com/17182751/181010315-b900bfba-5863-40aa-b791-e7711a69675d.png">
 
 #### Testing Casa
 
@@ -263,11 +263,9 @@ Gluu Casa ("Casa") is a self-service web portal for managing account security pr
 
 Although you have not enabled two-factor authentication yet, you should still be able to login to Casa as the admin user and the password is the one you set during installation. 
 
-Point your browser to https://demoexample.gluu.org/casa and you should be welcomed by the Casa login page as shown below.
+8. Point your browser to https://demoexample.gluu.org/casa and you should be welcomed by the Casa login page as shown below.
 
-<img width="1503" alt="Screenshot 2022-07-06 at 22 39 49" src="https://user-images.githubusercontent.com/17182751/177629838-20b3140f-3d28-4b63-a275-c8ce54f6a096.png">
-
-You could also add another test user via the admin UI that will be used for testing Casa and 2FA.
+    <img width="1503" alt="Screenshot 2022-07-06 at 22 39 49" src="https://user-images.githubusercontent.com/17182751/177629838-20b3140f-3d28-4b63-a275-c8ce54f6a096.png">
 
 #### Enabling Two Factor Authentication
 
@@ -302,10 +300,25 @@ After the AS and Casa are enabled, go back to Casa as an end user, and register 
 In this part we are going to protect SUSE Rancher with Flex. To do this, we will configure the SUSE Rancher Admin UI to be an OpenID Connect relying party, and route to the Flex server for authentication.
 
 #### Create a client in Flex Admin UI with the correct response type and scopes
-- 
+
+On Janssen server, you can register a new client in the Flex Admin UI or the jans-cli. In this section, we are going to do it from the Admin UI but we shall use jans-cli in the next section 
+
+1. Navigate to `Auth server` -> `Cients` and click on `+` in the top right corner to create a client.
+
+   Take note on the following keys:values because they configure the right client that we need
+
+    ```
+    scopes: email_,openid_,profile
+    responseTypes: code
+    ```
+
+    <img width="1447" alt="Screenshot 2022-07-26 at 16 34 05" src="https://user-images.githubusercontent.com/17182751/181018938-d64b81b9-58c6-49e1-bd86-6d50a6dada9f.png">
 
 #### Configure SUSE Rancher to use Gluu Flex for authentication
-- 
+
+Rancher has already integrated external authentication providers in its UI. Navigate to `Users &A uthentication` -> `Auth Provider` to check those out.
+
+2. 
 
 ## Testing Apache OIDC Locally
 
@@ -315,7 +328,7 @@ Using local docker containers, our approach is to first register a client, then 
 
 ### Register an OpenID Connect client 
 
-On Janssen server, register a new client. Do this in the Flex Admin UI. There are two ways you can register OIDC client with Janssen server, Manual Client Registration and Dynamic Client Registration (DCR).
+On Janssen server, we are going to register a new client using the jans-cli. There are two ways you can register OIDC client with Janssen server, Manual Client Registration and Dynamic Client Registration (DCR).
 
 1. Get schema file using this command
 
