@@ -32,8 +32,7 @@ In this Quickstart Guide, we will:
 
 1. Deploy Flex and add some users
 2. Enable two-factor authentication
-3. Configure the SUSE Rancher UI as an OpenID Connect Relying Party
-4. Protect content on an Apache web server with OpenID Connect.
+3. Protect content on an Apache web server with OpenID Connect.
 
 ## Audience 
 
@@ -295,13 +294,18 @@ After the AS and Casa are enabled, go back to Casa as an end user, and register 
 - To add a new OTP token, navigate to 2FA credentials > OTP Tokens.
 - You can either add a soft OTP token by choose the `Soft token` option or a hard token by choosing the `Hard Token` Option
 
-## Configure the Rancher UI as an OpenID Connect RP (relying party)
 
-In this part we are going to protect SUSE Rancher with Flex. To do this, we will configure the SUSE Rancher Admin UI to be an OpenID Connect relying party, and route to the Flex server for authentication.
+## Testing Apache OIDC Locally
 
-#### Create a client in Flex Admin UI with the correct response type and scopes
+In this part we are going to use docker to locally configure an apache web server, and then install the mod_auth_openidc module and configure it accordingly.
 
-On Janssen server, you can register a new client in the Flex Admin UI or the jans-cli. In this section, we are going to do it from the Admin UI but we shall use jans-cli in the next section 
+Using local docker containers, our approach is to first register a client, then spin up two Apache containers, one serving static content (with server-side includes configured so we can display headers and environment information), and one acting as the OpenID Connect authenticating reverse proxy.
+
+### Register an OpenID Connect client
+
+On Janssen server, you can register a new client in the Flex Admin UI or the jans-cli. In this section, we are going to show both ways of doing it from the Admin UI and using jans-cli
+
+#### `Admin UI`
 
 1. Navigate to `Auth server` -> `Cients` and click on `+` in the top right corner to create a client.
 
@@ -314,19 +318,7 @@ On Janssen server, you can register a new client in the Flex Admin UI or the jan
 
     <img width="1447" alt="Screenshot 2022-07-26 at 16 34 05" src="https://user-images.githubusercontent.com/17182751/181018938-d64b81b9-58c6-49e1-bd86-6d50a6dada9f.png">
 
-#### Configure SUSE Rancher to use Gluu Flex for authentication
-
-Rancher has already integrated external authentication providers in its UI. Navigate to `Users &A uthentication` -> `Auth Provider` to check those out.
-
-2. 
-
-## Testing Apache OIDC Locally
-
-In this part we are going to use docker to locally configure an apache web server, and then install the mod_auth_openidc module and configure it accordingly.
-
-Using local docker containers, our approach is to first register a client, then spin up two Apache containers, one serving static content (with server-side includes configured so we can display headers and environment information), and one acting as the OpenID Connect authenticating reverse proxy.
-
-### Register an OpenID Connect client 
+#### `Jans CLI`
 
 On Janssen server, we are going to register a new client using the jans-cli. There are two ways you can register OIDC client with Janssen server, Manual Client Registration and Dynamic Client Registration (DCR).
 
