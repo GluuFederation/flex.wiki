@@ -316,6 +316,8 @@ On Janssen server, you can register a new client in the Flex Admin UI or the jan
     responseTypes: code
     ```
 
+    The screenshot below shows an example of the Admin UI section from where a client is created
+
     <img width="1447" alt="Screenshot 2022-07-26 at 16 34 05" src="https://user-images.githubusercontent.com/17182751/181018938-d64b81b9-58c6-49e1-bd86-6d50a6dada9f.png">
 
 #### `Jans CLI`
