@@ -324,6 +324,8 @@ On Janssen server, you can register a new client in the Flex Admin UI or the jan
 
 On Janssen server, we are going to register a new client using the jans-cli. There are two ways you can register OIDC client with Janssen server, Manual Client Registration and Dynamic Client Registration (DCR).
 
+Here we will use manual client registration. We will use jans-cli tool provided by the Janssen server. jans-cli has a menu-driven interface that makes it easy to configure the Janssen server. Here we will use the menu-driven approach to register a new client.
+
 1. Get schema file using this command
 
     `/opt/jans/jans-cli/config-cli.py --schema /components/schemas/Client`
