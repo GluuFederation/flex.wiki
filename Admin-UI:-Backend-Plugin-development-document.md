@@ -1,6 +1,6 @@
 ## Overview
 
-Gluu Admin-UI is a graphical user interface for the administrators to manage configuration and other properties of [Jans Auth Server](https://github.com/JanssenProject/jans-auth-server). This GUI interacts with [Jans Auth Server](https://github.com/JanssenProject/jans-auth-server) via the rest APIs layer called [Jans Config Api](https://github.com/JanssenProject/jans-config-api). Both Admin-UI Frontend and Jans Config API follow a flexible plugin architecture in which the new features can be added using extensions called plugins without altering the application itself. In this section, we will discuss the steps to develop and add plugins in Jans Config API.
+Admin-UI is a graphical user interface for the administrators to manage configuration and other properties of [Jans Auth Server](https://github.com/JanssenProject/jans/tree/main/jans-auth-server). This GUI interacts with [Jans Auth Server](https://github.com/JanssenProject/jans/tree/main/jans-auth-server) via the rest APIs layer called [Jans Config Api](https://github.com/JanssenProject/jans/tree/main/jans-config-api). Both Admin-UI Frontend and Jans Config API follow a flexible plugin architecture in which the new features can be added using extensions called plugins without altering the application itself. In this section, we will discuss the steps to develop and add plugins in Jans Config API.
 
 ![](https://github.com/GluuFederation/gluu-admin-ui/blob/main/docs/Admin-UI.png?raw=true)
 
@@ -18,16 +18,17 @@ The plugin developer should have an understanding of the following:
 
 Jans Config API is a REST application that is developed using Weld 3.x (JSR-365) and JAX-RS. The plugin architecture implemented in Jans Config API allows the deployer to add/remove new rest APIs (plugin) without changing the core application. 
 
-A plugin contains one or more Rest API(s) packaged in a Java ARchive (jar file). It is added to Jans Config API by adding the plugin jarfile path in the external **extraClasspath** of the jetty context file.
+A plugin contains one or more Rest API(s) packaged in a Java ARchive (jar file). It is added to Jans Config API by adding the plugin jar file path in the external **extraClasspath** of the jetty context file.
 
 ## Sample plugin
 
 To help bootstrap the plugin development, we have put together a sample plugin.
 
-1. Clone the Jans Config API project from [here](https://github.com/JanssenProject/jans-config-api).
-2. Switch to `plugin_template` branch of this project.
-3. Navigate under the plugins folder, there you will see a folder named `helloworld-plugin`. This folder represents and contains the code for a basic plugin with GET endpoint sending `Hello World!` string response.
-4. Take the time to explore `helloworld-plugin` which is a minimalistic plugin that showcases very basic aspects of plugin development.
+1. Clone the Jans Config API project from [here](https://github.com/JanssenProject/jans/tree/main/jans-config-api).
+2. Navigate under the plugins/sample folder.
+3. This folder contains the sample plugins for reference.
+4. `helloworld-plugin` for example contains the code for a basic plugin with GET endpoint sending `Hello World!` string response.
+5. Take the time to explore `helloworld-plugin` which is a minimalistic plugin that showcases very basic aspects of plugin development.
 
 ### Exploring Hello World Plugin
 
