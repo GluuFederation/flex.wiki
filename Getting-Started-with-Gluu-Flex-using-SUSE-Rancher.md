@@ -266,6 +266,11 @@ Although you have not enabled two-factor authentication yet, you should still be
 
     <img width="1503" alt="Screenshot 2022-07-06 at 22 39 49" src="https://user-images.githubusercontent.com/17182751/177629838-20b3140f-3d28-4b63-a275-c8ce54f6a096.png">
 
+8. After logging in, you'll be welcomed by the home page as shown below.
+
+    ![Screenshot 2022-08-24 at 19 13 24](https://user-images.githubusercontent.com/17182751/186470113-9955cfa3-8364-4248-9be1-7d51c94a2633.png)
+
+
 #### Enabling Two Factor Authentication
 
 In this part we are going to enable two standard authentication mechanisms: OTP and FIDO. 
