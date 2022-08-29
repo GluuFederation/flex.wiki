@@ -285,11 +285,6 @@ To reduce the chance of account lockout, enrol at least two different types of 2
 
 To enable 2FA, first the OTP and FIDO components have to be enabled in the Casa admin UI then login to Casa as an end user, and register an OTP device (i.e. Google Authenticator) and a FIDO device.
 
-`Register Fido device`
-
-- To add a new FIDO 2 credential, navigate to 2FA credentials > Security Keys. Insert the fido key and click Ready. Casa will prompt to press the button on the key.
-- Add a nickname and click Add. Once added, the new device will appear in a list on the same page. Click the pencil to edit the device's nickname
-
 `Register OTP device`
 
 - To add a new OTP token, navigate to 2FA credentials > OTP Tokens.
@@ -300,7 +295,15 @@ To enable 2FA, first the OTP and FIDO components have to be enabled in the Casa 
 
 ![Screenshot 2022-08-29 at 10 18 43](https://user-images.githubusercontent.com/17182751/187145542-ad2231e7-9e51-499b-aa65-7f1a688c0fe9.png)
 
-- Enter the 6 digit code that appears in your authenticator app and validate the enrolment. 
+- Enter the 6 digit code that appears in your authenticator app and validate the enrolment.
+
+`Register Fido device`
+
+- To add a new FIDO 2 credential, navigate to `2FA credentials` > `Security Keys and built-in Platform Authenticators` Insert the fido key and click Ready. Casa will prompt to press the button on the key.
+
+![Screenshot 2022-08-29 at 10 42 42](https://user-images.githubusercontent.com/17182751/187150057-51eb3b32-f4c7-4a3d-905c-67d674b456b7.png)
+
+- Add a nickname and click Add. Once added, the new device will appear in a list on the same page. Click the pencil to edit the device's nickname
 
 ## Testing Apache OIDC Locally
 
