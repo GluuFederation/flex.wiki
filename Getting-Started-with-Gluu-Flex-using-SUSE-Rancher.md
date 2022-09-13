@@ -436,7 +436,7 @@ Here we will use manual client registration. We will use jans-cli tool provided 
 
 ### Create an Application Container
 
-An application docker container will be run locally which will act as the protected resource (PR) / external application. The following files have code for the small application. We shall create a directory locally / on your machine called `test` and add the files.
+An application docker container will be run locally which will act as the protected resource (PR) / external application. The following files have code for the small application. We shall create a directory locally / on your machine called `test` and add the required files.
 
 5. First create a project folder named `test` by running `mkdir test && cd test` and add the following files with their content; 
 
