@@ -25,4 +25,10 @@ https://example.gluu.org/oxauth/restv1/authorize?response_type=code&scope=openid
 ```
 ![image](https://user-images.githubusercontent.com/32794267/194235585-f1d6d981-221c-4783-8f93-6b4a986a715b.png)
 
+- For spontaneous scope AS always sets `creatorTyp=client` and sets `creatorId=clent_id`.
 
+### UMA scope
+
+- UMA scope can be created by human or by AS.
+- If AS has auto-create allowed for UMA scope then it will have `creatorTyp=auto` and empty `creatorId`. `auto` means AS created it.
+- When UMA scope is created using tui/admin-ui (human) then `creatorType` will be `USER` (like Admin) and `creatorId` will be logged in `USER INUM`.
