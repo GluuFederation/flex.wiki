@@ -29,6 +29,9 @@ https://example.gluu.org/oxauth/restv1/authorize?response_type=code&scope=openid
 
 ### UMA scope
 
-- UMA scope can be created by human or by AS.
+- We can only create UMA scope using admin-ui but not able to edit it.
+- UMA scope can be created by humans or by AS.
 - If AS has auto-create allowed for UMA scope then it will have `creatorTyp=auto` and empty `creatorId`. `auto` means AS created it.
 - When UMA scope is created using tui/admin-ui (human) then `creatorType` will be `USER` (like Admin) and `creatorId` will be logged in `USER INUM`.
+![image](https://user-images.githubusercontent.com/32794267/194260389-d8d3d174-966a-4084-bb9b-5dafc6b502a7.png)
+
