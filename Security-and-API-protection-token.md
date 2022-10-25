@@ -4,11 +4,11 @@ Gluu Admin-UI is a graphical user interface for the administrators to manage con
 
 ![](https://github.com/GluuFederation/gluu-admin-ui/blob/main/docs/Admin-UI.png?raw=true)
 
-Most of the **Jans Config API** endpoints are protected. To access these endpoints there should be an Authorization token with appropriate **scopes** in the request header. Please refer to Jans Config API OpenAPI specs to find the scopes required to access the endpoints (refer `security.oauth2` ).
+Most of the **Jans Config API** endpoints are protected. To access these endpoints there should be an Authorization token with appropriate **scopes** in the request header. Please refer to Jans Config API OpenAPI specs to find the scopes required to access the endpoints (check `security.oauth2` ).
 
 - https://raw.githubusercontent.com/JanssenProject/jans/main/jans-config-api/docs/jans-config-api-swagger-auto.yaml
 - https://raw.githubusercontent.com/JanssenProject/jans/main/jans-config-api/plugins/docs/jans-admin-ui-plugin-swagger.yaml
 - https://github.com/JanssenProject/jans/blob/main/jans-config-api/plugins/docs/user-mgt-plugin-swagger.yaml
 
-
+## 
 
