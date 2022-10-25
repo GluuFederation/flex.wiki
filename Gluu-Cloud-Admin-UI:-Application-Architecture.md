@@ -67,5 +67,5 @@ This is a user-facing GUI developed using React and Redux.
 ![](https://github.com/duttarnab/test/blob/master/admin-ui5.png?raw=true)
 
 **References**:
-1. [Introspection script](https://raw.githubusercontent.com/duttarnab/test/master/introspection_script.py)
+1. [Introspection script](https://raw.githubusercontent.com/JanssenProject/jans/main/docs/script-catalog/introspection/introspection-role-based-scope/introspection_role_based_scope.py)
 2. [Role-Scope mapping](https://github.com/GluuFederation/gluu-admin-ui/wiki/ConfigApiRoleMapping)
