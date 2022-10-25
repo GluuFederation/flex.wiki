@@ -12,5 +12,6 @@
   * [licenseSpring Integration in Admin UI](https://github.com/GluuFederation/flex/wiki/licenseSpring-Integration-in-Admin-UI)
   * [License Policy](https://github.com/GluuFederation/flex/wiki/License-Policy)
   * [Admin UI: Scopes](https://github.com/GluuFederation/flex/wiki/Admin-UI:--Scopes)
+  * [Security and API protection token](https://github.com/GluuFederation/flex/wiki/Security-and-API-protection-token)
 * [Gluu Flex](https://github.com/GluuFederation/flex/wiki/flex-home)
   * [Getting Started with SUSE Rancher](https://github.com/GluuFederation/flex/wiki/Getting-Started-with-Gluu-Flex-using-SUSE-Rancher)
