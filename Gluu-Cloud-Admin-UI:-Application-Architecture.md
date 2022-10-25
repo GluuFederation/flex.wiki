@@ -1,5 +1,5 @@
 ## Overview
-Gluu Admin-UI is a graphical user interface for the administrators to manage configuration and other properties of [Jans Auth Server](https://github.com/JanssenProject/jans-auth-server). This GUI interacts with [Jans Auth Server](https://github.com/JanssenProject/jans-auth-server) via the rest APIs layer called [Jans Config Api](https://github.com/JanssenProject/jans-config-api). It follows a flexible plugin architecture in which the new features can be added to Admin-UI using extensions called plugins without altering the application itself. 
+Gluu Admin-UI is a graphical user interface for the administrators to manage configuration and other properties of [Jans Auth Server](https://github.com/JanssenProject/jans/tree/main/jans-auth-server). This GUI interacts with [Jans Auth Server](https://github.com/JanssenProject/jans/tree/main/jans-auth-server) via the rest APIs layer called [Jans Config Api](https://github.com/JanssenProject/jans/tree/main/jans-config-api). It follows a flexible plugin architecture in which the new features can be added to Admin-UI using extensions called plugins without altering the application itself. 
 
 ![](https://github.com/GluuFederation/gluu-admin-ui/blob/main/docs/Admin-UI.png?raw=true)
 
@@ -7,8 +7,8 @@ Gluu Admin-UI is a graphical user interface for the administrators to manage con
 Admin UI comprises the following components:
 
 1. [Gluu Admin-UI Frontend](https://github.com/GluuFederation/gluu-admin-ui)
-1. [Jans Config Api](https://github.com/JanssenProject/jans-config-api)
-1. [Jans Authorization Server](https://github.com/JanssenProject/jans-auth-server)
+1. [Jans Config Api](https://github.com/JanssenProject/jans/tree/main/jans-config-api)
+1. [Jans Authorization Server](https://github.com/JanssenProject/jans/tree/main/jans-auth-server)
 
 
 
@@ -18,9 +18,9 @@ This is a user-facing GUI developed using React and Redux.
 ### Jans Config Api
 `Jans Config Api` enables access and updates to the configuration properties of `Jans Authorization Server`. This is a java based rest API using JAX-RS and [WELD](https://docs.jboss.org/weld/reference/latest/en-US/html_single/). 
 
-[Swagger Specification](https://gluu.org/swagger-ui/?url=https://raw.githubusercontent.com/JanssenProject/jans/main/jans-config-api/docs/jans-config-api-swagger.yaml#/)
+[Swagger Specification](https://gluu.org/swagger-ui/?url=https://github.com/JanssenProject/jans/blob/main/jans-config-api/docs/jans-config-api-swagger-auto.yaml#/)
 
-[Swagger Source](https://raw.githubusercontent.com/JanssenProject/jans-config-api/master/docs/jans-config-api-swagger.yaml)
+[Swagger Source](https://github.com/JanssenProject/jans/blob/main/jans-config-api/docs/jans-config-api-swagger-auto.yaml)
 
 
 ### Jans Authorization Server
@@ -68,4 +68,4 @@ This is a user-facing GUI developed using React and Redux.
 
 **References**:
 1. [Introspection script](https://raw.githubusercontent.com/JanssenProject/jans/main/docs/script-catalog/introspection/introspection-role-based-scope/introspection_role_based_scope.py)
-2. [Role-Scope mapping](https://github.com/GluuFederation/gluu-admin-ui/wiki/ConfigApiRoleMapping)
+2. [Role-Scope mapping](https://github.com/GluuFederation/gluu-admin-ui/wiki/Jans-Config-Api-Role-Mapping)
