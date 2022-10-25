@@ -46,7 +46,7 @@ This is a user-facing GUI developed using React and Redux.
 7. The `UJWT` contains User `Role` (`jansAdminUIRole`) and other claims.
 8. To generate an api-protection token (`AT2`) `frontend` requests Token-server (`jans-auth-server-2`) via. `backend`.
 9. At `jans-auth-server-2` an introspection script is enabled which validates `UJWT` and also contains [role-scope](https://github.com/GluuFederation/gluu-admin-ui/wiki/ConfigApiRoleMapping) mapping.
-10. The [introspection script](https://raw.githubusercontent.com/duttarnab/test/master/introspection_script.py) will validate `UJWT` and include the scopes in `AT2` as per the role of the user.
+10. The [introspection script](https://raw.githubusercontent.com/JanssenProject/jans/main/docs/script-catalog/introspection/introspection-role-based-scope/introspection_role_based_scope.py) will validate `UJWT` and include the scopes in `AT2` as per the role of the user.
 11. This `AT2`/Scopes is sent back to `frontend` via `backend`.
 12. The features at `frontend` are enabled/disabled as per scopes from AT2.
 
