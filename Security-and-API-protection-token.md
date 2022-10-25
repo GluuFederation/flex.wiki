@@ -18,7 +18,7 @@ The Permissions can be mapped to Admin UI Roles using Role/Permissions mapping s
 
 ## Backend 
 
-The added Roles, Permissions and mappings (using Admin UI screens) are stored in `admin-ui` configuration in the database.
+The added Roles, Permissions and mappings (using Admin UI screens) are stored in `admin-ui` configuration in the database. Please check [link](https://github.com/GluuFederation/flex/wiki/Gluu-Cloud-Admin-UI:-Application-Architecture#accessing-gluu-admin-ui) to understand how roles/permissions added in token to access config-api endpoints.
 
 ![image](https://user-images.githubusercontent.com/32794267/197786684-93dd429c-3007-436f-bf73-c6c3d4139c73.png)
 
