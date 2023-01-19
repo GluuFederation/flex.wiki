@@ -160,7 +160,7 @@ kubectl get secret cn -o json -n gluu
 
     To install a quick setup with `MySQl` as the backend, you need to either provide the connection parameters of a fresh setup or follow the below instructions for a test setup :
 
-    - Since SUSE Rancher currently doesn't have a `MySQL` chart. Hence, we will install it manually.
+    - Since SUSE Rancher currently doesn't have a `MySQL` chart. Hence, we will install it manually. [This needs editing as there is a chart] 
     - Open a kubectl shell from the top right navigation menu `>_`. 
     - Run 
     ```
