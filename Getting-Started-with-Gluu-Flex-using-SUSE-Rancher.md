@@ -2,25 +2,25 @@
 
 ## Introduction 
 
-Gluu Flex (“Flex”) is a cloud native digital identity platform which enables organisations to authenticate and authorize people and software through the use of open standards like OpenID Connect, OAuth and FIDO. 
+Gluu Flex (“Flex”) is a cloud-native digital identity platform that enables organizations to authenticate and authorize people and software through the use of open standards like OpenID Connect, OAuth, and FIDO. 
 
 It is a downstream commercial distribution of the Linux Foundation Janssen Project software, plus two tools from Gluu: a web administration tool and a self-service web portal.
 
-SUSE Rancher’s helm-based deployment approach simplifies the deployment and configuration of Flex, enabling organisations to take advantage of Flex’s modular design to improve their security posture while simultaneously enabling just-in-time auto-scaling.
+SUSE Rancher’s helm-based deployment approach simplifies the deployment and configuration of Flex, enabling organizations to take advantage of Flex’s modular design to improve their security posture while simultaneously enabling just-in-time auto-scaling.
 
 The key services of Flex include:
 
-- **Jans Auth Server**:  REQUIRED: This component is the OAuth Authorization Server, the OpenID Connect Provider, the UMA Authorization Server for person and software authentication. This service must be internet facing.
+- **(REQUIRED) Jans Auth Server**: This component is the OAuth Authorization Server, the OpenID Connect Provider, the UMA Authorization Server for person and software authentication. This service must be Internet-facing.
  
-- **Jans Config API**: REQUIRED: The API to configure the auth-server and other components is consolidated in this component. This service should not be Internet-facing.
+- **(REQUIRED) Jans Config API**: The API to configure the auth-server and other components is consolidated in this component. This service should not be Internet-facing.
 
 - **Gluu Admin UI**: Web admin tool for ad-hoc configuration.
 
-- **Jans Fido**: This component provides the server side endpoints to enroll and validate devices that use FIDO. It provides both FIDO U2F (register, authenticate) and FIDO 2 (attestation, assertion) endpoints. This service must be Internet facing.
+- **Jans Fido**: This component provides the server-side endpoints to enroll and validate devices that use FIDO. It provides both FIDO U2F (register, authenticate) and FIDO 2 (attestation, assertion) endpoints. This service must be Internet-facing.
  
-- **Jans SCIM**: System for Cross-domain Identity Management ([SCIM](http://www.simplecloud.info/)) is JSON/REST API to manage user data. Use it to add, edit and update user information. This service should not be Internet facing.
+- **Jans SCIM**: System for Cross-domain Identity Management ([SCIM](http://www.simplecloud.info/)) is JSON/REST API to manage user data. Use it to add, edit and update user information. This service should not be Internet-facing.
 
-- **Gluu Casa**: A self-service web portal for end-users to manage authentication and authorization preferences for their account in Gluu Flex server. Typically, it enables people to manage their MFA credentials, like FIDO tokens and OTP authenticators. It's also extensible, if your organization has any other self-service requirements.
+- **Gluu Casa**: A self-service web portal for end-users to manage authentication and authorization preferences for their account in the Gluu Flex server. Typically, it enables people to manage their MFA credentials, like FIDO tokens and OTP authenticators. It's also extensible if your organization has any other self-service requirements.
 
 #### Building Blocks
 
@@ -47,8 +47,8 @@ This document is intended for DevOps engineers, site reliability engineers (SREs
 In addition to the core services listed in the Introduction above, the SUSE Rancher deployment includes the following components:
 
 - `MySQL`: SQL database dialect used to store configuration, people clients, sessions and other data needed for Gluu Flex operation.
-- `Key Rotation`: Key rotation is a cronjob that implements Cert Manager to rotate the auth keys
-- `Cert Manager`: Cert Manager is used for managing X.509 certificates and crypto keys lifecycle in Janssen Server.
+- `Cert Manager`: Used for managing X.509 certificates and crypto keys lifecycle in Janssen Server.
+- `Key Rotation`: A cronjob that implements `Cert Manager` to rotate the auth keys
 - `Configuration job`: This job loads (generate/restore) and dumps (backup) the configuration and secrets.
 - `ConfigMap`: Stores configuration about Flex environment setup.
 - `Secrets`: Contains sensitive or confidential data such as a password, a token, or a key.
@@ -56,18 +56,18 @@ In addition to the core services listed in the Introduction above, the SUSE Ranc
 
 ## Config and Secret keys
 
-The Configuration job creates a set of secrets and configurations used by all services in the Flex setup.
+The `Configuration job` creates a set of configurations and secrets used by all services in the Flex setup.
 
-To check the values of the configuration keys in deployment run:
+To check the values of the configuration keys(configmaps) in the installation:
 
 ```bash
-kubectl get cm cn -o json -n gluu
+kubectl get cm cn -o json -n <namespace>
 ```
 
-To check the values of the secret keys in the deployment run:
+To check the values of the secret keys in installation:
 
 ```bash
-kubectl get secret cn -o json -n gluu
+kubectl get secret cn -o json -n <namespace>
 ```
 
 ### Gluu Config Keys
@@ -158,7 +158,7 @@ kubectl get secret cn -o json -n gluu
 
 1. Install MYSQL:
 
-    To install a quick setup with `MySQl` as the backend, you need to either provide the connection parameters of a fresh setup or follow the below instructions for a test setup :
+    To install a quick setup with `MySQL` as the backend, you need to either provide the connection parameters of a fresh setup or follow the below instructions for a test setup :
 
     - Since SUSE Rancher currently doesn't have a `MySQL` chart. Hence, we will install it manually. [This needs editing as there is a chart] 
     - Open a kubectl shell from the top right navigation menu `>_`. 
@@ -166,7 +166,7 @@ kubectl get secret cn -o json -n gluu
     ```
     helm repo add bitnami https://charts.bitnami.com/bitnami
     helm repo update
-    kubectl create ns gluu
+    kubectl create ns gluu #Create gluu namespace
     ```
     - Pass in a custom password for the database. Here we used `Test1234#`. The admin user will be left as `root`. Notice we are installing in the `gluu` namespace. Run 
 
@@ -181,12 +181,12 @@ kubectl get secret cn -o json -n gluu
 
     - Once MySQL is up and running. Head to the `Apps & Marketplace` --> `Charts` and search for `Gluu`
     - Click on `Install` on the right side of the window. 
-    - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window.
-    - On the `Edit Options` tab which is the first one highlighted click on `Persistence`.
+    - Change the namespace from `default` to `gluu`, then click on `Next`.
+    - From the default open tab `Edit Options`, click on the `Persistence` section.
     - only change `SQL database host uri` to `my-release-mysql.gluu.svc.cluster.local`, `SQL database username` to `root` and `SQL password` to the password you chose when you installed MySql. For us that would be `Test1234#`.
-    - Click on the next section labeled `NGINX` and enable all the endpoints.
-    - Enable Casa and the Admin UI. Navigate to Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes. 
-    - You may also customize the settings for the Flex installation like. Specifically `Optional Services` from where you can enable different services like ClientApi and Jackrabbit.
+    - Click on the next section named `NGINX` and enable all the endpoints.
+    - To enable Casa and the Admin UI, navigate to the `Optional Services` section and check the `Enable casa` and `boolean flag to enable admin UI` boxes. 
+    - You may also customize the settings for the Flex installation. Specifically through the `Optional Services` section where you can enable different services like ClientApi and Jackrabbit. You also configure the domain/fqdn of the installation from the `Configuration` section.
     - Click on `Install` on the bottom right of the window
 
 NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the SUSE Rancher Dashboard -> Apps -> Installed Apps -> gluu -> Click on the 3 dots on the right, Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
@@ -197,8 +197,8 @@ The running deployment and services of different Gluu Flex components like `casa
 
 #### Connecting to the Setup
 
-1. In order to access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` e.g., for the specific component you want to access publicly in the browser;
-    - Navigate to through the SUSE Rancher UI to `Service Discovery` -> `Ingresses`
+1. To access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` e.g., for the specific component you want to access publicly in the browser;
+    - Navigate through the SUSE Rancher UI to `Service Discovery` -> `Ingresses`
     - Choose the name of the ingress for a component that points to a certain target / url e.g `gluu-nginx-ingress-fido2-configuration` for fido 
     - Click on the three dots in the top right corner 
     - Click on `Edit Yaml `
@@ -207,7 +207,7 @@ The running deployment and services of different Gluu Flex components like `casa
 
     <img width="1508" alt="Screenshot 2022-07-05 at 11 54 17" src="https://user-images.githubusercontent.com/17182751/177326471-49bb4f33-d0c4-4202-b84a-3dd2514cff65.png">
 
-2. The ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org, 
+2. The IP of the SUSE VM needs to get mapped inside `/etc/hosts` with the domain chosen for `gluu flex`. If the domain you used in the setup is demoexample.gluu.org:
 
 ```
 3.65.27.95 demoexample.gluu.org
@@ -215,7 +215,7 @@ The running deployment and services of different Gluu Flex components like `casa
 
 #### Testing Configuration endpoints
 
-3. Try accessing some Gluu Flex endpoints like `https://demoexample.gluu.org/.well-known/openid-configuration` in the browser and you'll get back a json response;
+3. Try accessing some Gluu Flex endpoints like `https://demoexample.gluu.org/.well-known/openid-configuration` in the browser and you'll get back a JSON response;
 
 <img width="1508" alt="Screenshot 2022-07-17 at 02 27 17" src="https://user-images.githubusercontent.com/17182751/179374985-479aff51-85bb-4f13-bf23-bb31047a50d3.png">
 
@@ -233,11 +233,11 @@ The running deployment and services of different Gluu Flex components like `casa
 
 #### Testing Admin UI
 
-6. Go to the browser and open https://demoexample.gluu.org/admin which should load the Admin UI licence page.
+6. Go to the browser and open https://demoexample.gluu.org/admin which should load the Admin UI license page.
 
     You would need to provide 4 keys to get access the Admin UI as shown in the screenshot below. Reach out to support management of Gluu on how to acquire the license keys which have an expiry date but can be renewed.
 
-    - Api Key
+    - API Key
     - Product Code
     - Shared Key
     - Management Key
@@ -258,7 +258,7 @@ After inputting the license keys, you can then use `admin` and the password you 
 
 #### Testing Casa
 
-Gluu Casa ("Casa") is a self-service web portal for managing account security preferences. The primary use-case for Casa is self-service 2FA, but other use cases and functionalities can be supported via Casa plugins.
+Gluu Casa ("Casa") is a self-service web portal for managing account security preferences. The primary use case for Casa is self-service 2FA, but other use cases and functionalities can be supported via Casa plugins.
 
 Although you have not enabled two-factor authentication yet, you should still be able to login to Casa as the admin user and the password is the one you set during installation. 
 
@@ -273,33 +273,33 @@ Although you have not enabled two-factor authentication yet, you should still be
 
 #### Enabling Two Factor Authentication
 
-In this part we are going to enable two standard authentication mechanisms: OTP and FIDO. 
+In this part, we are going to enable two standard authentication mechanisms: OTP and FIDO. 
 
 This can be done through the admin UI. 2FA can be turned on by clicking the switch in the Second Factor Authentication widget. By default, you will be able to choose from a few 2FA policies:
 
 - Always (upon every login attempt)
-- If the location (e.g. city) detected in the login attempt is unrecognised
-- If the device used to login is unrecognised
+- If the location (e.g. city) detected in the login attempt is unrecognized
+- If the device used to login is unrecognized
 
-To reduce the chance of account lockout, enrol at least two different types of 2FA credentials -- e.g. one security key and one OTP app; or one OTP app and one SMS phone number, etc. This way, regardless which device you're using to access a protected resource, you will have a usable option for passing strong authentication.
+To reduce the chance of account lockout, enroll at least two different types of 2FA credentials -- e.g. one security key and one OTP app; or one OTP app and one SMS phone number, etc. This way, regardless of which device you're using to access a protected resource, you will have a usable option for passing strong authentication.
 
-To enable 2FA, first the OTP and FIDO components have to be enabled in the Casa admin UI then login to Casa as an end user, and register an OTP device (i.e. Google Authenticator) and a FIDO device.
+To enable 2FA, firstly the OTP and FIDO components have to be enabled in the Casa admin UI then login to Casa as an end user, and register an OTP device (i.e. Google Authenticator) and a FIDO device.
 
 `Register OTP device`
 
 - To add a new OTP token, navigate to 2FA credentials > OTP Tokens.
-- You can either add a soft OTP token by choose the `Soft token` option or a hard token by choosing the `Hard Token` Option
+- You can either add a soft OTP token by choosing the `Soft token` option or a hard token by choosing the `Hard Token` Option
 - Check the soft OTP token and click ready
 - Before proceeding to the next step, Download Google Authenticator from [Google Play](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2) or [Appstore](https://itunes.apple.com/us/app/authenticator/id766157276?mt=8)
 - Then proceed and scan the QR code with your app
 
 ![Screenshot 2022-08-29 at 10 18 43](https://user-images.githubusercontent.com/17182751/187145542-ad2231e7-9e51-499b-aa65-7f1a688c0fe9.png)
 
-- Enter the 6 digit code that appears in your authenticator app and validate the enrolment.
+- Enter the 6-digit code that appears in your authenticator app and validate the enrollment.
 
 `Register Fido device`
 
-- To add a new FIDO 2 credential, navigate to `2FA credentials` > `Security Keys and built-in Platform Authenticators` Insert the fido key and click Ready. Casa will prompt to press the button on the key.
+- To add a new FIDO 2 credential, navigate to `2FA credentials` > `Security Keys and built-in Platform Authenticators` Insert the fido key and click Ready. Casa will prompt you to press the button on the key.
 
 ![Screenshot 2022-08-29 at 10 42 42](https://user-images.githubusercontent.com/17182751/187150057-51eb3b32-f4c7-4a3d-905c-67d674b456b7.png)
 
@@ -307,19 +307,19 @@ To enable 2FA, first the OTP and FIDO components have to be enabled in the Casa 
 
 ## Testing Apache OIDC Locally
 
-In this part we are going to use docker to locally configure an apache web server, and then install the mod_auth_openidc module and configure it accordingly.
+In this part, we are going to use docker to locally configure an apache web server, and then install the mod_auth_openidc module and configure it accordingly.
 
 Using local docker containers, our approach is to first register a client, then spin up two Apache containers, one serving static content (with server-side includes configured so we can display headers and environment information), and one acting as the OpenID Connect authenticating reverse proxy.
 
 ### Register an OpenID Connect client
 
-On Janssen server, you can register a new client in the Flex Admin UI or the jans-cli. In this section, we are going to show both ways of doing it from the Admin UI and using jans-cli
+On the Janssen server, you can register a new client in the Flex Admin UI or the jans-cli. In this section, we are going to show both ways of doing it from the Admin UI and using jans-cli
 
 #### `Admin UI`
 
-1. Navigate to `Auth server` -> `Cients` and click on `+` in the top right corner to create a client.
+1. Navigate to `Auth server` -> `Clients` and click on `+` in the top right corner to create a client.
 
-   Take note on the following keys:values because they configure the right client that we need
+   Take note of the following keys:values because they configure the right client that we need
 
     ```
     scopes: email_,openid_,profile
@@ -332,7 +332,7 @@ On Janssen server, you can register a new client in the Flex Admin UI or the jan
 
 #### `Jans CLI`
 
-On Janssen server, we are going to register a new client using the jans-cli. There are two ways you can register OIDC client with Janssen server, Manual Client Registration and Dynamic Client Registration (DCR).
+On the Janssen server, we are going to register a new client using the jans-cli. There are two ways you can register an OIDC client with the Janssen server, Manual Client Registration and Dynamic Client Registration (DCR).
 
 Here we will use manual client registration. We will use jans-cli tool provided by the Janssen server. jans-cli has a menu-driven interface that makes it easy to configure the Janssen server. Here we will use the menu-driven approach to register a new client.
 
@@ -340,7 +340,7 @@ Here we will use manual client registration. We will use jans-cli tool provided 
 
     `/opt/jans/jans-cli/config-cli.py --schema /components/schemas/Client`
 
-2. Add values for required params and store this JSON in a text file. Take key note on the following properties.
+2. Add values for required params and store this JSON in a text file. Take keynote of the following properties.
 
     `schema-json-file.json`
     
@@ -428,7 +428,7 @@ Here we will use manual client registration. We will use jans-cli tool provided 
     }
     ```
 
-3. Now you can use that json file as input to the command below and register your client
+3. Now you can use that JSON file as input to the command below and register your client
 
     `/opt/jans/jans-cli/config-cli.py --operation-id post-oauth-openid-clients --data <path>/schema-json-file.json`
 
@@ -438,7 +438,7 @@ Here we will use manual client registration. We will use jans-cli tool provided 
 
 An application docker container will be run locally which will act as the protected resource (PR) / external application. The following files have code for the small application. We shall create a directory locally / on your machine called `test` and add the required files.
 
-5. First create a project folder named `test` by running `mkdir test && cd test` and add the following files with their content; 
+5. Firstly create a project folder named `test` by running `mkdir test && cd test` and add the following files with their content; 
 
 `app.conf `
 
@@ -569,7 +569,7 @@ OIDCCryptoPassphrase <crypto-passphrase-of-choice>
            --name apache-app httpd:2.4
     ```
 
-Note that we are using a popular pre-built image useful for acting as a reverse proxy for authentication in front of an application. It contains a stripped down Apache with minimal modules, and adds the `mod_auth_openidc` module for performing OpenID Connect authentication.
+Note that we are using a popular pre-built image useful for acting as a reverse proxy for authentication in front of an application. It contains a stripped-down Apache with minimal modules, and adds the `mod_auth_openidc` module for performing OpenID Connect authentication.
 
 7. Make a test curl command call to ensure you get back some content as shown in the screenshot below
 
@@ -584,9 +584,9 @@ Note that we are using a popular pre-built image useful for acting as a reverse 
 
 We shall use Apache, but this time we use a Docker image that has `mod_auth_oidc` installed and configured. This proxy will require authentication, handle the authentication flow with redirects, and then forward requests to the application.
 
-In order to use this, you will need to have registered a new OpenID Connect client on Janssen server. We did that in the step 1 above
+In order to use this, you will need to have registered a new OpenID Connect client on the Janssen server. We did that in the step 1 above
 
-8. Add the following files in the `test` folder.
+8. Add the following files to the `test` folder.
 
 `oidc.conf`
 
@@ -766,4 +766,3 @@ Include conf/extra/oidc.conf
     ```
     docker restart apache-proxy
     ```
-
