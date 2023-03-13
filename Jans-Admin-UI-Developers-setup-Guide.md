@@ -20,7 +20,7 @@ The last command creates a $JETTY_BASE/start.d/ directory and other directories 
 
 1. Take access to `https://jenkins.jans.io/` (contact @ganesh-at-wiw on Rocket Chat to get access). Log in to `https://jenkins.jans.io/` and go to project `jans-config-api` .
 
-2. Open `Build with Parameters` menu. Enter `admin-ui-development-branch` `VERSION_NAME` and click on `Build` button. 
+2. Open `Build with Parameters` menu. Enter `admin-ui-development-branch` `VERSION_NAME` and select `MAVEN_SKIP_TESTS` checkbox. Click on `Build` button. 
 ![image](https://user-images.githubusercontent.com/32794267/224633593-aaee8071-a3e2-4fb6-9104-53ab5c11bb84.png)
 
 3. Download https://jenkins.jans.io/maven/io/jans/jans-config-api-server/<latest_version>/jans-config-api-server-<version>.war to webapps directory of jetty_base (`$JETTY_BASE/webapps`)
