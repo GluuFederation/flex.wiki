@@ -23,11 +23,11 @@ The last command creates a $JETTY_BASE/start.d/ directory and other directories 
 2. Open `Build with Parameters` menu. Enter `admin-ui-development-branch` `VERSION_NAME` and select `MAVEN_SKIP_TESTS` checkbox. Click on `Build` button. 
 ![image](https://user-images.githubusercontent.com/32794267/224633593-aaee8071-a3e2-4fb6-9104-53ab5c11bb84.png)
 
-3. Download https://jenkins.jans.io/maven/io/jans/jans-config-api-server/<latest_version>/jans-config-api-server-<version>.war to webapps directory of jetty_base (`$JETTY_BASE/webapps`)
+3. Download https://jenkins.jans.io/maven/io/jans/jans-config-api-server/<latest_version>/jans-config-api-server-<version>.war to webapps directory of jetty_base (`$JETTY_BASE/webapps`). Remane war to `jans-config-api.war`.
 
 4. Create `$JETTY_BASE/custom/libs` and `$JETTY_BASE/custom/config` directories.
 
-5. Copy admin-ui plugin jar from `https://jenkins.jans.io/maven/io/jans/jans-config-api/plugins/admin-ui-plugin/<latest_version>/admin-ui-plugin-<version>-distribution.jar` to `$JETTY_BASE/custom/libs`.
+5. Copy admin-ui plugin jar from `https://jenkins.jans.io/maven/io/jans/jans-config-api/plugins/admin-ui-plugin/<latest_version>/admin-ui-plugin-<version>-distribution.jar` to `$JETTY_BASE/custom/libs`. Rename jar to `admin-ui-plugin.jar`
 
 6. Create `$JETTY_BASE/webapps/jans-config-api.xml`. Set absolute path of `admin-ui-plugin-distribution.jar` and `user-mgt-plugin.jar` in `extraClasspath` tag.
 
