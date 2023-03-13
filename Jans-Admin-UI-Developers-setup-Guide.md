@@ -7,69 +7,29 @@
 1. Git
 1. Jetty server 11(https://www.eclipse.org/jetty/)
 
-###Jetty 11 Configuation
-1. Set `JETTY_HOME` environment varaible with value `/path/to/jetty-home`
-2. Create directory `/path/to/jetty-home/jans-config-api`. This will be called as `$JETTY_BASE`.
-3. cd `$JETTY_BASE` 
-4. Execute following command `java -jar $JETTY_HOME/start.jar --add-module=server,deploy,annotations,resources,http,http-forwarded,threadpool,console-capture,jsp,websocket`
+### Jetty 11 Configuation
+1. Download [jetty server 11](https://www.eclipse.org/jetty/). 
+2. Set `JETTY_HOME` environment varaible with value `/path/to/jetty-home`
+3. Create directory `/path/to/jetty-home/jans-config-api`. This will be called as `$JETTY_BASE`.
+4. cd `$JETTY_BASE` 
+5. Execute following command `java -jar $JETTY_HOME/start.jar --add-module=server,deploy,annotations,resources,http,http-forwarded,threadpool,console-capture,jsp,websocket`
 
 The last command creates a $JETTY_BASE/start.d/ directory and other directories that contain the configuration of the server, including the $JETTY_BASE/webapps/ directory, in which standard *.war files can be deployed.
+
 ### Installation Steps
 
-Note: Rather than following step 1 and 2 you can directly download war from `https://jenkins.jans.io/maven/io/jans/jans-config-api-server/<latest_version>/jans-config-api-server-<version>.war` and rename it to `jans-config-api.war`.
+1. Take access to `https://jenkins.jans.io/` (contact @ganesh-at-wiw on Rocket Chat to get access). Log in to `https://jenkins.jans.io/` and go to project `jans-config-api` .
 
-1. Clone `Jans Config Api` using the below command.
+2. Open `Build with Parameters` menu. Enter `admin-ui-development-branch` `VERSION_NAME` and click on `Build` button. 
+![image](https://user-images.githubusercontent.com/32794267/224633593-aaee8071-a3e2-4fb6-9104-53ab5c11bb84.png)
 
-```
-git clone https://github.com/JanssenProject/jans-config-api.git
-```
+3. Download https://jenkins.jans.io/maven/io/jans/jans-config-api-server/<latest_version>/jans-config-api-server-<version>.war to webapps directory of jetty_base (`$JETTY_BASE/webapps`)
 
-2. Change the directory to the cloned `Jans Config Api` project. 
-Edit `jans-config-api\server\src\main\resources\log4j2.xml` to set path of generated log files.
-Built the project by skipping the test cases.
-```
-cd jans-config-api
-mvn clean install -Dmaven.test.skip=true
-```
+4. Create `$JETTY_BASE/custom/libs` and `$JETTY_BASE/custom/config` directories.
 
-3. Download [jetty server 11](https://www.eclipse.org/jetty/). 
+5. Copy admin-ui plugin jar from `https://jenkins.jans.io/maven/io/jans/jans-config-api/plugins/admin-ui-plugin/<latest_version>/admin-ui-plugin-<version>-distribution.jar` to `$JETTY_BASE/custom/libs`.
 
-4. Now copy `jans-config-api\server\target\jans-config-api.war` to webapps directory of jetty_base (`$JETTY_BASE/webapps`). 
-
-5. Create `$JETTY_BASE/custom/libs` and `$JETTY_BASE/custom/config` directories.
-
-6. Copy admin-ui plugin jar from `jans-config-api\plugins\admin-ui-plugin\target\admin-ui-plugin-distribution.jar` to `$JETTY_BASE/custom/libs`.
-Note: admin-ui-plugin-distribution.jar can be downloaded from `https://jenkins.jans.io/maven/io/jans/jans-config-api/plugins/admin-ui-plugin/<latest_version>/admin-ui-plugin-<version>-distribution.jar` (and rename to admin-ui-plugin-distribution.jar).
-7. Create `$JETTY_BASE/custom/config/auiConfiguration.properties` with following contents.
-
-```
-authserver.clientId=2000.23e6e7de-7cbd-49a2-b3e7-2d1f6b1ca20b
-authserver.clientSecret=sSEFmHWeGkn1
-authserver.authzBaseUrl=https://admin-ui-test.gluu.org/jans-auth/restv1/authorize
-authserver.scope=openid+profile+email+user_name
-authserver.acrValues=basic
-authserver.redirectUrl=http://localhost:4100
-authserver.frontChannelLogoutUrl=http://localhost:4100/logout
-authserver.postLogoutRedirectUri=http://localhost:4100
-authserver.tokenEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/token
-authserver.introspectionEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/introspection
-authserver.userInfoEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/userinfo
-authserver.endSessionEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/end_session
-
-tokenServer.clientId=2000.23e6e7de-7cbd-49a2-b3e7-2d1f6b1ca20b
-tokenServer.clientSecret=sSEFmHWeGkn1
-tokenServer.authzBaseUrl=https://admin-ui-test.gluu.org/jans-auth/restv1/authorize
-tokenServer.scope=openid+profile+email+user_name
-tokenServer.acrValues=basic
-tokenServer.redirectUrl=https://admin-ui-test.gluu.org/admin
-tokenServer.logoutUrl=https://admin-ui-test.gluu.org/admin
-tokenServer.tokenEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/token
-tokenServer.introspectionEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/introspection
-tokenServer.userInfoEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/userinfo
-
-```
-
-8. Create `$JETTY_BASE/webapps/jans-config-api.xml`. Set absolute path of `admin-ui-plugin-distribution.jar` in `extraClasspath` tag.
+6. Create `$JETTY_BASE/webapps/jans-config-api.xml`. Set absolute path of `admin-ui-plugin-distribution.jar` and `user-mgt-plugin.jar` in `extraClasspath` tag.
 
 ```
 <?xml version="1.0"  encoding="ISO-8859-1"?>
@@ -82,12 +42,13 @@ tokenServer.userInfoEndpoint=https://admin-ui-test.gluu.org/jans-auth/restv1/use
       </Set>
       <Set name="extractWAR">true</Set>
 
-      <Set name="extraClasspath"><path_to_jetty_base_folder>/custom/libs/admin-ui-plugin-distribution.jar</Set>
+      <Set name="extraClasspath"><path_to_jetty_base_folder>/custom/libs/admin-ui-plugin-distribution.jar,<path_to_jetty_base_folder>/custom/libs/user-mgt-plugin.jar</Set>
 
 </Configure>
 ```
+7. Get ssh access to `admin-ui-test.gluu.org` server (contact @ganesh-at-wiw on Rocket Chat to get access).
 
-9. Download `/etc/jans/conf/jans.properties`, `/etc/jans/conf/jans-ldap.properties`, `/etc/jans/conf/salt` and `/etc/certs/opendj.p12` from `admin-ui-test.gluu.org` server to `$JETTY_BASE/custom/config/conf` folder locally. Set `ssl.trustStoreFile=<path_to_jetty_base_folder>/custom/config/conf/opendj.pkcs12` value of `$JETTY_BASE/custom/config/conf/jans-ldap.properties`.
+8. Download `/etc/jans/conf/jans.properties`, `/etc/jans/conf/jans-ldap.properties`, `/etc/jans/conf/salt` and `/etc/certs/opendj.p12` from `admin-ui-test.gluu.org` server to `$JETTY_BASE/custom/config/conf` folder locally. Set `ssl.trustStoreFile=<path_to_jetty_base_folder>/custom/config/conf/opendj.pkcs12` value in `$JETTY_BASE/custom/config/conf/jans-ldap.properties`.
 
 10. Tunnel `admin-ui-test.gluu.org` database. 
 ```
@@ -99,6 +60,7 @@ ssh -L 1636:localhost:1636 -C -N -l root admin-ui-test.gluu.org -p 22222
 java -jar $JETTY_HOME/start.jar -Djans.base=<path_to_jetty_base_folder>/custom/config
 ```
 
+12. See if the server starts successfully without error on the logs file ($JETTY_BASE/logs/<latest_date>.jetty.log).
 ## Frontend Setup
 
 ### Prerequisites
@@ -122,6 +84,7 @@ https://github.com/GluuFederation/flex
 cd admin-ui
 rm -rf jans_config_api
 npm install @openapitools/openapi-generator-cli -g
+npm install openapi-merge-cli
 npm run api
 npm install
 
