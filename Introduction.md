@@ -4,9 +4,10 @@ Admin UI is a reactive web interface to simplify the management and configuratio
 
 ## Installation
 
-Gluu Flex can be installed using [VM](../../install/vm-install/vm-requirements.md) installer or using Rancher on [Cloud Native](../recipes/getting-started-rancher.md). 
+Gluu Flex can be installed using [VM installer](../../install/vm-install/vm-requirements.md) or using [Rancher](../recipes/getting-started-rancher.md) on Cloud Native. 
 
 During installation, we need to provide a Software Statement Assertion (SSA) which is used by Admin UI to register an OIDC client to access license APIs. Check the following [guide](../../install/software-statements/ssa.md) for the steps to issue SSA from the Agama Lab web interface.
+![image](https://github.com/GluuFederation/flex/assets/32794267/ee136815-b4a8-4a93-aff6-591d9213f091)
 
 
 
