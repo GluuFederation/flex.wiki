@@ -10,10 +10,11 @@ During installation, we need to provide a Software Statement Assertion (SSA) whi
 
 ![image](https://github.com/GluuFederation/flex/assets/32794267/ee136815-b4a8-4a93-aff6-591d9213f091)
 
-After installation Admin UI can be accessed on `https://hostname/admin` (the one provided during setup). 
+After installation Admin UI can be accessed on `https://hostname/admin` (the `hostname` is provided during setup). The web interface will ask for a valid `license key` issue by Gluu. The user will need to enter a valid license key and submit it. This is a one-time activity and the application will not ask for license-key again (when accessing Admin UI) until its expiry.
 
+![image](https://github.com/GluuFederation/flex/assets/32794267/024ccea7-4903-42ba-9ff2-fc971a9e77be)
 
-When you first complete an installation, the default `username` is `admin` and the `password` is the admin password provided during installation. 
+Log into Admin UI using the default `username` (`admin`) and the `password` (the admin password provided during installation). 
 
 
 
