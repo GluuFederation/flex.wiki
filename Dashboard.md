@@ -20,3 +20,20 @@ After successful authentication, the administrator is taken to the Dashboard.
 - **Company Name:** The company name of license.
 - **License Status:** This status of the license (e.g. active or inactive). 
 
+## Access Token Graph
+
+The dashboard has the bar graph showing month-wise access-token with grant-type `client credentials` and `authorization code` and id-token generated from auth server.
+
+![image](https://github.com/GluuFederation/flex/assets/32794267/d7f65455-8c56-4104-bd45-44530197378a)
+
+## Localization and Theme selection
+
+Admin UI supports localization. The default language is English. The other supported languages are French and Portuguese. A new preferred language can be selected from the top right corner of the dashboard. 
+
+![image](https://github.com/GluuFederation/flex/assets/32794267/04eb78d5-7ed3-40c2-ac9d-f0449067d398)
+
+The administrator can also select from four website themes in Admin UI.
+
+![image](https://github.com/GluuFederation/flex/assets/32794267/0708fc17-4a28-4b00-aa21-486f26ce6796)
+
+
