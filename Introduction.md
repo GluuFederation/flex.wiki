@@ -14,8 +14,9 @@ After installation Admin UI can be accessed on `https://hostname/admin` (the `ho
 
 ![image](https://github.com/GluuFederation/flex/assets/32794267/024ccea7-4903-42ba-9ff2-fc971a9e77be)
 
-Log into Admin UI using the default `username` (`admin`) and the `password` (the admin password provided during installation). 
+Log into Admin UI using the default username (`admin`) and the `password` (the admin password provided during installation). 
 
+![image](https://github.com/GluuFederation/flex/assets/32794267/15dba3fd-3a86-478f-956d-edd721e8b0db)
 
 
 
