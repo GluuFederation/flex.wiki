@@ -1,6 +1,6 @@
 # Dashboard
 
-After successful authentication, the administrator is taken to the Dashboard. The dashboard provides at-a-glance view of license details, auth server health status, Active User Count and generated tokens count.
+After successful authentication, the administrator is taken to the Dashboard. The dashboard provides an at-a-glance view of license details, auth server health status, Active User Count and generated tokens count etc.
 
 ![image](https://github.com/GluuFederation/flex/assets/32794267/76926665-84a2-4182-a021-46e5ed6ff65f)
 
@@ -8,9 +8,9 @@ After successful authentication, the administrator is taken to the Dashboard. Th
 
 - **OIDC Clients Count:** The count of clients OIDC clients created on auth server.
 - **Active Users Count:** The count of users on auth server with `active` status.
-- **Token Issued Count:** This figure is the sum of access-tokens with grant-type `client credentials` and `authorization code` and id-token.
+- **Token Issued Count:** This figure is the sum of access tokens with grant-type `client credentials` and `authorization code` and id-token.
 - **OAuth server status:** This field shows the health status of the auth server. For e.g. `Running` or `Down`.
-- **Database status:** This field shows the health status of the persistence (e.g. LDAP, MySQL, Google spanner etc).
+- **Database status:** This field shows the health status of the persistence (e.g. LDAP, MySQL, Google Spanner etc).
 
 #### License Details
 
