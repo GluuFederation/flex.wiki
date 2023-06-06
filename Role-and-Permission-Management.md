@@ -24,9 +24,23 @@ The below table lists the Permissions required to access pages:
 
 |Permission|Description|
 |----------|-----------|
-|https://jans.io/oauth/config/attributes.readonly|View all the Person attributes|
-|https://jans.io/oauth/config/attributes.write|Add/Edit a Person attribute|
-|https://jans.io/oauth/config/attributes.delete|Delete a Person attribute|
-|https://jans.io/oauth/config/scopes.readonly|View all the Scopes|
-|https://jans.io/oauth/config/scopes.write|Add/Edit a Scope|
-|https://jans.io/oauth/config/scopes.delete|Delete a Scope|
+|https://jans.io/oauth/config/attributes.readonly|View Person attributes|
+|https://jans.io/oauth/config/attributes.write|Add/Edit Person attributes|
+|https://jans.io/oauth/config/attributes.delete|Delete Person attributes|
+|https://jans.io/oauth/config/scopes.readonly|View the Scopes|
+|https://jans.io/oauth/config/scopes.write|Add/Edit Scopes|
+|https://jans.io/oauth/config/scopes.delete|Delete Scopes|
+|https://jans.io/oauth/config/scripts.readonly|View the Scripts|
+|https://jans.io/oauth/config/scripts.write|Add/Edit Scripts|
+|https://jans.io/oauth/config/scripts.delete|Delete Scripts|
+|https://jans.io/oauth/config/openid/clients.readonly|View the Clients|
+|https://jans.io/oauth/config/openid/clients.write|Add/Edit Clients|
+|https://jans.io/oauth/config/openid/clients.delete|Delete Clients|
+|https://jans.io/oauth/config/smtp.readonly|View SMTP configuration|
+|https://jans.io/oauth/config/smtp.write|Edit SMTP configuration|
+|https://jans.io/oauth/config/smtp.delete|Remove SMTP configuration|
+|https://jans.io/oauth/config/logging.readonly|View Auth server log configuration|
+|https://jans.io/oauth/config/logging.write|Edit Auth server log configuration|
+
+
+
