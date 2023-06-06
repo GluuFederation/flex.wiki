@@ -20,7 +20,7 @@ The administrator can map the Admin UI Role(s) with one or more permissions usin
 
 ![image](https://github.com/GluuFederation/flex/assets/32794267/366dc03d-ceb5-4c08-8ee3-381c4fe6faa7)
 
-The below table lists the Permissions required to access pages:
+The below table lists the Permissions for access control of the features:
 
 |Permission|Description|
 |----------|-----------|
