@@ -46,5 +46,29 @@ The below table lists the Permissions for access control of the features:
 |https://jans.io/oauth/config/logging.readonly|View Auth server log configuration|
 |https://jans.io/oauth/config/logging.write|Edit Auth server log configuration|
 
+## Custom Scripts
 
+[Custom Scripts](https://docs.jans.io/v1.0.13/admin/developer/scripts/) are used to implement custom business logic for authentication, authorization, client registration, cache refresh, scopes, token revocation etc. The Jans-Auth Server leverages Custom Scripts when implemented can facilitate complex business workflows without changing the auth server code. Admin UI provides the interface to add/edit/delete custom scripts.
+
+![image](https://github.com/GluuFederation/flex/assets/32794267/ae9e52ef-b827-4b59-b26d-9ae94b9ad4fa)
+
+### Custom Scripts fields descriptions
+
+- **INUM:** Unique id identifying the script.
+- **Name:** Name of the custom script. Only letters, digits and underscores are allowed.
+- **Description:** Description of the script.
+- **Select SAML ACRS:** The SAML parameter Authentication Context Requests (ACRS).
+- **Script Type:** The type of the script (e.g. PERSON_AUTHENTICATION, INTROSPECTION, APPLICATION_SESSION, CLIENT_REGISTRATION etc).
+- **Programming Language:** Programming language of the custom script (e.g. Java and Jython).
+- **Location Type:** The location of the script, either database or file.
+- **Level:** The level describes how secure and reliable the script is.
+- **Custom properties (key/value):** Custom properties that can be used in the script.
+- **Script:** Script content.
+- **Enable:** Field set to enable or disable the script.
+
+## MAU Graph
+
+This is a line graph showing monthwise active users under a selected date range.
+
+![image](https://github.com/GluuFederation/flex/assets/32794267/7bc130b8-f371-4e33-8a6d-72f62fc85bb9)
 
