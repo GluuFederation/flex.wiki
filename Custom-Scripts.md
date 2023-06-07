@@ -9,4 +9,4 @@
 - **INUM:** Unique id identifying the script.
 - **Name:** Name of the custom script. Only letters, digits and underscore are allowed.
 - **Description:** Description of the script.
-- **Select SAML ACRS:**
+- **Select SAML ACRS:** The SAML parameter Authentication Context Requests (ACRS).
