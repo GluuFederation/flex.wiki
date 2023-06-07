@@ -10,3 +10,7 @@
 - **Name:** Name of the custom script. Only letters, digits and underscore are allowed.
 - **Description:** Description of the script.
 - **Select SAML ACRS:** The SAML parameter Authentication Context Requests (ACRS).
+- **Script Type:** The type of the script (e.g. PERSON_AUTHENTICATION, INTROSPECTION, APPLICATION_SESSION, CLIENT_REGISTRATION etc).
+- **Programming Language:** Programming language of the custom script (e.g. Java and Jython).
+- **Location Type:** The location of the script, either database or file.
+- **Interactive:** 
