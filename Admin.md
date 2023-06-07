@@ -1,3 +1,8 @@
+# Overview
+
+The Admin menu user interface has sub-menus to access features like Role and Permission, Custom Scripts and MAU graph. We will discuss these features one by one.
+
+
 # Role and Permission Management
 
 The administrator can control user access to pages and features of Admin UI by adding or removing the permissions mapped to the user's role. 
