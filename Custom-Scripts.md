@@ -4,4 +4,9 @@
 
 ![image](https://github.com/GluuFederation/flex/assets/32794267/ae9e52ef-b827-4b59-b26d-9ae94b9ad4fa)
 
-Fields description:
+## Custom Scripts fields descriptions
+
+- **INUM:** Unique id identifying the script.
+- **Name:** Name of the custom script. Only letters, digits and underscore are allowed.
+- **Description:** Description of the script.
+- **Select SAML ACRS:**
