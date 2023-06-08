@@ -1,6 +1,6 @@
 # Overview
 
-The Admin menu user interface has sub-menus to access features like Role and Permission, Custom Scripts and MAU graph. 
+The Admin menu of the user interface has sub-menus to access features like Role and Permission, Custom Scripts and MAU graph. 
 
 ## Role and Permission Management
 
