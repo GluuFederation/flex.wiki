@@ -68,7 +68,7 @@ The below table lists the Permissions for access control of the features:
 
 ## MAU Graph
 
-This is a line graph showing monthwise active users under a selected date range.
+This is a line graph showing month-wise active users under a selected date range.
 
 ![image](https://github.com/GluuFederation/flex/assets/32794267/7bc130b8-f371-4e33-8a6d-72f62fc85bb9)
 
