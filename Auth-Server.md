@@ -24,7 +24,7 @@ The JWKS is a set of keys containing the public keys that should be used to veri
 
 ## Auth Server Configuration Properties
 
-The auth server configuration properties can be updated using GUI. Here is the [link](https://docs.jans.io/head/admin/reference/json/properties/janssenauthserver-properties/) providing details of each configuration property.
+The auth server [configuration properties](https://docs.jans.io/head/admin/reference/json/properties/janssenauthserver-properties/) can be updated using GUI. 
 
 ![image](https://github.com/GluuFederation/flex/assets/32794267/f852846e-4ce7-48ef-8f3b-0ccadfed60f0)
 
