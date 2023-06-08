@@ -3,7 +3,7 @@
   * [Introduction](https://github.com/GluuFederation/flex/wiki/Introduction)
   * [Dashboard](https://github.com/GluuFederation/flex/wiki/dashboard)
   * [Admin Menu](https://github.com/GluuFederation/flex/wiki/Admin)
-  * [Auth Server](https://github.com/GluuFederation/flex/wiki/Auth-Server)
+  * [Auth Server Menu](https://github.com/GluuFederation/flex/wiki/Auth-Server)
   * [Admin UI Installation on bank server](https://github.com/GluuFederation/flex/wiki/Admin-UI-Installation-on-bank-server)
   * [CLI commands to Add, Remove Frontend Plugins](https://github.com/GluuFederation/flex/wiki/CLI-commands-to-Add,-Remove-Frontend-Plugins)
   * [Developer localization guide](https://github.com/GluuFederation/flex/wiki/Developer-localization-guide)
