@@ -38,6 +38,26 @@ Following AS configuration properties can be used to customize AS logging:
 - **Disable JDK Logger?:** Choose whether to disable JDK loggers
 - **Enable Oauth Audit Logging?:** enable OAuth Audit Logging
 
+## Clients
+
+The logged-in user with appropriate permissions can view, register, edit and delete OIDC clients on auth server using Admin UI.
+
+![image](https://github.com/GluuFederation/flex/assets/32794267/68f08e78-f0e3-428e-a370-0e021f60f598)
+
+The Client Metadata are as follows:
+
+|Client fields|Description|Required|
+|-------------|-----------|--------|
+|Client name|Name of the Client to be presented to the End-User.|false|
+|Client secret|Client Secret. The same Client Secret value MUST NOT be assigned to multiple Clients.|false|
+|Description|Description of the client.|false|
+|Authn method token endpoint|Requested Client Authentication method for the Token Endpoint. The options are client_secret_post, client_secret_basic, client_secret_jwt, private_key_jwt, and none.|false|
+|Subject type|Subject type requested for responses to this Client. The subject_types_supported Discovery parameter contains a list of the supported subject_type values for this server. Valid types include pairwise and public.|false|
+|Sector Identifier URI|URL using the https scheme to be used in calculating Pseudonymous Identifiers by the OP. The URL references a file with a single JSON array of redirect_uri values.|false|
+|Grants|List of the OAuth 2.0 Grant Types that the Client is declaring that it will restrict itself to using.|false|
+
+
+
 
 
 
