@@ -65,7 +65,17 @@ The Client Metadata are as follows:
 |Include claims in id_token|The claims will be included in id_token if this field is enabled|
 |Add auth_time to id_token|When enabled then the auth_time claim is required in id_token.|
 |Run Introspection Script Before AccessToken As Jwt Creation And Include Claims|When this field is enabled then Introspection Script will run before access token generation.|
-|Token binding confirmation method for id_token|
+|Token binding confirmation method for id_token|Specifies the JWT Confirmation Method member name (e.g. tbh) that the Relying Party expects when receiving Token Bound ID Tokens. The presence of this parameter indicates that the Relying Party supports the Token Binding of ID Tokens. If omitted, the default is that the Relying Party </br>does not support the Token Binding of ID Tokens.|
+|Access token additional audiences|The client audiences.|
+|Access token lifetime|The client-specific access-token expiration.|
+|Refresh token lifetime|The client-specific refresh-token expiration.|
+|Default max authn age|The default maximum authentication age.|
+|Front channel. logout URI|Relying Party (RP) URL that will cause the RP to log itself out when rendered in an iframe by the OP. This is used in the front-channel logout mechanisms, which communicate logout requests from the OP to RPs via the User Agent.|
+|Post logout redirect URI|Provide the URLs supplied by the RP to request that the user be redirected to this location after a logout has been performed.|
+|Back channel. logout URI|Relying Party (RP) URL that will cause the RP to log itself out when sent a Logout Token by the OP. This is used in the back-channel logout mechanisms, which communicate logout requests directly between the OP and RPs.|
+|Back channel. logout session required|Boolean value specifying whether the RP requires that a sid (session ID) Claim be included in the Logout Token to identify the RP session with the OP when the backchannel_logout_uri is used.|
+|Front channel. logout session required|Boolean value specifying whether the RP requires that iss (issuer) and sid (session ID) query parameters be included to identify the RP session with the OP when the frontchannel_logout_uri is used.|
+|
 
 
 
