@@ -94,7 +94,12 @@ The Client Metadatas are as follows:
 |UMA: RPT Modification Script|List of Requesting Party Token (RPT) claims scripts.|
 |Client JWKS URI|URL for the Client's JSON Web Key Set (JWK) document containing the key(s) that are used for signing requests to the OP. The JWK Set may also contain the Client''s encryption keys(s) that are used by the OP to encrypt the responses to the Client. When both signing and encryption keys are made available, a use (Key Use) parameter value is required for all keys in the document to indicate each key's intended usage.|
 |Client JWKS|List of JSON Web Key (JWK) - A JSON object that represents a cryptographic key. The members of the object represent properties of the key, including its value.|
-|
+|id_token subject type|The subject identifiers in ID tokens.|
+|Persist Authorizations|Specifies if the client authorization details are to be persisted. The default value is true.|
+|Allow spontaneous scopes|Whether to allow spontaneous scopes for the client.|
+|Spontaneous scope validation regex|List of spontaneous scope regular expression.|
+|Spontaneous scopes|Spontaneous scopes created using the client.|
+|Initiate Login URI|Specifies the URI using the https scheme that the authorization server can call to initiate a login at the client.|
 
 
 
