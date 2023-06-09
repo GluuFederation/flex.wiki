@@ -100,7 +100,10 @@ The Client Metadatas are as follows:
 |Spontaneous scope validation regex|List of spontaneous scope regular expression.|
 |Spontaneous scopes|Spontaneous scopes created using the client.|
 |Initiate Login URI|Specifies the URI using the https scheme that the authorization server can call to initiate a login at the client.|
-
+|Request URIs|Provide a list of requests_uri values that are pre-registered by the Client for use at the Authorization Server.|
+|Default ACR|Array of default requested Authentication Context Class Reference values that the Authorization Server must use for processing requests from the Client.|
+|Allowed ACRs|Allowed ACRs|
+|Default prompt=login|If enabled then sets prompt=login to the authorization request, which causes the authorization server to force the user to sign in again before it will show the authorization prompt.|
 
 
 
