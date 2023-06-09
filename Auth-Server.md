@@ -104,6 +104,9 @@ The Client Metadatas are as follows:
 |Default ACR|Array of default requested Authentication Context Class Reference values that the Authorization Server must use for processing requests from the Client.|
 |Allowed ACRs|Allowed ACRs|
 |Default prompt=login|If enabled then sets prompt=login to the authorization request, which causes the authorization server to force the user to sign in again before it will show the authorization prompt.|
+|TLS Subject DN|String representation of the expected subject distinguished name of the certificate, which the OAuth client will use in mutual TLS authentication.|
+|Is Expirable Client?|Specifies whether client is expirable|
+|Client Scripts|The custom scripts specific to the client.|
 
 
 
