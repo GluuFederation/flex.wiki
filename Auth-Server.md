@@ -44,7 +44,7 @@ The logged-in user with appropriate permissions can view, register, edit and del
 
 ![image](https://github.com/GluuFederation/flex/assets/32794267/68f08e78-f0e3-428e-a370-0e021f60f598)
 
-The Client Metadata are as follows:
+The Client Metadatas are as follows:
 
 |Client fields|Description|
 |-------------|-----------|
@@ -84,9 +84,16 @@ The Client Metadata are as follows:
 |Software id|Specifies a unique identifier string (UUID) assigned by the client developer or software publisher used by registration endpoints to identify the client software to be dynamically registered.|
 |Software version|Specifies a version identifier string for the client software identified by 'software_id'. The value of the 'software_version' should change on any update to the client software identified by the same 'software_id'.|
 |Software statement|Specifies a software statement containing client metadata values about the client software as claims. This is a string value containing the entire signed JWT.|
-|CIBA: Token delivery method|Specifies how backchannel token wiil be delivered.|
+|CIBA: Token delivery method|Specifies how backchannel token will be delivered.|
 |CIBA: Client notification endpoint|Client Initiated Backchannel Authentication (CIBA) enables a Client to initiate the authentication of an end-user by means of out-of-band mechanisms. Upon receipt of the notification, the Client makes a request to the token endpoint to obtain the tokens.|
 |CIBA: Require user code param|If selected the auth_time claim is included in id_token.|
+|PAR: Require lifetime|Represents the lifetime of Pushed Authorisation Request (PAR).|
+|PAR: Require PAR|Is Pushed Authorisation Request (PAR) required?|
+|UMA: RPT token type|Type of RPT token (JWT or reference).|
+|UMA: Claims redirect URI|Array of The Claims Redirect URIs to which the client wishes the authorization server to direct the requesting party's user agent after completing its interaction.|
+|UMA: RPT Modification Script|List of Requesting Party Token (RPT) claims scripts.|
+|Client JWKS URI|URL for the Client's JSON Web Key Set (JWK) document containing the key(s) that are used for signing requests to the OP. The JWK Set may also contain the Client''s encryption keys(s) that are used by the OP to encrypt the responses to the Client. When both signing and encryption keys are made available, a use (Key Use) parameter value is required for all keys in the document to indicate each key's intended usage.|
+|Client JWKS|List of JSON Web Key (JWK) - A JSON object that represents a cryptographic key. The members of the object represent properties of the key, including its value.|
 |
 
 
