@@ -75,6 +75,18 @@ The Client Metadata are as follows:
 |Back channel. logout URI|Relying Party (RP) URL that will cause the RP to log itself out when sent a Logout Token by the OP. This is used in the back-channel logout mechanisms, which communicate logout requests directly between the OP and RPs.|
 |Back channel. logout session required|Boolean value specifying whether the RP requires that a sid (session ID) Claim be included in the Logout Token to identify the RP session with the OP when the backchannel_logout_uri is used.|
 |Front channel. logout session required|Boolean value specifying whether the RP requires that iss (issuer) and sid (session ID) query parameters be included to identify the RP session with the OP when the frontchannel_logout_uri is used.|
+|Client URI|URL of the home page of the Client. The value of this field must point to a valid Web page.|
+|Policy URI|URL that the Relying Party Client provides to the End-User to read about how the profile data will be used.|
+|Logo URI|URL that references a logo for the Client application.|
+|Terms of service URI|URL that the Relying Party Client provides to the End-User to read about the Relying Party's terms of service.|
+|Contacts|OpenID connect client contacts list.|
+|Authorized JS origins|Specifies authorized JavaScript origins.|
+|Software id|Specifies a unique identifier string (UUID) assigned by the client developer or software publisher used by registration endpoints to identify the client software to be dynamically registered.|
+|Software version|Specifies a version identifier string for the client software identified by 'software_id'. The value of the 'software_version' should change on any update to the client software identified by the same 'software_id'.|
+|Software statement|Specifies a software statement containing client metadata values about the client software as claims. This is a string value containing the entire signed JWT.|
+|CIBA: Token delivery method|Specifies how backchannel token wiil be delivered.|
+|CIBA: Client notification endpoint|Client Initiated Backchannel Authentication (CIBA) enables a Client to initiate the authentication of an end-user by means of out-of-band mechanisms. Upon receipt of the notification, the Client makes a request to the token endpoint to obtain the tokens.|
+|CIBA: Require user code param|If selected the auth_time claim is included in id_token.|
 |
 
 
