@@ -116,7 +116,7 @@ For an OpenID Connect, the scope can be mapped with user claims.
 
 ![image](https://github.com/GluuFederation/flex/assets/32794267/250072a9-0031-416c-8c58-99c4079310e5)
 
-### Spontaneous scope
+### Spontaneous scopes
 
 Spontaneous scopes are scopes with random part in it which are not known in advance. For example: transaction:4685456787, pis-552fds where 4685456787 or 552fds are generated part of the scope.
 
@@ -125,7 +125,7 @@ Spontaneous scopes are disabled by default and can be enabled per client. The ad
 - **allowSpontaneousScopes** OPTIONAL, boolean, false by default. Whether spontaneous scopes are allowed for the given client.
 - **spontaneousScopes** OPTIONAL, array of strings. Regular expressions which should match to scope. If matched scope is allowed. Example: ["^transaction:.+$"]. It matches transaction:245 but not transaction:.
 
-### UMA scope
+### UMA scopes
 
 UMA scope can be created by either user logged-in user (admin) or auth server can auto-created UMA scope. UMA scope cannot be modified using Admin UI.
 
@@ -133,7 +133,7 @@ UMA scope can be created by either user logged-in user (admin) or auth server ca
 
 - If auth server has auto-created a UMA scope then it will have creatorType will be `AUTO` and an empty creator Id.
 
-
+### Dynamic Scopes
 
 
 
