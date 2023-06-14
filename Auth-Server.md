@@ -127,8 +127,11 @@ Spontaneous scopes are disabled by default and can be enabled per client. The ad
 
 ### UMA scope
 
-UMA scope can be created using Admin UI but it cannot be modified. If auth server has auto-created UMA scope then it will have creatorType=auto and empty creator Id.
+UMA scope can be created by either user logged-in user (admin) or auth server can auto-created UMA scope. UMA scope cannot be modified using Admin UI.
 
+- If the logged-in user creates UMA scope creatorType will be `USER` and creatorId will be logged in user INUM.
+
+- If auth server has auto-created a UMA scope then it will have creatorType will be `AUTO` and an empty creator Id.
 
 
 
