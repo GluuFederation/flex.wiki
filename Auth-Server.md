@@ -108,6 +108,27 @@ The Client Metadatas are as follows:
 |Is Expirable Client?|Specifies whether client is expirable|
 |Client Scripts|The custom scripts specific to the client.|
 
+## Scopes
+
+Scope is a mechanism to limit an application's access to a user's account. An application can request one or more scopes, this information is then presented to the user in the consent screen, and the access token issued to the application will be limited to the scopes granted. 
+
+For an OpenID Connect, the scope can be mapped with user claims. 
+
+![image](https://github.com/GluuFederation/flex/assets/32794267/250072a9-0031-416c-8c58-99c4079310e5)
+
+### Spontaneous scope
+
+Spontaneous scopes are scopes with random part in it which are not known in advance. For example: transaction:4685456787, pis-552fds where 4685456787 or 552fds are generated part of the scope.
+
+Spontaneous scopes are disabled by default and can be enabled per client. The admins cannot create a spontaneous scope. Creation only happens when an authorized client presents a spontaneous scope at the token endpoint. There are the following client properties available during dynamic registration of the client related to spontaneous scopes:
+
+- **allowSpontaneousScopes** OPTIONAL, boolean, false by default. Whether spontaneous scopes are allowed for the given client.
+- **spontaneousScopes** OPTIONAL, array of strings. Regular expressions which should match to scope. If matched scope is allowed. Example: ["^transaction:.+$"]. It matches transaction:245 but not transaction:.
+
+### UMA scope
+
+
+
 
 
 
