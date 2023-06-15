@@ -129,17 +129,20 @@ Spontaneous scopes are disabled by default and can be enabled per client. The ad
 
 UMA scope can be created by either user logged-in user (admin) or auth server can auto-created UMA scope. UMA scope cannot be modified using Admin UI.
 
-- If the logged-in user creates UMA scope creatorType will be `USER` and creatorId will be logged in user INUM.
+- If the logged-in user creates UMA scope then the creator-type will be `USER` and the creatorId will be logged-in user INUM.
 
-- If auth server has auto-created a UMA scope then it will have creatorType will be `AUTO` and an empty creator Id.
+- If auth server has auto-created a UMA scope then it will have creator-type as `AUTO` and an empty creator Id.
 
 ### Dynamic Scopes
 
+The dynamic scope custom script allows to generate a list of claims (and their values) on the fly, depending on circumstances like the id of the client requesting it, logged user's session parameters, values of other user's attributes, results of some calculations implementing specific business logic and/or requests to remote APIs or databases. Claims are then returned the usual way in response to a call to the user info endpoint.
 
+In order to configure a dynamic scope the following steps are required:
 
+- The script of type `DYNAMIC_SCOPE` must be configured and enabled.
+- Create scope of scope type `Dynamic` and select Dynamic scope script and claims inputs.
 
-
-
+![image](https://github.com/GluuFederation/flex/assets/32794267/0906b7ac-797d-4990-a9c3-d8a56f33272c)
 
 
 
