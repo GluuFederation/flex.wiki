@@ -2,7 +2,7 @@
 
 
 
-##Ubuntu20/Ubuntu20
+## Ubuntu20/Ubuntu20
 
 sudo apt update && sudo apt install certbot python3-certbot-apache
 sudo certbot --apache -d installssl.com -d www.installssl.com
