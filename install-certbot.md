@@ -23,7 +23,6 @@ sudo vi /etc/apache2/vhosts.d/_https_jans.conf and modify below
 
 change below :
 SSLEngine on
-Include /etc/letsencrypt/options-ssl-apache.conf
 
 SSLCertificateFile /etc/letsencrypt/live/manojs1978-concise-vulture.gluu.info/fullchain.pem
 SSLCertificateKeyFile /etc/letsencrypt/live/manojs1978-concise-vulture.gluu.info/privkey.pem
