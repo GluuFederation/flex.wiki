@@ -46,3 +46,11 @@ AH00526: Syntax error on line 5 of /etc/httpd/conf.d/ssl.conf:
 Cannot define multiple Listeners on the same IP:port
 
 solution : coment listen 443 in ssl.conf
+
+Modify  https_jans.conf file for SSLCertificateFile and SSLCertificateKeyFile values with certificate location which we got from certbot command execution.
+```
+ sudo vi /etc/httpd/conf.d/https_jans.conf
+SSLCertificateFile location_of_fullchain.pem
+SSLCertificateKeyFile location_of_privkey.pem
+sudo service httpd restart
+```
