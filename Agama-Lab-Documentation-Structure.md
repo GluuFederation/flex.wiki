@@ -2,15 +2,15 @@
 
 ## Home Page
  - what is `Agama labs`
-  - Place to find ready to use authentication flows. [Explore available project](#using-an-existing-project-from-explore).
-  - create your custom authentication flow using drag-n-drop. [Step-by-step guide](#create-your-own-flow)
-  - Create pages (login, signup etc) with your custom branding
+   * Place to find ready to use authentication flows. [Explore available project](#using-an-existing-project-from-explore).
+   - create your custom authentication flow using drag-n-drop. [Step-by-step guide](#create-your-own-flow)
+   - Create pages (login, signup etc) with your custom branding
  - what is `Agama`
-  - Brief description with a link to Agama DSL documentation
+   - Brief description with a link to Agama DSL documentation
 
 ## Create your own flow
 
-- Creating your own project
+- Step-by-step guide that builds a simple flow
 - custom branding
 - testing an Authentication flow
 - Releasing and production deployment
