@@ -22,3 +22,6 @@
 
 ## Market:
  - Content about the `Market` section
+
+## Solo:
+- Content about `Solo`
