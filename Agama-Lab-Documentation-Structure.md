@@ -38,10 +38,11 @@
 
 - Single page to describe how to contribute to `Explore` section
 
-####
-
 ## Using an existing project from Explore:
 
  - Use an existing Agama project from the Explore section
  - Contributing a new project to the Explore section
 
+## Blogs
+
+- Blogs listed in `most recent first` order, in tiled format.
