@@ -6,10 +6,6 @@
    * Market: Where to buy Gluu SaaS and license products.
    * Coming Soon: A developer tool to author Cedar policy stores. 
 
-authentication flows. [Explore available project](#using-an-existing-project-from-explore).
-   - Create your custom authentication flow using drag-n-drop. [Step-by-step guide](#create-your-own-flow)
-   - Create custom pages (login, signup etc) as per your company's branding
-
 ## Quick start guide
 
 - Single page that creates and deploys an Agama project from scratch
