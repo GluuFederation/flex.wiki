@@ -1,7 +1,12 @@
 # Agama Lab Learn Structure
 
- - What is `Agama Lab`?
-   * A where you get ready to use authentication flows. [Explore available project](#using-an-existing-project-from-explore).
+ - What is Agama Lab?
+   * Agama: A developer tool, for authoring web identity flows using the Agama DSL. 
+   * Explore: A catalog of forkable Agama projects for things like MFA, registration, social login and federated discovery. 
+   * Market: Where to buy Gluu SaaS and license products.
+   * Coming Soon: A developer tool to author Cedar policy stores. 
+
+authentication flows. [Explore available project](#using-an-existing-project-from-explore).
    - Create your custom authentication flow using drag-n-drop. [Step-by-step guide](#create-your-own-flow)
    - Create custom pages (login, signup etc) as per your company's branding
 
