@@ -14,8 +14,8 @@
 ### TOC
 
 #### Agama Lab Introduction
-- Home page should have text content about purpose and value proposition of Agama Lab (Answer `why` Agama Lab exists)
-- One paragraph with overview of each section on Agama Lab. `Agama`, `Explore`, `Market`.
+- Home page should have text content about purpose and value proposition of Agama Lab (Answer `why` Agama Lab exists). One paragraph with overview of each section on Agama Lab. `Agama`, `Explore`, `Market`.
+- Then multiple subsections 
 
 #### Flow Widgets
 
