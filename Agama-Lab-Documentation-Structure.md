@@ -1,6 +1,6 @@
 # Agama Lab Learn Structure
 
- - what is `Agama labs`
+ - What is `AgamaLab`?
    * A where you get ready to use authentication flows. [Explore available project](#using-an-existing-project-from-explore).
    - Create your custom authentication flow using drag-n-drop. [Step-by-step guide](#create-your-own-flow)
    - Create custom pages (login, signup etc) as per your company's branding
