@@ -6,7 +6,7 @@ The audit data from actions on the Admin UI screens will be stored in the follow
 
 |Field Name|Type|
 |----------|----|
-|http_headers|String (JSON)|
+|http_headers|String (JSON Array)|
 |username|String|
 |client_id|String|
 |resource_called (rest URL called)|String|
