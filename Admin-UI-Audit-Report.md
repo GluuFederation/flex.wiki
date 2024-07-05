@@ -13,4 +13,4 @@ The audit data from actions on the Admin UI screens will be stored in the follow
 |status|String (success/failed)|
 |audit_comments|String|
 |request_payload|String (JSON)|
-|Timestamp|date-time|
+|event_time|timestamp|
