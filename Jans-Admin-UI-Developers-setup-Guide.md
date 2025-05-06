@@ -65,9 +65,9 @@ java -jar $JETTY_HOME/start.jar -Djans.base=<path_to_jetty_base_folder>/custom/c
 
 ### Prerequisites
 
-1. Node (14.x)
+1. Node (18.x)
 ```
-curl -sL https://deb.nodesource.com/setup_14.x | sudo bash -
+curl -sL https://deb.nodesource.com/setup_18.x | sudo bash -
 sudo apt -y install nodejs
 ```
 ### Installation Steps
@@ -90,6 +90,8 @@ npm install
 
 npm run start
 ```
+
+
 
 3. Once the project is compiled and started, UI can be accessed at URL: `http://localhost:4100`
 
