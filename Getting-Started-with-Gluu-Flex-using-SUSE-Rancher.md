@@ -1,1 +1,0 @@
-This was moved to the docs at https://docs.gluu.org/head/admin/recipes/getting-started-rancher/
