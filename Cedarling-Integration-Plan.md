@@ -171,3 +171,5 @@ function generateCedarPolicies(policyStoreJson, rolePermissionMapping) {
     return policyStoreJson;
 }
 ```
+
+The policy-store json will be converted into string and will be set to `CEDARLING_POLICY_STORE_LOCAL` field of bootstrap json. This bootstrap json will be used to initialise cedarling on loading Admin UI on browser.
