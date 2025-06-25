@@ -1,4 +1,4 @@
-We will be using TBAC control in Admin UI. The application will include the bootstrap.json and policy-store.json file.
+We will be using TBAC control in Admin UI. The application will include the bootstrap.json and policy-store.json (without policies) files.
 
 bootstrap.json
 ```
