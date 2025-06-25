@@ -282,3 +282,27 @@ permit (
   resource == Jans::Feature::"clients"
 );
 ```
+
+## Cedarling authorization
+
+Now testing with a sample Authz input
+
+The user-info token has Admin UI roles in `jansAdminUIRole` claim.
+
+<img width="532" alt="image" src="https://github.com/user-attachments/assets/31ee81f0-6cbe-4792-92fb-d81f1145a599" />
+
+**Action:** Jans::Action::"Read"
+
+**Resource:**
+
+```
+{
+  "app_id": "admin_ui_id",
+  "id": "clients",
+  "type": "Jans::Feature"
+}
+```
+
+**Result:**
+
+<img width="577" alt="image" src="https://github.com/user-attachments/assets/c8a5e01c-3a81-4a74-81a6-5788e551f342" />
