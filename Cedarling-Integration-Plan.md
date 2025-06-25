@@ -199,27 +199,51 @@ Let's see policies created for OIDC Clients feature by the javascript function. 
 ```
 
 ```
+// api-viewer policies
 permit (
   principal in Jans::Role::"api-viewer",
   action in Jans::Action::"Read",
   resource == Jans::Feature::"clients"
 );
 
+// api-editor policies
 permit (
   principal in Jans::Role::"api-editor",
   action in Jans::Action::"Read",
   resource == Jans::Feature::"clients"
 );
+permit (
+  principal in Jans::Role::"api-editor",
+  action in Jans::Action::"Write",
+  resource == Jans::Feature::"clients"
+);
 
+//api-manager policies
 permit (
   principal in Jans::Role::"api-manager",
   action in Jans::Action::"Read",
   resource == Jans::Feature::"clients"
 );
+permit (
+  principal in Jans::Role::"api-manager",
+  action in Jans::Action::"Write",
+  resource == Jans::Feature::"clients"
+);
 
+//api-admin policies
 permit (
   principal in Jans::Role::"api-admin",
   action in Jans::Action::"Read",
+  resource == Jans::Feature::"clients"
+);
+permit (
+  principal in Jans::Role::"api-admin",
+  action in Jans::Action::"Write",
+  resource == Jans::Feature::"clients"
+);
+permit (
+  principal in Jans::Role::"api-admin",
+  action in Jans::Action::"Delete",
   resource == Jans::Feature::"clients"
 );
 ```
