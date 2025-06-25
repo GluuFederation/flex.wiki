@@ -116,6 +116,35 @@ The administrator can map the Admin UI Role with one or more Permission(s) using
 Based on role-pemission mapping data Admin UI will create policies and add those to policy store using below javascript function. It takes policy-store json (without policies) and role-permission mapping as input and returns policy-store with policies.
 
 ```
+function mapRolePermissions(allPermissions, rolePermissionList) {
+    // Create a map from permission string to its tag
+    const permissionTagMap = new Map();
+    for (const perm of allPermissions) {
+        permissionTagMap.set(perm.permission, perm.tag);
+    }
+
+    // Process each role
+    const result = rolePermissionList.map(roleObj => {
+        const mappedPermissions = roleObj.permissions
+            .map(perm => {
+                const tag = permissionTagMap.get(perm);
+                if (tag) {
+                    return { name: perm, tag };
+                } else {
+                    return null; // Ignore unknown permissions
+                }
+            })
+            .filter(p => p !== null); // Remove nulls
+
+        return {
+            role: roleObj.role,
+            permissions: mappedPermissions
+        };
+    });
+
+    return result;
+}
+
 function generateCedarPolicies(policyStoreJson, rolePermissionMapping) {
     const determineAction = (permission) => {
         if (permission.endsWith('.readonly') || permission.endsWith('.read')) {
@@ -133,7 +162,7 @@ function generateCedarPolicies(policyStoreJson, rolePermissionMapping) {
         return `permit (
   principal in Jans::Role::"${role}",
   action in Jans::Action::"${action}",
-  resource == Jans::Feature::"${resource}"
+  resource == Jans::Feature::"${resource.tag}"
 );`;
     };
 
@@ -155,7 +184,7 @@ function generateCedarPolicies(policyStoreJson, rolePermissionMapping) {
         const { role, permissions } = entry;
 
         permissions.forEach(permission => {
-            const action = determineAction(permission);
+            const action = determineAction(permission.name);
             const policy = formatPolicy(role, action, permission);
             const encoded = btoa(policy); // base64 encode
             const policyId = crypto.randomUUID(); // Generate random ID
