@@ -202,6 +202,7 @@ Let's see policies created for OIDC Clients feature by the javascript function. 
 So the generated policies will be like:
 ```
 // api-viewer policies
+----------------------
 permit (
   principal in Jans::Role::"api-viewer",
   action in Jans::Action::"Read",
@@ -209,6 +210,7 @@ permit (
 );
 
 // api-editor policies
+----------------------
 permit (
   principal in Jans::Role::"api-editor",
   action in Jans::Action::"Read",
@@ -221,6 +223,7 @@ permit (
 );
 
 //api-manager policies
+----------------------
 permit (
   principal in Jans::Role::"api-manager",
   action in Jans::Action::"Read",
@@ -233,6 +236,7 @@ permit (
 );
 
 //api-admin policies
+--------------------
 permit (
   principal in Jans::Role::"api-admin",
   action in Jans::Action::"Read",
