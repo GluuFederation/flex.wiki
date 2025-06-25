@@ -173,3 +173,53 @@ function generateCedarPolicies(policyStoreJson, rolePermissionMapping) {
 ```
 
 The policy-store json will be converted into string and will be set to `CEDARLING_POLICY_STORE_LOCAL` field of bootstrap json. This bootstrap json will be used to initialise cedarling on loading Admin UI on browser.
+
+## Sample policies created for Admin UI
+
+Let's see policies created for OIDC Clients feature by the javascript function. We have following mapping done in Admin UI.
+
+```
+[
+    {
+        "role": "api-viewer",
+        "permissions": ["https://jans.io/oauth/config/openid/clients.readonly"]
+    },
+    {
+        "role": "api-editor",
+        "permissions": ["https://jans.io/oauth/config/openid/clients.readonly","https://jans.io/oauth/config/openid/clients.write"]
+    },
+    {
+        "role": "api-manager",
+        "permissions": ["https://jans.io/oauth/config/openid/clients.readonly","https://jans.io/oauth/config/openid/clients.write"]
+    },
+    {
+        "role": "api-admin",
+        "permissions": ["https://jans.io/oauth/config/openid/clients.readonly","https://jans.io/oauth/config/openid/clients.write","https://jans.io/oauth/config/openid/clients.delete"]
+    },
+```
+
+```
+permit (
+  principal in Jans::Role::"api-viewer",
+  action in Jans::Action::"Read",
+  resource == Jans::Feature::"clients"
+);
+
+permit (
+  principal in Jans::Role::"api-editor",
+  action in Jans::Action::"Read",
+  resource == Jans::Feature::"clients"
+);
+
+permit (
+  principal in Jans::Role::"api-manager",
+  action in Jans::Action::"Read",
+  resource == Jans::Feature::"clients"
+);
+
+permit (
+  principal in Jans::Role::"api-admin",
+  action in Jans::Action::"Read",
+  resource == Jans::Feature::"clients"
+);
+```
