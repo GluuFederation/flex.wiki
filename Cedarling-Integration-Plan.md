@@ -196,6 +196,8 @@ Let's see policies created for OIDC Clients feature by the javascript function. 
         "role": "api-admin",
         "permissions": ["https://jans.io/oauth/config/openid/clients.readonly","https://jans.io/oauth/config/openid/clients.write","https://jans.io/oauth/config/openid/clients.delete"]
     },
+...
+}
 ```
 So the generated policies will be like:
 ```
