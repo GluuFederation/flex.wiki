@@ -3,8 +3,13 @@
 ## Database Exploration
 
 ```
-GET /api/v1/db/schema
-- Purpose: Get database schema (tables, views, etc.)
+GET /api/v1/sql/client/tables
+- Purpose: List Databases
+- Response: {
+  "databases": ["mydb", "testdb", "analytics"]}
+
+GET /api/v1/db/tables
+- Purpose: Get tables in database
 - Response: { tables: [{ name, type, columns: [{ name, type, isNullable, etc }] }], ... }
 
 GET /api/v1/db/schema/tables/:tableName
