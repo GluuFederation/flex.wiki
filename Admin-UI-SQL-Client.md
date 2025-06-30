@@ -41,14 +41,17 @@ GET /api/v1/persistence/data/:tableName
 ## Query Execution Endpoints
 ```
 POST /api/v1/persistence/query
+==============================
 - Purpose: Execute a SQL query (e.g., SELECT, INSERT, UPDATE, DELETE).
 - Request Body:
+  ------------
 JSON
 {
     "query": "SELECT * FROM users WHERE id = ?",
     "params": [123] // Optional: parameters for prepared statements
 }
 - Response:
+  --------
 Success (200 OK):
 JSON
 {
@@ -64,14 +67,17 @@ JSON
 Error (400 Bad Request, 500 Internal Server Error): {"error": "Query execution failed", "details": "SQL error message..."}
 
 POST /api/v1/persistence/execute-script
+=======================================
 - Purpose: Execute multiple SQL statements or a larger SQL script.
 - Request Body:
+  ------------
 JSON
 {
-    "connectionId": "unique-session-id",
     "script": "CREATE TABLE products (id INT PRIMARY KEY, name VARCHAR(255)); INSERT INTO products VALUES (1, 'Laptop');"
 }
-- Response: Similar to /api/query, but might return an array of results for multiple statements, or just a success message if no data is returned.
+- Response: 
+  --------
+Similar to /api/v1/persistence/query, but might return an array of results for multiple statements, or just a success message if no data is returned.
 Success (200 OK): {"message": "Script executed successfully", "results": [...]}
 Error (400 Bad Request, 500 Internal Server Error): {"error": "Script execution failed", "details": "..."}
 
