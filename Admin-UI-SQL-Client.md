@@ -38,4 +38,41 @@ GET /api/v1/persistence/data/:tableName
 - Response: { columns: [names], rows: [values], totalCount }
 ```
 
-##
+## Query Execution Endpoints
+```
+POST /api/v1/persistence/query
+- Purpose: Execute a SQL query (e.g., SELECT, INSERT, UPDATE, DELETE).
+- Request Body:
+JSON
+{
+    "query": "SELECT * FROM users WHERE id = ?",
+    "params": [123] // Optional: parameters for prepared statements
+}
+- Response:
+Success (200 OK):
+JSON
+{
+    "results": [
+        {"id": 1, "name": "Alice"},
+        {"id": 2, "name": "Bob"}
+    ],
+    "affectedRows": 0, // For DML statements
+    "columns": ["id", "name"], // Optional: column names for display
+    "queryType": "SELECT" // Optional: "SELECT", "INSERT", "UPDATE", "DELETE", "DDL", etc.
+}
+(Note: results will be an array of objects for SELECT, affectedRows for DML, etc. You might need to adapt the response structure based on the SQL driver's output.)
+Error (400 Bad Request, 500 Internal Server Error): {"error": "Query execution failed", "details": "SQL error message..."}
+
+POST /api/v1/persistence/execute-script
+- Purpose: Execute multiple SQL statements or a larger SQL script.
+- Request Body:
+JSON
+{
+    "connectionId": "unique-session-id",
+    "script": "CREATE TABLE products (id INT PRIMARY KEY, name VARCHAR(255)); INSERT INTO products VALUES (1, 'Laptop');"
+}
+- Response: Similar to /api/query, but might return an array of results for multiple statements, or just a success message if no data is returned.
+Success (200 OK): {"message": "Script executed successfully", "results": [...]}
+Error (400 Bad Request, 500 Internal Server Error): {"error": "Script execution failed", "details": "..."}
+
+```
