@@ -34,6 +34,19 @@ GET /api/v1/persistence/:databaseName/views
 - Purpose: List views within a specific database/schema.
 - Response: {"views": ["active_users_view", "product_summary_view"]}
 
+GET /api/v1/persistence/:databaseName/:viewName/view-columns
+- Purpose: List columns for a specific view, including their names and data types.
+- Request Headers/Params: databaseName, viewName (as path parameters).
+- Response (200 OK):
+JSON
+----
+[
+    {"name": "id", "type": "INT", "nullable": false},
+    {"name": "username", "type": "VARCHAR(255)", "nullable": false},
+    {"name": "email", "type": "VARCHAR(255)", "nullable": true}
+]
+(The exact properties like isPrimaryKey or isAutoIncrement might not be directly applicable to view columns, as views are derived from tables. Focus on name, type, and nullable.)
+
 GET /api/v1/persistence/:databaseName/stored-procedures
 - Purpose: List stored procedures within a specific database/schema.
 - Response: {"stored_procedure": ["get_user_by_id", "update_product_stock"]}
