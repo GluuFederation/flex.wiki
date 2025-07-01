@@ -13,7 +13,11 @@ GET /api/v1/persistence/databases
 GET /api/v1/persistence/tables/:databaseName
 - Purpose: List tables within a specific database/schema.
 - Response: {"tables": ["users", "orders", "products"]}
+```
+<img width="231" alt="image" src="https://github.com/user-attachments/assets/3162986f-26f6-45b7-9dda-3a09bf93aa10" />
 
+
+```
 GET /api/v1/persistence/columns/:databaseName/:tableName
 - Purpose: List columns for a specific table.
 - Response: 
