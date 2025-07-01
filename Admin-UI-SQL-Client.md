@@ -46,10 +46,22 @@ JSON
     {"name": "email", "type": "VARCHAR(255)", "nullable": true}
 ]
 (The exact properties like isPrimaryKey or isAutoIncrement might not be directly applicable to view columns, as views are derived from tables. Focus on name, type, and nullable.)
-
+```
+```
 GET /api/v1/persistence/:databaseName/stored-procedures
 - Purpose: List stored procedures within a specific database/schema.
 - Response: {"stored_procedure": ["get_user_by_id", "update_product_stock"]}
+
+GET /api/v1/persistence/stored-procedure-definition/:databaseName/:procedureName
+- Purpose: Retrieve the full definition (source code) of a specific stored procedure.
+- Request Headers/Params: connectionId (as query parameter or header), databaseName, procedureName (as path parameters).
+- Response (200 OK):
+JSON
+----
+{
+    "name": "getUserById",
+    "definition": "CREATE PROCEDURE `getUserById` (IN userId INT)\nBEGIN\n    SELECT * FROM users WHERE id = userId;\nEND"
+}
 ```
 ```
 GET /api/v1/persistence/:databaseName/:tableName/data
