@@ -6,7 +6,10 @@
 GET /api/v1/persistence/databases
 - Purpose: List Databases
 - Response: {"databases": ["mydb", "testdb", "analytics", "jansdb"]}
+```
+<img width="435" alt="image" src="https://github.com/user-attachments/assets/e90ca0a8-5f75-464f-87b1-61fa9fe24051" />
 
+```
 GET /api/v1/persistence/tables/:databaseName
 - Purpose: List tables within a specific database/schema.
 - Response: {"tables": ["users", "orders", "products"]}
