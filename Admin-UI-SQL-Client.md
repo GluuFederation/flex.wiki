@@ -10,7 +10,7 @@ GET /api/v1/persistence/databases
 <img width="435" alt="image" src="https://github.com/user-attachments/assets/e90ca0a8-5f75-464f-87b1-61fa9fe24051" />
 
 ```
-GET /api/v1/persistence/tables/:databaseName
+GET /api/v1/persistence/:databaseName/tables
 - Purpose: List tables within a specific database/schema.
 - Response: {"tables": ["users", "orders", "products"]}
 ```
@@ -18,32 +18,33 @@ GET /api/v1/persistence/tables/:databaseName
 
 
 ```
-GET /api/v1/persistence/columns/:databaseName/:tableName
+GET /api/v1/persistence/:databaseName/:tableName/columns
 - Purpose: List columns for a specific table.
 - Response: 
 [
     {"name": "id", "type": "INT", "nullable": false, "primaryKey": true},
     {"name": "name", "type": "VARCHAR(255)", "nullable": true, "primaryKey": false}
 ]
+```
+<img width="293" alt="image" src="https://github.com/user-attachments/assets/9f288108-5e6a-480a-822e-2b96d68c76de" />
 
-GET /api/v1/persistence/views/:databaseName
+
+```
+GET /api/v1/persistence/:databaseName/views
 - Purpose: List views within a specific database/schema.
 - Response: {"views": ["active_users_view", "product_summary_view"]}
 
-GET /api/v1/persistence/stored-procedures/:databaseName
+GET /api/v1/persistence/:databaseName/stored-procedures
 - Purpose: List stored procedures within a specific database/schema.
 - Response: {"stored_procedure": ["get_user_by_id", "update_product_stock"]}
-
-GET /api/v1/persistence/data/tables/:tableName
-- Purpose: Get sample data from a table
-- Query Params: limit (default 100), offset (default 0)
-- Response: { columns: [names], rows: [values], totalCount }
-
-GET /api/v1/persistence/data/:tableName
+```
+```
+GET /api/v1/persistence/:databaseName/:tableName/data
 - Purpose: Get sample data from a table
 - Query Params: limit (default 100), offset (default 0)
 - Response: { columns: [names], rows: [values], totalCount }
 ```
+<img width="886" alt="image" src="https://github.com/user-attachments/assets/841ada76-fd92-4c3d-9ec6-5cde8b5af3b6" />
 
 ## Query Execution Endpoints
 ```
