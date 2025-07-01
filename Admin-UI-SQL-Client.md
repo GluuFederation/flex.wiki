@@ -50,7 +50,7 @@ GET /api/v1/persistence/:databaseName/:tableName/data
 ```
 POST /api/v1/persistence/query
 ==============================
-- Purpose: Execute a SQL query (e.g., SELECT, INSERT, UPDATE, DELETE).
+- Purpose: Execute a SQL query (e.g., SELECT, INSERT, UPDATE, DELETE, CREATE table/view).
 - Request Body:
   ------------
 JSON
