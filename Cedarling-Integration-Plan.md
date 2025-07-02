@@ -22,7 +22,7 @@ bootstrap.json
   "CEDARLING_LOG_LEVEL": "DEBUG",
   "CEDARLING_LOG_TTL": 120,
   "CEDARLING_LOG_TYPE": "memory",
-  "CEDARLING_POLICY_STORE_ID": "cdeb4b635459898300a5893589a76b726e202dcb5a86",
+  "CEDARLING_POLICY_STORE_ID": "1d927bd9e20810be41fbac38529efaede03287207442",
   "CEDARLING_POLICY_STORE_LOCAL": "<the policy-store string will be added here on loading Admin UI>",
   "CEDARLING_PRINCIPAL_BOOLEAN_OPERATION": {
     "===": [
