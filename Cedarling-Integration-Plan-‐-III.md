@@ -1,3 +1,11 @@
+## Introduction
+
+1. During Admin UI installation, policy store url will provided which will be stored in admin-ui configuration in persistence.
+
+2. On opening Admin UI on browser policy-store will be fetched (using url) and which will be used to instantiate Cedarling (after setting to bootstrap configuration json).
+
+3. For editing policies user will need to open policy-store using Agama-lab.
+
 ## Resource Grouping - steps
 
 The Admin UI will generate a client credentials token containing a role-to-feature mapping. This mapping will be derived from the existing role-to-permission mapping in the Admin UI configuration. The role-to-feature mapping informs developers about which features are accessible to which roles.
