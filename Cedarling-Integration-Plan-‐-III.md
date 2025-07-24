@@ -94,6 +94,8 @@ permit (
 Sample authz Requests: 
 
 ```
+For Role: api-admin
+
 Action: Action::"AdminActions"
 
 Resource:
@@ -106,6 +108,9 @@ Decision: true
 Resason: as RoleBasedFeatures::"admin_features" is parent of AUIFeatures::"oidc_clients"
 
 ========================================================================================
+
+For Role: api-editor
+
 Action: Action::"EditorActions"
 
 Resource:
@@ -119,6 +124,8 @@ Resason: as RoleBasedFeatures::"editor_features" is parent of AUIFeatures::"user
 
 ========================================================================================
 
+For Role: api-viewer
+
 Action: Action::"ViewerActions"
 
 Resource:
@@ -131,6 +138,8 @@ Decision: false
 Resason: as RoleBasedFeatures::"viewer_features" is not parent of AUIFeatures::"user_management"
 
 ========================================================================================
+For Role: api-editor
+
 Action: Action::"EditorActions"
 
 Resource:
