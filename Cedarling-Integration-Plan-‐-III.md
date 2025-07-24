@@ -152,4 +152,76 @@ Decision: false
 Resason: as RoleBasedFeatures::"editor_features" is not parent of AUIFeatures::"persistence"
 ```
 
+## Action Grouping
 
+```
+    action oidc_client_view;
+    action oidc_client_write;
+    action oidc_client_delete;
+
+    action attributes_view;
+    action attributes_write;
+    action attributes_delete;
+
+    action user_management_view;
+    action user_management_write;
+    action user_management_delete;
+
+    action scopes_view;
+    action scopes_write;
+    action scopes_delete;
+
+// --- Action Groups ---
+    action AdminActions in [
+        oidc_client_delete,
+        oidc_client_write,
+        oidc_client_delete,
+        attributes_view,
+        attributes_write,
+        attributes_delete,
+        user_management_view,
+        user_management_write,
+        user_management_delete,
+        scopes_view,
+        scopes_write,
+        scopes_delete
+    ];
+
+    action EditorActions in [
+        oidc_client_delete,
+        oidc_client_write,
+        attributes_view,
+        attributes_write,
+        user_management_view,
+        user_management_write,
+        scopes_view,
+        scopes_write
+    ];
+
+    action ViewerActions in [
+        oidc_client_delete,
+        attributes_view
+    ];
+
+    action read_all_features in [
+        oidc_client_view,
+        attributes_view,
+        user_management_view,
+        scopes_view
+    ];
+
+    action write_all_features in [
+        oidc_client_write,
+        attributes_write,
+        user_management_write,
+        scopes_write
+    ];
+    
+    action delete_all_features in [
+        oidc_client_delete,
+        attributes_delete,
+        user_management_delete,
+        scopes_delete
+    ];
+
+```
