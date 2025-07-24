@@ -1,10 +1,10 @@
 ## Managing Policy-Store for Admin UI
 
-1. During Admin UI installation, policy store url will provided which will be stored in admin-ui configuration in persistence.
+1. During Flex installation, the policy store URL will be provided and stored in the Admin UI configuration in persistence.
 
-2. On opening Admin UI on browser policy-store will be fetched (using url) and which will be used to instantiate Cedarling (after setting to bootstrap configuration json).
+2. When the Admin UI is opened in a browser, the policy store will be fetched using the URL and used to instantiate Cedarling (after applying the bootstrap configuration JSON).
 
-3. For editing policies user will need to open policy-store using Agama-lab.
+3. To edit policies, the user must open the policy store using Agama-lab. Any modifications made in the policy store will be reflected via the URL.
 
 ## Resource Grouping - steps
 
