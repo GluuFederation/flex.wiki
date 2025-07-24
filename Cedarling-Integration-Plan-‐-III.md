@@ -2,10 +2,68 @@
 
 The Admin UI will generate a client credentials token containing a role-to-feature mapping. This mapping will be derived from the existing role-to-permission mapping in the Admin UI configuration. The role-to-feature mapping informs developers about which features are accessible to which roles.
 
+**Sample role-to-feature mapping (for explanation)**
 
 |Role|Features|
 |----|--------|
-|api-admin|oidc_clients, attributes, user_management, scopes, persistence, statistics, logging, configuration|
-|api-editor| oidc_clients, attributes, user_management, scopes, persistence, statistics, logging|
-|api-manager|oidc_clients, attributes, user_management, scopes, persistence, statistics, logging|
-|api-viewer|oidc_clients, user_management, statistics, logging|
+|api-admin|oidc_clients, attributes, user_management, scopes, persistence, configuration|
+|api-editor| oidc_clients, attributes, user_management, scopes|
+|api-viewer|oidc_clients,, statistics|
+
+
+Following Resource entities will be present in cedar schema:
+
+```
+entity AUIFeatures in [RoleBasedFeatures]{  
+};  
+
+entity RoleBasedFeatures {
+};
+```
+
+So the role-to-feature mapping from token will instantiate entities as below:
+
+Note: role-names from mapping will be converted to `RoleBasedFeatures` ids and features will be converted to AUIFeatures ids.
+
+```
+[
+   
+    {
+        "uid": { "type": "AUIFeatures", "id": "oidc_clients"},
+        "attrs": {},
+        "parents": [{ "type": “RoleBasedFeatures”, "id": “admin_features” },
+        { "type": "RoleBasedFeatures", "id": “editor_features” },
+        { "type": "RoleBasedFeatures", "id": “viewer_features” }]
+    },
+    {
+        "uid": { "type": "Features", "id": "attributes"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
+        { "type": "RoleBasedFeatures", "id": "editor_features" },
+        { "type": "RoleBasedFeatures", "id": "viewer_features" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "user_management"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
+        { "type": "RoleBasedFeatures", "id": "editor_features" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "scopes"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
+        { "type": "RoleBasedFeatures", "id": "editor_features" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "persistence"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" }]
+    },
+     {
+        "uid": { "type": "Features", "id": "configuration"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" }]
+    },
+
+]
+```
