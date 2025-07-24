@@ -36,34 +36,58 @@ Note: role-names from mapping will be converted to `RoleBasedFeatures` ids and f
         { "type": "RoleBasedFeatures", "id": “viewer_features” }]
     },
     {
-        "uid": { "type": "Features", "id": "attributes"},
+        "uid": { "type": "AUIFeatures", "id": "attributes"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
         { "type": "RoleBasedFeatures", "id": "editor_features" },
         { "type": "RoleBasedFeatures", "id": "viewer_features" }]
     },
     {
-        "uid": { "type": "Features", "id": "user_management"},
+        "uid": { "type": "AUIFeatures", "id": "user_management"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
         { "type": "RoleBasedFeatures", "id": "editor_features" }]
     },
     {
-        "uid": { "type": "Features", "id": "scopes"},
+        "uid": { "type": "AUIFeatures", "id": "scopes"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
         { "type": "RoleBasedFeatures", "id": "editor_features" }]
     },
     {
-        "uid": { "type": "Features", "id": "persistence"},
+        "uid": { "type": "AUIFeatures", "id": "persistence"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" }]
     },
      {
-        "uid": { "type": "Features", "id": "configuration"},
+        "uid": { "type": "AUIFeatures", "id": "configuration"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" }]
     },
 
 ]
 ```
+
+
+```
+permit (
+  principal in Role::"api-admin",
+  action == Action::"AdminActions",
+  resource in RoleBasedFeatures::"admin_features"
+);
+
+permit (
+  principal in Role::"api-admin",
+  action == Action::"EditorActions",
+  resource in RoleBasedFeatures::"editor_features"
+);
+
+permit (
+  principal in Role::"api-admin",
+  action == Action::"ViewerActions",
+  resource in RoleBasedFeatures::"viewer_features"
+);
+
+```
+
+
