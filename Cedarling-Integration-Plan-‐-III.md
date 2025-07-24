@@ -1,4 +1,4 @@
-## Introduction
+## Managing Policy-Store for Admin UI
 
 1. During Admin UI installation, policy store url will provided which will be stored in admin-ui configuration in persistence.
 
