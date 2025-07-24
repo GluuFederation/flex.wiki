@@ -8,7 +8,7 @@ The Admin UI will generate a client credentials token containing a role-to-featu
 |----|--------|
 |api-admin|oidc_clients, attributes, user_management, scopes, persistence, configuration|
 |api-editor| oidc_clients, attributes, user_management, scopes|
-|api-viewer|oidc_clients,, statistics|
+|api-viewer|oidc_clients, attributes|
 
 
 Following Resource entities will be present in cedar schema:
@@ -77,17 +77,69 @@ permit (
 );
 
 permit (
-  principal in Role::"api-admin",
+  principal in Role::"api-editor",
   action == Action::"EditorActions",
   resource in RoleBasedFeatures::"editor_features"
 );
 
 permit (
-  principal in Role::"api-admin",
+  principal in Role::"api-viewer",
   action == Action::"ViewerActions",
   resource in RoleBasedFeatures::"viewer_features"
 );
 
+```
+
+Sample authz Requests: 
+
+```
+Action: Action::"AdminActions"
+
+Resource:
+{
+    "entity_type": "AUIFeatures",
+    "id": "oidc_clients"
+}
+
+Decision: true
+Resason: as RoleBasedFeatures::"admin_features" is parent of AUIFeatures::"oidc_clients"
+
+========================================================================================
+Action: Action::"EditorActions"
+
+Resource:
+{
+    "entity_type": "AUIFeatures",
+    "id": "user_management"
+}
+
+Decision: true
+Resason: as RoleBasedFeatures::"editor_features" is parent of AUIFeatures::"user_management"
+
+========================================================================================
+
+Action: Action::"ViewerActions"
+
+Resource:
+{
+    "entity_type": "AUIFeatures",
+    "id": "user_management"
+}
+
+Decision: false
+Resason: as RoleBasedFeatures::"viewer_features" is not parent of AUIFeatures::"user_management"
+
+========================================================================================
+Action: Action::"EditorActions"
+
+Resource:
+{
+    "entity_type": "AUIFeatures",
+    "id": "persistence"
+}
+
+Decision: false
+Resason: as RoleBasedFeatures::"editor_features" is not parent of AUIFeatures::"persistence"
 ```
 
 
