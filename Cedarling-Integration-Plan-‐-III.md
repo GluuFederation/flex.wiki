@@ -1,4 +1,4 @@
-## Resource Grouping
+## Resource Grouping - steps
 
 The Admin UI will generate a client credentials token containing a role-to-feature mapping. This mapping will be derived from the existing role-to-permission mapping in the Admin UI configuration. The role-to-feature mapping informs developers about which features are accessible to which roles.
 
