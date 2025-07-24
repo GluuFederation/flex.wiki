@@ -68,6 +68,7 @@ Note: role-names from mapping will be converted to `RoleBasedFeatures` ids and f
 ]
 ```
 
+Now let's see the authz request and their response for following policies:
 
 ```
 permit (
