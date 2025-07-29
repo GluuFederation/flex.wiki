@@ -31,7 +31,7 @@ entity RoleBasedFeatures {
 
 So the role-to-feature mapping from token will instantiate entities as below:
 
-Note: role-names from mapping will be converted to `RoleBasedFeatures` ids and features will be converted to AUIFeatures ids.
+Note: role-names from mapping will be converted to `RoleBasedFeatures` ids and features will be converted to AdminUIFeatures ids.
 
 ```
 [
