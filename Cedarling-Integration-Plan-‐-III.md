@@ -22,7 +22,7 @@ The Admin UI will request a client credentials token which contains the role-to-
 Following Resource entities will be present in cedar schema:
 
 ```
-entity AUIFeatures in [RoleBasedFeatures]{  
+entity AdminUIFeatures in [RoleBasedFeatures]{  
 };  
 
 entity RoleBasedFeatures {
@@ -37,38 +37,38 @@ Note: role-names from mapping will be converted to `RoleBasedFeatures` ids and f
 [
    
     {
-        "uid": { "type": "AUIFeatures", "id": "oidc_clients"},
+        "uid": { "type": "AdminUIFeatures", "id": "oidc_clients"},
         "attrs": {},
         "parents": [{ "type": “RoleBasedFeatures”, "id": “admin_features” },
         { "type": "RoleBasedFeatures", "id": “editor_features” },
         { "type": "RoleBasedFeatures", "id": “viewer_features” }]
     },
     {
-        "uid": { "type": "AUIFeatures", "id": "attributes"},
+        "uid": { "type": "AdminUIFeatures", "id": "attributes"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
         { "type": "RoleBasedFeatures", "id": "editor_features" },
         { "type": "RoleBasedFeatures", "id": "viewer_features" }]
     },
     {
-        "uid": { "type": "AUIFeatures", "id": "user_management"},
+        "uid": { "type": "AdminUIFeatures", "id": "user_management"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
         { "type": "RoleBasedFeatures", "id": "editor_features" }]
     },
     {
-        "uid": { "type": "AUIFeatures", "id": "scopes"},
+        "uid": { "type": "AdminUIFeatures", "id": "scopes"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
         { "type": "RoleBasedFeatures", "id": "editor_features" }]
     },
     {
-        "uid": { "type": "AUIFeatures", "id": "persistence"},
+        "uid": { "type": "AdminUIFeatures", "id": "persistence"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" }]
     },
      {
-        "uid": { "type": "AUIFeatures", "id": "configuration"},
+        "uid": { "type": "AdminUIFeatures", "id": "configuration"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" }]
     },
@@ -81,19 +81,19 @@ Now let's see the authz request and their response for following policies:
 ```
 permit (
   principal in Role::"api-admin",
-  action == Action::"AdminActions",
+  action in Action::"AdminActions",
   resource in RoleBasedFeatures::"admin_features"
 );
 
 permit (
   principal in Role::"api-editor",
-  action == Action::"EditorActions",
+  action in Action::"EditorActions",
   resource in RoleBasedFeatures::"editor_features"
 );
 
 permit (
   principal in Role::"api-viewer",
-  action == Action::"ViewerActions",
+  action in Action::"ViewerActions",
   resource in RoleBasedFeatures::"viewer_features"
 );
 
@@ -108,12 +108,12 @@ Action: Action::"AdminActions"
 
 Resource:
 {
-    "entity_type": "AUIFeatures",
+    "entity_type": "AdminUIFeatures",
     "id": "oidc_clients"
 }
 
 Decision: true
-Resason: as RoleBasedFeatures::"admin_features" is parent of AUIFeatures::"oidc_clients"
+Resason: as RoleBasedFeatures::"admin_features" is parent of AdminUIFeatures::"oidc_clients"
 
 ========================================================================================
 
@@ -123,12 +123,12 @@ Action: Action::"EditorActions"
 
 Resource:
 {
-    "entity_type": "AUIFeatures",
+    "entity_type": "AdminUIFeatures",
     "id": "user_management"
 }
 
 Decision: true
-Resason: as RoleBasedFeatures::"editor_features" is parent of AUIFeatures::"user_management"
+Resason: as RoleBasedFeatures::"editor_features" is parent of AdminUIFeatures::"user_management"
 
 ========================================================================================
 
@@ -138,12 +138,12 @@ Action: Action::"ViewerActions"
 
 Resource:
 {
-    "entity_type": "AUIFeatures",
+    "entity_type": "AdminUIFeatures",
     "id": "user_management"
 }
 
 Decision: false
-Resason: as RoleBasedFeatures::"viewer_features" is not parent of AUIFeatures::"user_management"
+Resason: as RoleBasedFeatures::"viewer_features" is not parent of AdminUIFeatures::"user_management"
 
 ========================================================================================
 For Role: api-editor
@@ -152,12 +152,12 @@ Action: Action::"EditorActions"
 
 Resource:
 {
-    "entity_type": "AUIFeatures",
+    "entity_type": "AdminUIFeatures",
     "id": "persistence"
 }
 
 Decision: false
-Resason: as RoleBasedFeatures::"editor_features" is not parent of AUIFeatures::"persistence"
+Resason: as RoleBasedFeatures::"editor_features" is not parent of AdminUIFeatures::"persistence"
 ```
 
 ## Action Grouping
