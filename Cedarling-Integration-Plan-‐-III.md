@@ -400,13 +400,24 @@ permit (
 }
 ```
 
-### test_deny.json
+#### test_deny.json
 
 ```
 {
     "principal":"Role::\"api-viewer\"",
     "action":"Action::\"ViewerActions\"",
     "resource":"AdminUIFeatures::\"persistence\"",
+    "context":{ }
+}
+```
+
+#### test_deny_1.json
+
+```
+{
+    "principal":"Role::\"api-viewer\"",
+    "action":"Action::\"oidc_client_write\"",
+    "resource":"AdminUIFeatures::\"oidc_clients\"",
     "context":{ }
 }
 ```
