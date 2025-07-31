@@ -302,35 +302,35 @@ permit (
         "parents": [{"type": "Role" ,"id": "api-viewer"}]
     },   
     {
-        "uid": { "type": "AUIFeatures", "id": "oidc_clients"},
+        "uid": { "type": "AdminUIFeatures", "id": "oidc_clients"},
         "attrs": {},"parents": [{"type": "RoleBasedFeatures", "id": "admin_features" },{"type": "RoleBasedFeatures", "id": "editor_features"},{"type": "RoleBasedFeatures", "id": "viewer_features"}]
     },
     {
-        "uid": { "type": "AUIFeatures", "id": "attributes"},
+        "uid": { "type": "AdminUIFeatures", "id": "attributes"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
         { "type": "RoleBasedFeatures", "id": "editor_features" },
         { "type": "RoleBasedFeatures", "id": "viewer_features" }]
     },
     {
-        "uid": { "type": "AUIFeatures", "id": "user_management"},
+        "uid": { "type": "AdminUIFeatures", "id": "user_management"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
         { "type": "RoleBasedFeatures", "id": "editor_features" }]
     },
     {
-        "uid": { "type": "AUIFeatures", "id": "scopes"},
+        "uid": { "type": "AdminUIFeatures", "id": "scopes"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
         { "type": "RoleBasedFeatures", "id": "editor_features" }]
     },
     {
-        "uid": { "type": "AUIFeatures", "id": "persistence"},
+        "uid": { "type": "AdminUIFeatures", "id": "persistence"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" }]
     },
      {
-        "uid": { "type": "AUIFeatures", "id": "configuration"},
+        "uid": { "type": "AdminUIFeatures", "id": "configuration"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" }]
     }
@@ -338,4 +338,26 @@ permit (
 ]
 
 
+```
+
+### test_allow.json
+
+```
+{
+    "principal":"Role::\"api-viewer\"",
+    "action":"Action::\"ViewerActions\"",
+    "resource":"AdminUIFeatures::\"oidc_clients\"",
+    "context":{ }
+}
+```
+
+### test_deny.json
+
+```
+{
+    "principal":"Role::\"api-viewer\"",
+    "action":"Action::\"ViewerActions\"",
+    "resource":"AdminUIFeatures::\"persistence\"",
+    "context":{ }
+}
 ```
