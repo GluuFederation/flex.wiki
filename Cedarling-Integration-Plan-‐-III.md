@@ -233,3 +233,109 @@ Resason: as RoleBasedFeatures::"editor_features" is not parent of AdminUIFeature
     ];
 
 ```
+
+## Testing
+
+### policies.cedarschema
+
+```
+entity Role;
+entity User in [Role] {
+    sub: String,
+    username: String
+};
+
+entity AdminUIFeatures in [RoleBasedFeatures]{  
+};  
+
+entity RoleBasedFeatures {
+};
+
+action AdminActions  appliesTo {
+    principal: [User, Role],
+    resource: [AdminUIFeatures, RoleBasedFeatures]
+};
+action EditorActions appliesTo {
+    principal: [User, Role],
+    resource: [AdminUIFeatures, RoleBasedFeatures]
+};
+action ViewerActions appliesTo {
+    principal: [User, Role],
+    resource: [AdminUIFeatures, RoleBasedFeatures]
+};
+
+```
+
+### policies.cedar
+
+```
+permit (
+  principal in Role::"api-admin",
+  action in Action::"AdminActions",
+  resource in RoleBasedFeatures::"admin_features"
+);
+
+permit (
+  principal in Role::"api-editor",
+  action in Action::"EditorActions",
+  resource in RoleBasedFeatures::"editor_features"
+);
+
+permit (
+  principal in Role::"api-viewer",
+  action in Action::"ViewerActions",
+  resource in RoleBasedFeatures::"viewer_features"
+);
+```
+
+### entities.json
+
+```
+[
+
+    {
+        "uid": { "type": "User", "id": "John" },
+        "attrs": {
+            "username": "John",
+            "sub": "dsghsaAJ232345943572348643hadhasdklsa"
+        },
+        "parents": [{"type": "Role" ,"id": "api-viewer"}]
+    },   
+    {
+        "uid": { "type": "AUIFeatures", "id": "oidc_clients"},
+        "attrs": {},"parents": [{"type": "RoleBasedFeatures", "id": "admin_features" },{"type": "RoleBasedFeatures", "id": "editor_features"},{"type": "RoleBasedFeatures", "id": "viewer_features"}]
+    },
+    {
+        "uid": { "type": "AUIFeatures", "id": "attributes"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
+        { "type": "RoleBasedFeatures", "id": "editor_features" },
+        { "type": "RoleBasedFeatures", "id": "viewer_features" }]
+    },
+    {
+        "uid": { "type": "AUIFeatures", "id": "user_management"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
+        { "type": "RoleBasedFeatures", "id": "editor_features" }]
+    },
+    {
+        "uid": { "type": "AUIFeatures", "id": "scopes"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" },
+        { "type": "RoleBasedFeatures", "id": "editor_features" }]
+    },
+    {
+        "uid": { "type": "AUIFeatures", "id": "persistence"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" }]
+    },
+     {
+        "uid": { "type": "AUIFeatures", "id": "configuration"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": "admin_features" }]
+    }
+
+]
+
+
+```
