@@ -255,51 +255,51 @@ entity AdminUIFeatures in [RoleBasedFeatures]{
 entity RoleBasedFeatures {
 };
 
-action AdminActions in [oidc_client_view, oidc_client_write, oidc_client_delete, attributes_view, attributes_write, attributes_delete, user_management_view, user_management_write, user_management_delete] appliesTo {
+action AdminActions appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action EditorActions in [oidc_client_view, oidc_client_write, attributes_view, attributes_write, user_management_view, user_management_write] appliesTo {
+action EditorActions appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action ViewerActions in [oidc_client_view, attributes_view, user_management_view] appliesTo {
+action ViewerActions appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action oidc_client_view appliesTo {
+action oidc_client_view in [AdminActions, EditorActions, ViewerActions] appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action oidc_client_write appliesTo {
+action oidc_client_write in [AdminActions, EditorActions] appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action oidc_client_delete appliesTo {
+action oidc_client_delete in [AdminActions] appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action attributes_view appliesTo {
+action attributes_view in [AdminActions, EditorActions, ViewerActions] appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action attributes_write appliesTo {
+action attributes_write in [AdminActions, EditorActions] appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action attributes_delete appliesTo {
+action attributes_delete in [AdminActions]  appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action user_management_view appliesTo {
+action user_management_view in [AdminActions, EditorActions, ViewerActions] appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action user_management_write appliesTo {
+action user_management_write in [AdminActions, EditorActions] appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action user_management_delete appliesTo {
+action user_management_delete in [AdminActions] appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
@@ -380,12 +380,23 @@ permit (
 
 ```
 
-### test_allow.json
+#### test_allow.json
 
 ```
 {
     "principal":"Role::\"api-viewer\"",
     "action":"Action::\"ViewerActions\"",
+    "resource":"AdminUIFeatures::\"oidc_clients\"",
+    "context":{ }
+}
+```
+
+#### test_allow_1.json
+
+```
+{
+    "principal":"Role::\"api-viewer\"",
+    "action":"Action::\"oidc_client_view\"",
     "resource":"AdminUIFeatures::\"oidc_clients\"",
     "context":{ }
 }
