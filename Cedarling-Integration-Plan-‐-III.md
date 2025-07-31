@@ -255,19 +255,55 @@ entity AdminUIFeatures in [RoleBasedFeatures]{
 entity RoleBasedFeatures {
 };
 
-action AdminActions  appliesTo {
+action AdminActions in [oidc_client_view, oidc_client_write, oidc_client_delete, attributes_view, attributes_write, attributes_delete, user_management_view, user_management_write, user_management_delete] appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action EditorActions appliesTo {
+action EditorActions in [oidc_client_view, oidc_client_write, attributes_view, attributes_write, user_management_view, user_management_write] appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-action ViewerActions appliesTo {
+action ViewerActions in [oidc_client_view, attributes_view, user_management_view] appliesTo {
     principal: [User, Role],
     resource: [AdminUIFeatures, RoleBasedFeatures]
 };
-
+action oidc_client_view appliesTo {
+    principal: [User, Role],
+    resource: [AdminUIFeatures, RoleBasedFeatures]
+};
+action oidc_client_write appliesTo {
+    principal: [User, Role],
+    resource: [AdminUIFeatures, RoleBasedFeatures]
+};
+action oidc_client_delete appliesTo {
+    principal: [User, Role],
+    resource: [AdminUIFeatures, RoleBasedFeatures]
+};
+action attributes_view appliesTo {
+    principal: [User, Role],
+    resource: [AdminUIFeatures, RoleBasedFeatures]
+};
+action attributes_write appliesTo {
+    principal: [User, Role],
+    resource: [AdminUIFeatures, RoleBasedFeatures]
+};
+action attributes_delete appliesTo {
+    principal: [User, Role],
+    resource: [AdminUIFeatures, RoleBasedFeatures]
+};
+action user_management_view appliesTo {
+    principal: [User, Role],
+    resource: [AdminUIFeatures, RoleBasedFeatures]
+};
+action user_management_write appliesTo {
+    principal: [User, Role],
+    resource: [AdminUIFeatures, RoleBasedFeatures]
+};
+action user_management_delete appliesTo {
+    principal: [User, Role],
+    resource: [AdminUIFeatures, RoleBasedFeatures]
+};
+     
 ```
 
 ### policies.cedar
