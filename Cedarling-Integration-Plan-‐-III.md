@@ -236,9 +236,7 @@ Resason: as RoleBasedFeatures::"editor_features" is not parent of AdminUIFeature
 
 ## Testing
 
-- cedar authorize --policies policies.cedar -k linked --schema policies.cedarschema --schema-format cedar --entities entities.json --request-json test_allow.json
-
-- cedar authorize --policies policies.cedar -k linked --schema policies.cedarschema --schema-format cedar --entities entities.json --request-json test_deny.json
+**We need to create below files:**
 
 ### policies.cedarschema
 
@@ -412,3 +410,9 @@ permit (
     "context":{ }
 }
 ```
+
+**Execute below command to test authz inputs :**
+
+- cedar authorize --policies policies.cedar -k linked --schema policies.cedarschema --schema-format cedar --entities entities.json --request-json test_allow.json
+
+- cedar authorize --policies policies.cedar -k linked --schema policies.cedarschema --schema-format cedar --entities entities.json --request-json test_deny.json
