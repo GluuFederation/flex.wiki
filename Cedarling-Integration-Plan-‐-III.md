@@ -8,8 +8,11 @@
 
 <img width="979" height="330" alt="image" src="https://github.com/user-attachments/assets/bea4f3fe-7b97-4282-b95c-9252d0fbb601" />
 
+3. User can compare the default policy-store in Admin UI configuration (persistence) with remote policy store on URL. 
+<img width="1231" height="670" alt="image" src="https://github.com/user-attachments/assets/8d6703ab-7874-4242-85dd-80d16b8c71cb" />
 
-3. To edit policies, the user must open the policy store using Agama-lab. Any modifications made in the policy store will be reflected via the URL.
+
+4. To edit policies, the user must open the remote policy store URI using Agama-lab. Any modifications made in the policy store will be reflected via the URL.
 
 ## Resource Grouping - steps
 
