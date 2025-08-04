@@ -12,7 +12,8 @@
 
 <img width="1231" height="670" alt="Screenshot 2025-08-04 at 5 42 59 PM" src="https://github.com/user-attachments/assets/36aba9e2-a87b-4113-8aeb-b23041ee62c9" />
 
-4. To edit policies, the user must open the remote policy store URI using Agama-lab. Any modifications made in the policy store will be reflected via the URL.
+
+4. TTo edit policies, the user must open the remote policy store URI in Agama Lab. Any modifications made in the policy store will be reflected in the Admin UI's access control.
 
 ## Resource Grouping - steps
 
