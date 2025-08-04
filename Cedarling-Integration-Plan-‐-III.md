@@ -8,9 +8,9 @@
 
 <img width="979" height="330" alt="image" src="https://github.com/user-attachments/assets/bea4f3fe-7b97-4282-b95c-9252d0fbb601" />
 
-3. User can compare the default policy-store in Admin UI configuration (persistence) with remote policy store on URL. 
-<img width="1231" height="670" alt="image" src="https://github.com/user-attachments/assets/8d6703ab-7874-4242-85dd-80d16b8c71cb" />
+3. The user can compare the default policy store in the Admin UI configuration (persistence) with a remote policy store available at a specified URL. The user can also pull the remote policy store into Admin Ui configuration (in persistence).
 
+<img width="1231" height="670" alt="Screenshot 2025-08-04 at 5 42 59 PM" src="https://github.com/user-attachments/assets/36aba9e2-a87b-4113-8aeb-b23041ee62c9" />
 
 4. To edit policies, the user must open the remote policy store URI using Agama-lab. Any modifications made in the policy store will be reflected via the URL.
 
