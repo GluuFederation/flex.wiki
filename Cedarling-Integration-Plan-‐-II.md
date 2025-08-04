@@ -65,11 +65,11 @@ namespace Jans {
 	entity TrustedIssuer = { "issuer_entity_id": Url };
 	entity User in [Role] = {
 		"email" ?: email_address,
-			"id_token" ?: id_token,
-			"phone_number" ?: String,
-			"sub": String,
-				"userinfo_token" ?: Userinfo_token,
-				"username" ?: String
+		"id_token" ?: id_token,
+		"phone_number" ?: String,
+		"sub": String,
+		"userinfo_token" ?: Userinfo_token,
+		"username" ?: String
 	};
 	entity Userinfo_token = {
 		"aud": String,
