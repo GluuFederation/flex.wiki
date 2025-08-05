@@ -113,6 +113,21 @@ namespace Jans {
 		resource: [RoleBasedFeatures, AdminUIFeatures],
 		context: { }
 	};
+	action "EditorActions" appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "ManagerActions" appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "ViewerActions" appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
 	action "AttributesDeleteAction" in [Jans::Action::"AdminActions"] appliesTo {
 		principal: [User],
 		resource: [RoleBasedFeatures, AdminUIFeatures],
@@ -124,16 +139,6 @@ namespace Jans {
 		context: { }
 	};
 	action "AttributesViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
-		principal: [User],
-		resource: [RoleBasedFeatures, AdminUIFeatures],
-		context: { }
-	};
-	action "EditorActions" appliesTo {
-		principal: [User],
-		resource: [RoleBasedFeatures, AdminUIFeatures],
-		context: { }
-	};
-	action "ManagerActions" appliesTo {
 		principal: [User],
 		resource: [RoleBasedFeatures, AdminUIFeatures],
 		context: { }
@@ -183,12 +188,248 @@ namespace Jans {
 		resource: [RoleBasedFeatures, AdminUIFeatures],
 		context: { }
 	};
-	action "ViewerActions" appliesTo {
+	action "StatisticsViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "ServiceStatusViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "LicenseEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "LicenseViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AdminUIRolesDeleteAction" in [Jans::Action::"AdminActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AdminUIRolesEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AdminUIRolesViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AdminUIPermissionsDeleteAction" in [Jans::Action::"AdminActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AdminUIPermissionsEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AdminUIPermissionsViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AdminUIRolePermissionsMapDeleteAction" in [Jans::Action::"AdminActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AdminUIRolePermissionsMapEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AdminUIRolePermissionsMapViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AdminUIWebhooksDeleteAction" in [Jans::Action::"AdminActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AdminUIWebhooksEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AdminUIWebhooksViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "JansAssetsDeleteAction" in [Jans::Action::"AdminActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "JansAssetsEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "JansAssetsViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "JWKSViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AuthServerConfigurationEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "AuthServerConfigurationViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "LoggingEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "LoggingViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SSADeleteAction" in [Jans::Action::"AdminActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SSAViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "ConfigApiConfigurationEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "ConfigApiConfigurationViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SessionsDeleteAction" in [Jans::Action::"AdminActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SessionsViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "CustomScriptsDeleteAction" in [Jans::Action::"AdminActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "CustomScriptsEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "CustomScriptsViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "CacheConfigurationEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "CacheConfigurationViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SMTPConfigurationEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SMTPConfigurationViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SCIMConfigurationEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SCIMConfigurationViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "FIDOConfigurationEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "FIDOConfigurationViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SAMLConfigurationEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SAMLConfigurationViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "LockConfigurationEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "LockonfigurationViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SAMLIDPDeleteAction" in [Jans::Action::"AdminActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SAMLIDPEditAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions"] appliesTo {
+		principal: [User],
+		resource: [RoleBasedFeatures, AdminUIFeatures],
+		context: { }
+	};
+	action "SAMLIDPViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
 		principal: [User],
 		resource: [RoleBasedFeatures, AdminUIFeatures],
 		context: { }
 	};
 }
+
 
 ```
 
