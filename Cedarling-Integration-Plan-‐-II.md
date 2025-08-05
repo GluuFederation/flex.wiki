@@ -408,7 +408,7 @@ namespace Jans {
 		resource: [RoleBasedFeatures, AdminUIFeatures],
 		context: { }
 	};
-	action "LockonfigurationViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
+	action "LockConfigurationViewAction" in [Jans::Action::"AdminActions", Jans::Action::"EditorActions", Jans::Action::"ManagerActions", Jans::Action::"ViewerActions"] appliesTo {
 		principal: [User],
 		resource: [RoleBasedFeatures, AdminUIFeatures],
 		context: { }
