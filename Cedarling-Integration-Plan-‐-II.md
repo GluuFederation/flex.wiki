@@ -1132,6 +1132,12 @@ permit (
 );
 
 permit (
+  principal in Role::"api-manager",
+  action in Action::"ManagerActions",
+  resource in RoleBasedFeatures::"manager_features"
+);
+
+permit (
   principal in Role::"api-viewer",
   action in Action::"ViewerActions",
   resource in RoleBasedFeatures::"viewer_features"
