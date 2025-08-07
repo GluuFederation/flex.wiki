@@ -26,28 +26,44 @@ The existing role-to-capabilities mapping will only provide users with access to
 
 ## Grouping the capabilities under the Top Level Features
 
-    **Statistics**
-    |Permissions|Description|
-    |----------|------------|
-    |https://jans.io/oauth/config/stats.readonly|MAU, Token Issued Count, Access Tokens Graph|
-    |jans_stat||
-    |https://jans.io/oauth/config/data.readonly|/jans-config-api/api/v1/health/service-status|
+**Statistics**
     
-    **Auth_server**
-    |Permissions|Description|
-    |----------|------------|
-    |https://jans.io/oauth/config/openid/clients.readonly|| 
-    |https://jans.io/oauth/config/openid/clients.write||
-    |https://jans.io/oauth/config/openid/clients.delete||
-    |https://jans.io/oauth/config/scopes.write||
-    |https://jans.io/oauth/config/scopes.delete||
-    |https://jans.io/oauth/config/scopes.readonly||
-    |https://jans.io/oauth/config/jwks.readonly||
-    |https://jans.io/oauth/config/jwks.write||
-    |https://jans.io/oauth/config/jwks.delete||
-    |https://jans.io/oauth/jans-auth-server/config/properties.readonly||
-    |https://jans.io/oauth/jans-auth-server/config/properties.write||
-    |
+| Permissions | Description |
+| ---------- | ------------ |
+| https://jans.io/oauth/config/stats.readonly | MAU, Token Issued Count, Access Tokens Graph |
+| jans_stat| - |
+| https://jans.io/oauth/config/data.readonly | /jans-config-api/api/v1/health/service-status |
+    
+**Auth_server**
+
+|Permissions|Description|
+|----------|------------|
+|https://jans.io/oauth/config/openid/clients.readonly|| 
+|https://jans.io/oauth/config/openid/clients.write||
+|https://jans.io/oauth/config/openid/clients.delete||
+|https://jans.io/oauth/config/scopes.write||
+|https://jans.io/oauth/config/scopes.delete||
+|https://jans.io/oauth/config/scopes.readonly||
+|https://jans.io/oauth/config/jwks.readonly||
+|https://jans.io/oauth/config/jwks.write||
+|https://jans.io/oauth/config/jwks.delete||
+|https://jans.io/oauth/jans-auth-server/config/properties.readonly||
+|https://jans.io/oauth/jans-auth-server/config/properties.write||
+|https://jans.io/oauth/config/logging.readonly||
+|https://jans.io/oauth/config/logging.write||
+|https://jans.io/auth/ssa.admin||
+|https://jans.io/auth/ssa.portal||
+|https://jans.io/auth/ssa.developer||
+|https://jans.io/oauth/config/acrs.readonly||
+|https://jans.io/oauth/config/acrs.write||
+|https://jans.io/oauth/config/acrs.delete||
+
+
+
+
+
+
+
 
 
 
