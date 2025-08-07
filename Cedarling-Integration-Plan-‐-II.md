@@ -57,21 +57,45 @@ The existing role-to-capabilities mapping will only provide users with access to
 |https://jans.io/oauth/config/acrs.readonly||
 |https://jans.io/oauth/config/acrs.write||
 |https://jans.io/oauth/config/acrs.delete||
+https://jans.io/oauth/config/scripts.readonly
+https://jans.io/oauth/config/scripts.write
+https://jans.io/oauth/config/scripts.delete
+https://jans.io/oauth/config/database/ldap.readonly
+https://jans.io/oauth/config/database/ldap.write
+https://jans.io/oauth/config/database/ldap.delete
+https://jans.io/oauth/jans-auth-server/session.readonly
+https://jans.io/oauth/jans-auth-server/session.delete
+revoke_session
+https://jans.io/oauth/config/properties.readonly
+https://jans.io/oauth/config/properties.write
+
+
+**User_mgmt**
+
+https://jans.io/oauth/config/user.readonly
+https://jans.io/oauth/config/user.write
+https://jans.io/oauth/config/user.delete
+https://jans.io/oauth/jans-auth-server/config/adminui/user/role.readonly
+https://jans.io/oauth/config/attributes.readonly
+
+**User_claims**
+
+https://jans.io/oauth/config/attributes.readonly
+https://jans.io/oauth/config/attributes.write
+https://jans.io/oauth/config/attributes.delete
+
+**Storage**
+
+https://jans.io/oauth/config/cache.readonly
+https://jans.io/oauth/config/cache.write
+https://jans.io/oauth/jans-auth-server/config/properties.readonly
+https://jans.io/oauth/jans-auth-server/config/properties.write
 
 
 
 
 
 
-
-
-
-
-    Auth_server -- which will include access to all auth server features like oidc_client , scopes , configuration , logs etc
-    User_mgmt
-    Scripts
-    User_claims
-    storage (persistence + cache management)
     SMTP
     SCIM
     FIDO
