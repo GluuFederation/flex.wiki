@@ -24,6 +24,48 @@ The existing role-to-capabilities mapping will only provide users with access to
 
 <img width="495" height="152" alt="Screenshot 2025-08-04 at 6 26 35 PM" src="https://github.com/user-attachments/assets/6be7c2de-9277-4313-a09c-49eb07db8e6b" />
 
+## Grouping the capabilities under the Top Level Features
+
+    **Statistics**
+    |Permissions|Description|
+    |----------|------------|
+    |https://jans.io/oauth/config/stats.readonly|MAU, Token Issued Count, Access Tokens Graph|
+    |jans_stat||
+    |https://jans.io/oauth/config/data.readonly|/jans-config-api/api/v1/health/service-status|
+    
+    **Auth_server**
+    |Permissions|Description|
+    |----------|------------|
+    |https://jans.io/oauth/config/openid/clients.readonly|| 
+    |https://jans.io/oauth/config/openid/clients.write||
+    |https://jans.io/oauth/config/openid/clients.delete||
+    |https://jans.io/oauth/config/scopes.write||
+    |https://jans.io/oauth/config/scopes.delete||
+    |https://jans.io/oauth/config/scopes.readonly||
+    |https://jans.io/oauth/config/jwks.readonly||
+    |https://jans.io/oauth/config/jwks.write||
+    |https://jans.io/oauth/config/jwks.delete||
+    |https://jans.io/oauth/jans-auth-server/config/properties.readonly||
+    |https://jans.io/oauth/jans-auth-server/config/properties.write||
+    |
+
+
+
+    Auth_server -- which will include access to all auth server features like oidc_client , scopes , configuration , logs etc
+    User_mgmt
+    Scripts
+    User_claims
+    storage (persistence + cache management)
+    SMTP
+    SCIM
+    FIDO
+    SAML
+    Jans Lock
+    Admin Ui mgmt
+
+
+
+
 ## Default cedar schema
 
 ```
