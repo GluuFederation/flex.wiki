@@ -91,9 +91,22 @@ https://jans.io/oauth/config/cache.write
 https://jans.io/oauth/jans-auth-server/config/properties.readonly
 https://jans.io/oauth/jans-auth-server/config/properties.write
 
+**SMTP**
 
+https://jans.io/oauth/config/smtp.readonly
+https://jans.io/oauth/config/smtp.write
 
+**SCIM**
 
+https://jans.io/scim/config.readonly
+https://jans.io/scim/config.write
+
+**FIDO**
+
+https://jans.io/oauth/config/fido2.readonly
+https://jans.io/oauth/config/fido2.write
+
+**SAML**
 
 
     SMTP
