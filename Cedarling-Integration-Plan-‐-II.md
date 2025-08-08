@@ -57,64 +57,83 @@ The existing role-to-capabilities mapping will only provide users with access to
 |https://jans.io/oauth/config/acrs.readonly||
 |https://jans.io/oauth/config/acrs.write||
 |https://jans.io/oauth/config/acrs.delete||
-https://jans.io/oauth/config/scripts.readonly
-https://jans.io/oauth/config/scripts.write
-https://jans.io/oauth/config/scripts.delete
-https://jans.io/oauth/config/database/ldap.readonly
-https://jans.io/oauth/config/database/ldap.write
-https://jans.io/oauth/config/database/ldap.delete
-https://jans.io/oauth/jans-auth-server/session.readonly
-https://jans.io/oauth/jans-auth-server/session.delete
-revoke_session
-https://jans.io/oauth/config/properties.readonly
-https://jans.io/oauth/config/properties.write
-
+|https://jans.io/oauth/config/scripts.readonly||
+|https://jans.io/oauth/config/scripts.write||
+|https://jans.io/oauth/config/scripts.delete||
+|https://jans.io/oauth/config/database/ldap.readonly||
+|https://jans.io/oauth/config/database/ldap.write||
+|https://jans.io/oauth/config/database/ldap.delete||
+|https://jans.io/oauth/jans-auth-server/session.readonly||
+|https://jans.io/oauth/jans-auth-server/session.delete||
+|revoke_session||
+|https://jans.io/oauth/config/properties.readonly||
+|https://jans.io/oauth/config/properties.write||
+|https://jans.io/oauth/config/jans_asset-read||
+|https://jans.io/oauth/config/jans_asset-write||
+|https://jans.io/oauth/config/jans_asset-delete||
 
 **User_mgmt**
 
-https://jans.io/oauth/config/user.readonly
-https://jans.io/oauth/config/user.write
-https://jans.io/oauth/config/user.delete
-https://jans.io/oauth/jans-auth-server/config/adminui/user/role.readonly
-https://jans.io/oauth/config/attributes.readonly
+|https://jans.io/oauth/config/user.readonly||
+|https://jans.io/oauth/config/user.write||
+|https://jans.io/oauth/config/user.delete||
+|https://jans.io/oauth/jans-auth-server/config/adminui/user/role.readonly||
+|https://jans.io/oauth/config/attributes.readonly||
 
 **User_claims**
 
-https://jans.io/oauth/config/attributes.readonly
-https://jans.io/oauth/config/attributes.write
-https://jans.io/oauth/config/attributes.delete
+|https://jans.io/oauth/config/attributes.readonly||
+|https://jans.io/oauth/config/attributes.write||
+|https://jans.io/oauth/config/attributes.delete||
 
 **Storage**
 
-https://jans.io/oauth/config/cache.readonly
-https://jans.io/oauth/config/cache.write
-https://jans.io/oauth/jans-auth-server/config/properties.readonly
-https://jans.io/oauth/jans-auth-server/config/properties.write
+|https://jans.io/oauth/config/cache.readonly||
+|https://jans.io/oauth/config/cache.write||
+|https://jans.io/oauth/jans-auth-server/config/properties.readonly||
+|https://jans.io/oauth/jans-auth-server/config/properties.write||
 
 **SMTP**
 
-https://jans.io/oauth/config/smtp.readonly
-https://jans.io/oauth/config/smtp.write
+|https://jans.io/oauth/config/smtp.readonly||
+|https://jans.io/oauth/config/smtp.write||
 
 **SCIM**
 
-https://jans.io/scim/config.readonly
-https://jans.io/scim/config.write
+|https://jans.io/scim/config.readonly||
+|https://jans.io/scim/config.write||
 
 **FIDO**
 
-https://jans.io/oauth/config/fido2.readonly
-https://jans.io/oauth/config/fido2.write
+|https://jans.io/oauth/config/fido2.readonly||
+|https://jans.io/oauth/config/fido2.write||
 
 **SAML**
 
+|https://jans.io/oauth/config/saml-config.readonly||
+|https://jans.io/oauth/config/saml-config.write||
 
-    SMTP
-    SCIM
-    FIDO
-    SAML
-    Jans Lock
-    Admin Ui mgmt
+**Admin UI mgmt**
+
+https://jans.io/oauth/jans-auth-server/config/adminui/license.readonly
+https://jans.io/oauth/jans-auth-server/config/adminui/license.write
+https://jans.io/oauth/jans-auth-server/config/adminui/user/role.readonly
+https://jans.io/oauth/jans-auth-server/config/adminui/user/role.write
+https://jans.io/oauth/jans-auth-server/config/adminui/user/role.delete
+https://jans.io/oauth/jans-auth-server/config/adminui/user/permission.readonly
+https://jans.io/oauth/jans-auth-server/config/adminui/user/permission.write
+https://jans.io/oauth/jans-auth-server/config/adminui/user/permission.delete
+https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.readonly
+https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.write
+https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.delete
+https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly
+https://jans.io/oauth/jans-auth-server/config/adminui/webhook.write
+https://jans.io/oauth/jans-auth-server/config/adminui/webhook.delete
+
+**Jans Lock**
+
+|https://jans.io/oauth/lock-config.readonly||
+|https://jans.io/oauth/lock-config.write||
 
 
 
