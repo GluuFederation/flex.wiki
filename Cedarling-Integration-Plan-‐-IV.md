@@ -246,7 +246,7 @@ namespace Jans {
 }
 ```
 
-## The capabilities will be grouped under actions
+The capabilities will be grouped under the actions:
 
 **StatisticsViewAction**
     
@@ -447,4 +447,15 @@ namespace Jans {
 |----------|------------|
 |https://jans.io/oauth/lock-config.write||
 
+This mapping will be stored in persistence of Janssen Auth Server in following tables
 
+
+```
+CREATE TABLE adminui_cedar_actions (
+    doc_id varchar(64),
+    dn varchar(128),
+    action_name varchar(255), //e.g. JansLockViewAction, JansLockEditAction, AuthServerViewAction, AuthServerEditAction, AuthServerDeleteAction etc
+    Address varchar(255),
+    City varchar(255)
+);
+```
