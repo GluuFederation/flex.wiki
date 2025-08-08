@@ -318,6 +318,8 @@ namespace Jans {
 
 **UserMgmtViewAction**
 
+|Permissions|Description|
+|----------|------------|
 |https://jans.io/oauth/config/user.readonly||
 |https://jans.io/oauth/jans-auth-server/config/adminui/user/role.readonly||
 |https://jans.io/oauth/config/attributes.readonly||
@@ -342,60 +344,97 @@ namespace Jans {
 
 
 
-**Storage**
+**StorageEditAction**
+
+|Permissions|Description|
+|----------|------------|
+|https://jans.io/oauth/config/cache.write||
+|https://jans.io/oauth/jans-auth-server/config/properties.write||
+
+**StorageViewAction**
 
 |Permissions|Description|
 |----------|------------|
 |https://jans.io/oauth/config/cache.readonly||
-|https://jans.io/oauth/config/cache.write||
 |https://jans.io/oauth/jans-auth-server/config/properties.readonly||
-|https://jans.io/oauth/jans-auth-server/config/properties.write||
 
-**SMTP**
+
+** SMTPViewAction**
 
 |Permissions|Description|
 |----------|------------|
 |https://jans.io/oauth/config/smtp.readonly||
+
+**SMTPEditAction**
+
+|Permissions|Description|
+|----------|------------|
 |https://jans.io/oauth/config/smtp.write||
 
-**SCIM**
+** SCIMViewAction**
 
 |Permissions|Description|
 |----------|------------|
 |https://jans.io/scim/config.readonly||
+
+**SCIMEditAction**
+
+|Permissions|Description|
+|----------|------------|
 |https://jans.io/scim/config.write||
 
-**FIDO**
+** FIDOViewAction**
 
 |Permissions|Description|
 |----------|------------|
 |https://jans.io/oauth/config/fido2.readonly||
+
+**FIDOEditAction**
+
+|Permissions|Description|
+|----------|------------|
 |https://jans.io/oauth/config/fido2.write||
 
-**SAML**
+
+** SAMLViewAction**
 
 |Permissions|Description|
 |----------|------------|
 |https://jans.io/oauth/config/saml-config.readonly||
+
+**SAMLEditAction**
+
+|Permissions|Description|
+|----------|------------|
 |https://jans.io/oauth/config/saml-config.write||
 
-**Admin UI mgmt**
+** AdminUIMgmtViewAction**
 
 |Permissions|Description|
 |----------|------------|
 |https://jans.io/oauth/jans-auth-server/config/adminui/license.readonly||
-|https://jans.io/oauth/jans-auth-server/config/adminui/license.write||
 |https://jans.io/oauth/jans-auth-server/config/adminui/user/role.readonly||
-|https://jans.io/oauth/jans-auth-server/config/adminui/user/role.write||
-|https://jans.io/oauth/jans-auth-server/config/adminui/user/role.delete||
 |https://jans.io/oauth/jans-auth-server/config/adminui/user/permission.readonly||
-|https://jans.io/oauth/jans-auth-server/config/adminui/user/permission.write||
-|https://jans.io/oauth/jans-auth-server/config/adminui/user/permission.delete||
 |https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.readonly||
-|https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.write||
-|https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.delete||
 |https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly||
+
+**AdminUIMgmtEditAction**
+
+|Permissions|Description|
+|----------|------------|
+|https://jans.io/oauth/jans-auth-server/config/adminui/license.write||
+|https://jans.io/oauth/jans-auth-server/config/adminui/user/role.write||
+|https://jans.io/oauth/jans-auth-server/config/adminui/user/permission.write||
+|https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.write||
 |https://jans.io/oauth/jans-auth-server/config/adminui/webhook.write||
+
+**AdminUIMgmtDeleteAction**
+
+|Permissions|Description|
+|----------|------------|
+|https://jans.io/oauth/jans-auth-server/config/adminui/user/role.delete||
+|https://jans.io/oauth/jans-auth-server/config/adminui/user/permission.delete||
+|https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.delete||
 |https://jans.io/oauth/jans-auth-server/config/adminui/webhook.delete||
 
 **Jans Lock**
