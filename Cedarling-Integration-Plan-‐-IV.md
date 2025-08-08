@@ -342,8 +342,6 @@ namespace Jans {
 |----------|------------|
 |https://jans.io/oauth/config/attributes.readonly||
 
-
-
 **StorageEditAction**
 
 |Permissions|Description|
@@ -437,11 +435,16 @@ namespace Jans {
 |https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.delete||
 |https://jans.io/oauth/jans-auth-server/config/adminui/webhook.delete||
 
-**Jans Lock**
+** JansLockViewAction**
 
 |Permissions|Description|
 |----------|------------|
 |https://jans.io/oauth/lock-config.readonly||
+
+**JansLockEditAction**
+
+|Permissions|Description|
+|----------|------------|
 |https://jans.io/oauth/lock-config.write||
 
 
