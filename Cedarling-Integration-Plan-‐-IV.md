@@ -248,7 +248,7 @@ namespace Jans {
 
 ## The capabilities will be grouped under actions
 
-** StatisticsViewAction**
+**StatisticsViewAction**
     
 | Permissions | Description |
 | ---------- | ------------ |
@@ -357,7 +357,7 @@ namespace Jans {
 |https://jans.io/oauth/jans-auth-server/config/properties.readonly||
 
 
-** SMTPViewAction**
+**SMTPViewAction**
 
 |Permissions|Description|
 |----------|------------|
@@ -369,7 +369,7 @@ namespace Jans {
 |----------|------------|
 |https://jans.io/oauth/config/smtp.write||
 
-** SCIMViewAction**
+**SCIMViewAction**
 
 |Permissions|Description|
 |----------|------------|
@@ -381,7 +381,7 @@ namespace Jans {
 |----------|------------|
 |https://jans.io/scim/config.write||
 
-** FIDOViewAction**
+**FIDOViewAction**
 
 |Permissions|Description|
 |----------|------------|
@@ -394,7 +394,7 @@ namespace Jans {
 |https://jans.io/oauth/config/fido2.write||
 
 
-** SAMLViewAction**
+**SAMLViewAction**
 
 |Permissions|Description|
 |----------|------------|
@@ -406,7 +406,7 @@ namespace Jans {
 |----------|------------|
 |https://jans.io/oauth/config/saml-config.write||
 
-** AdminUIMgmtViewAction**
+**AdminUIMgmtViewAction**
 
 |Permissions|Description|
 |----------|------------|
@@ -435,7 +435,7 @@ namespace Jans {
 |https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.delete||
 |https://jans.io/oauth/jans-auth-server/config/adminui/webhook.delete||
 
-** JansLockViewAction**
+**JansLockViewAction**
 
 |Permissions|Description|
 |----------|------------|
