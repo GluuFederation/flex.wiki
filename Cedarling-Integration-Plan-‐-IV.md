@@ -246,7 +246,9 @@ namespace Jans {
 }
 ```
 
-**Statistics**
+## The capabilities will be grouped under actions
+
+** StatisticsViewAction**
     
 | Permissions | Description |
 | ---------- | ------------ |
@@ -254,19 +256,32 @@ namespace Jans {
 | jans_stat| - |
 | https://jans.io/oauth/config/data.readonly | /jans-config-api/api/v1/health/service-status |
     
-**Auth_server**
+**AuthServerDeleteAction**
+
+|Permissions|Description|
+|----------|------------|
+|https://jans.io/oauth/config/openid/clients.delete||
+|https://jans.io/oauth/config/scopes.delete||
+|https://jans.io/oauth/config/jwks.delete||
+|https://jans.io/oauth/config/acrs.delete||
+|https://jans.io/oauth/config/scripts.delete||
+|https://jans.io/oauth/config/database/ldap.delete||
+|https://jans.io/oauth/config/jans_asset-delete||
+|https://jans.io/oauth/jans-auth-server/session.delete||
+
+
 
 |Permissions|Description|
 |----------|------------|
 |https://jans.io/oauth/config/openid/clients.readonly|| 
 |https://jans.io/oauth/config/openid/clients.write||
-|https://jans.io/oauth/config/openid/clients.delete||
+
 |https://jans.io/oauth/config/scopes.write||
-|https://jans.io/oauth/config/scopes.delete||
+
 |https://jans.io/oauth/config/scopes.readonly||
 |https://jans.io/oauth/config/jwks.readonly||
 |https://jans.io/oauth/config/jwks.write||
-|https://jans.io/oauth/config/jwks.delete||
+
 |https://jans.io/oauth/jans-auth-server/config/properties.readonly||
 |https://jans.io/oauth/jans-auth-server/config/properties.write||
 |https://jans.io/oauth/config/logging.readonly||
@@ -276,21 +291,21 @@ namespace Jans {
 |https://jans.io/auth/ssa.developer||
 |https://jans.io/oauth/config/acrs.readonly||
 |https://jans.io/oauth/config/acrs.write||
-|https://jans.io/oauth/config/acrs.delete||
+
 |https://jans.io/oauth/config/scripts.readonly||
 |https://jans.io/oauth/config/scripts.write||
-|https://jans.io/oauth/config/scripts.delete||
+
 |https://jans.io/oauth/config/database/ldap.readonly||
 |https://jans.io/oauth/config/database/ldap.write||
-|https://jans.io/oauth/config/database/ldap.delete||
+
 |https://jans.io/oauth/jans-auth-server/session.readonly||
-|https://jans.io/oauth/jans-auth-server/session.delete||
+
 |revoke_session||
 |https://jans.io/oauth/config/properties.readonly||
 |https://jans.io/oauth/config/properties.write||
 |https://jans.io/oauth/config/jans_asset-read||
 |https://jans.io/oauth/config/jans_asset-write||
-|https://jans.io/oauth/config/jans_asset-delete||
+
 
 **User_mgmt**
 
