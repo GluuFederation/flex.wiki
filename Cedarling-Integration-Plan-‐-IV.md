@@ -449,13 +449,17 @@ The capabilities will be grouped under the actions:
 
 This mapping will be stored in persistence of Janssen Auth Server in following tables
 
-
 ```
 CREATE TABLE adminui_cedar_actions (
     doc_id varchar(64),
     dn varchar(128),
     action_name varchar(255), //e.g. JansLockViewAction, JansLockEditAction, AuthServerViewAction, AuthServerEditAction, AuthServerDeleteAction etc
-    Address varchar(255),
-    City varchar(255)
+    capabilities jsonb //list of capabilities mapped to action e.g.  ["https://jans.io/scim/config.write"]
 );
 ```
+
+## Logic to convert policy-store to role-to-capabilities mapping
+
+To recognize the roles, the code will identify the actions that are not members of other actions — for example, `AdminActions`, `EditorActions`, `ViewerActions`, etc. Let’s call these parent actions. The role name will then be derived by trimming the "Actions" suffix from the action name — for example, `AdminActions` becomes `Admin`.
+
+To map the capabilities to a role, the code will collect the action names grouped under each parent action. For example, `StatisticsViewAction`, `AuthServerEditAction`, `UserMgmtEditAction`, etc., are grouped under `EditorActions`. The code will then refer to the `adminui_cedar_actions` table in persistence to find the capabilities mapped to those child actions. These capabilities will then be assigned to the role derived from the parent action.
