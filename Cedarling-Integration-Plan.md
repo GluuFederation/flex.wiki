@@ -305,3 +305,112 @@ The user-info token has Admin UI roles in `jansAdminUIRole` claim.
 **Result:**
 
 <img width="577" alt="image" src="https://github.com/user-attachments/assets/c8a5e01c-3a81-4a74-81a6-5788e551f342" />
+
+```
+const determineAction = (permission: string): string => {
+  if (
+    permission.endsWith('readonly') ||
+    permission.endsWith('read') ||
+    permission.endsWith('read-all') ||
+    permission.endsWith('search')
+  ) {
+    return 'Read';
+  } else if (permission.endsWith('write')) {
+    return 'Write';
+  } else if (permission.endsWith('delete')) {
+    return 'Delete';
+  } else {
+    return 'Execute';
+  }
+};
+
+const generatePolicies = (
+  rolePermissionMapping: Array<{ role: string; permissions: Array<{ name: string; tag: string }> }>,
+  policyStoreJson: any
+): any => {
+
+  // Ensure policy store structure exists
+  if (!policyStoreJson.policy_stores || typeof policyStoreJson.policy_stores !== 'object') {
+    policyStoreJson.policy_stores = {};
+  }
+
+  const storeIds = Object.keys(policyStoreJson.policy_stores);
+  let storeId = storeIds[0];
+
+  if (!storeId) {
+    storeId = 'default-store';
+    policyStoreJson.policy_stores[storeId] = { policies: {} };
+  }
+
+  const policyStore = policyStoreJson.policy_stores[storeId];
+
+  if (!policyStore?.policies || typeof policyStore.policies !== 'object') {
+    policyStore.policies = {};
+  }
+
+  // Remove empty policies
+  for (const [key, value] of Object.entries(policyStore.policies)) {
+    if (!value?.policy_content || value.policy_content.trim() === '') {
+      delete policyStore.policies[key];
+    }
+  }
+
+  // Step 1: Group permissions by role + action
+  const grouped: Record<string, { role: string; action: string; resources: string[] }> = {};
+
+  rolePermissionMapping.forEach((entry) => {
+    if (!entry || typeof entry !== 'object' || !entry.role || !Array.isArray(entry.permissions)) {
+      console.warn('Skipping invalid role permission entry:', entry);
+      return;
+    }
+
+    entry.permissions.forEach((permission) => {
+      if (!permission || typeof permission !== 'object' || !permission.name || !permission.tag) {
+        console.warn('Skipping invalid permission:', permission);
+        return;
+      }
+
+      const action = determineAction(permission.name);
+      const key = `${entry.role}::${action}`;
+
+      if (!grouped[key]) {
+        grouped[key] = { role: entry.role, action, resources: [] };
+      }
+      if (!grouped[key].resources.includes(permission.tag)) {
+        grouped[key].resources.push(permission.tag);
+      }
+    });
+  });
+
+  // Step 2: Create one policy per group
+  Object.values(grouped).forEach(({ role, action, resources }) => {
+    const resourceList = resources
+      .map(tag => `Jans::Feature::"${tag}"`)
+      .join(",\n    ");
+
+    const policy = `permit (
+  principal in Jans::Role::"${role}",
+  action in Jans::Action::"${action}",
+  resource in [
+    ${resourceList}
+  ]
+);`;
+
+    try {
+      const encoded = btoa(policy);
+      const policyId = crypto.randomUUID();
+
+      policyStore.policies[policyId] = {
+        description: `Policy for ${role} to ${action} multiple resources`,
+        creation_date: new Date().toISOString(),
+        policy_content: encoded,
+      };
+    } catch (error) {
+      console.error(`Failed to generate policy for role ${role} and action ${action}:`, error);
+    }
+  });
+
+  return policyStoreJson;
+};
+
+```
