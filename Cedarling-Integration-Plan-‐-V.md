@@ -1,4 +1,4 @@
-## Admin UI Cedar Schema
+## Admin UI Default Cedar Schema
 
 ```
 namespace Gluu {
@@ -98,7 +98,7 @@ entity id_token = {
 }
 ```
 
-## Sample Policies for oidc, scopes resources. 
+## Sample Default Policies for oidc, scopes resources. 
 
 ```
 permit(
