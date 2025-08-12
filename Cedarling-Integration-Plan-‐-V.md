@@ -148,14 +148,10 @@ permit(
 
 <img width="979" height="330" alt="image" src="https://github.com/user-attachments/assets/bea4f3fe-7b97-4282-b95c-9252d0fbb601" />
 
-3. **Editing policy-store**: On changing role-to-capabilities mapping from Admin UI, the Admin UI backend will generate a policy-store and save it in persistence. 
+**Editing policy-store**
+
+3. On changing role-to-capabilities mapping from Admin UI, the Admin UI backend will generate a policy-store and replace it in persistence with default policy-store. 
 
 <img width="1437" height="755" alt="image" src="https://github.com/user-attachments/assets/d0f620f7-7980-437f-ac94-ff6a71c7e18c" />
 
-
-3. The user can compare the default policy store in the Admin UI configuration (persistence) with a remote policy store available at a specified URL. The user can also pull the remote policy store into Admin Ui configuration (in persistence).
-
-<img width="1231" height="670" alt="Screenshot 2025-08-04 at 5 42 59 PM" src="https://github.com/user-attachments/assets/36aba9e2-a87b-4113-8aeb-b23041ee62c9" />
-
-
-4. To edit policies, the user must open the remote policy store URI in Agama Lab. Any modifications made in the policy store will be reflected in the Admin UI's access control.
+4. The administrator can download the modified policy-store JSON file from the Admin UI and upload it to replace the remote policy store after review. Once the remote policy store is replaced, the changes will be reflected in the Admin UI's access control.
