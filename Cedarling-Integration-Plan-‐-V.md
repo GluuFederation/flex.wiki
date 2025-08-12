@@ -98,6 +98,46 @@ entity id_token = {
 }
 ```
 
+## Sample Policies for oidc, scopes resources. 
+
+```
+permit(
+  principal in Jans::Role::"admin", 
+  action in [Gluu::Action::"Read", Gluu::Action::"Write", Gluu::Action::"Delete"],
+  resource in Gluu::Resources::"oidc"
+) ;
+
+permit(
+  principal in Jans::Role::"admin", 
+  action in [Gluu::Action::"Read", Gluu::Action::"Write", Gluu::Action::"Delete"],
+  resource in Gluu::Resources::"scopes"
+) ;
+
+permit(
+  principal in Jans::Role::"manager", 
+  action in [Gluu::Action::"Read", Gluu::Action::"Write"],
+  resource in Gluu::Resources::"oidc"
+) ;
+
+permit(
+  principal in Jans::Role::"manager", 
+  action in [Gluu::Action::"Read", Gluu::Action::"Write"],
+  resource in Gluu::Resources::"scopes"
+) ;
+
+permit(
+  principal in Jans::Role::"viewer", 
+  action == Gluu::Action::"Read",
+  resource in Gluu::Resources::"oidc"
+) ;
+
+permit(
+  principal in Jans::Role::"viewer", 
+  action == Gluu::Action::"Read",
+  resource in Gluu::Resources::"scopes"
+) ;
+```
+
 ## Managing Policy-Store for Admin UI
 
 1. During Flex installation, a default policy-store will be saved in Admin UI configuration (in persistence). Admin UI by default will use this policy-store for its access-control. 
