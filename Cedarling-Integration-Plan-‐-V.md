@@ -2,6 +2,24 @@
 
 ```
 namespace Gluu {
+entity Resources;
+action "Delete" appliesTo {
+    principal: [Jans:: User],
+    resource: [Resources],
+    context: { }
+  };
+action "Read" appliesTo {
+    principal: [Jans:: User],
+    resource: [Resources],
+    context: { }
+  };
+action "Write" appliesTo {
+    principal: [Jans:: User],
+    resource: [Resources],
+    context: { }
+  };
+}
+namespace Jans {
   type Context = {
     "current_time"?: Long,
     "device_health"?: Set<String>,
@@ -30,10 +48,9 @@ entity Access_token = {
     "nbf"?: Long,
     "scope"?: Set<String>
   };
-entity Feature;
 entity Role;
 entity TrustedIssuer = { "issuer_entity_id": Url };
-entity User in [Role, Feature] = {
+entity User in [Role] = {
     "email" ?: email_address,
     "id_token" ?: id_token,
     "phone_number" ?: String,
@@ -78,23 +95,7 @@ entity id_token = {
     "role"?: Set<String>,
     "sub": String
   };
-action "Delete" appliesTo {
-    principal: [User],
-      resource: [Feature],
-        context: Context
-  };
-action "Read" appliesTo {
-    principal: [User],
-      resource: [Feature],
-        context: Context
-  };
-action "Write" appliesTo {
-    principal: [User],
-      resource: [Feature],
-        context: Context
-  };
 }
-
 ```
 
 ## Managing Policy-Store for Admin UI
