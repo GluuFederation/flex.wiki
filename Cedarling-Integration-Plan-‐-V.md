@@ -1,3 +1,102 @@
+## Admin UI Cedar Schema
+
+```
+namespace Gluu {
+  type Context = {
+    "current_time"?: Long,
+    "device_health"?: Set<String>,
+    "fraud_indicators"?: Set<String>,
+    "geolocation"?: Set<String>,
+    "network"?: String,
+    "network_type"?: String,
+    "operating_system"?: String,
+    "user_agent"?: String
+  };
+  type Url = {
+    "host": String,
+    "path": String,
+    "protocol": String
+  };
+  type email_address = {
+    "domain": String,
+    "uid": String
+  };
+entity Access_token = {
+    "aud": String,
+    "exp": Long,
+    "iat": Long,
+    "iss": TrustedIssuer,
+    "jti"?: String,
+    "nbf"?: Long,
+    "scope"?: Set<String>
+  };
+entity Feature;
+entity Role;
+entity TrustedIssuer = { "issuer_entity_id": Url };
+entity User in [Role, Feature] = {
+    "email" ?: email_address,
+    "id_token" ?: id_token,
+    "phone_number" ?: String,
+    "sub": String,
+    "userinfo_token" ?: Userinfo_token,
+    "username" ?: String
+  };
+entity Userinfo_token = {
+    "aud": String,
+    "birthdate"?: String,
+    "email"?: email_address,
+    "exp"?: Long,
+    "iat"?: Long,
+    "iss": TrustedIssuer,
+    "jansAdminUIRole": Set<String>,
+    "jti"?: String,
+    "name"?: String,
+    "phone_number"?: String,
+    "sub": String
+  };
+entity Workload = {
+    "access_token"?: Access_token,
+    "client_id": String,
+    "iss": TrustedIssuer,
+    "name"?: String,
+    "rp_id"?: String,
+    "spiffe_id"?: String
+  };
+entity id_token = {
+    "acr"?: String,
+    "amr"?: Set<String>,
+    "aud": String,
+    "azp"?: String,
+    "birthdate"?: String,
+    "email"?: email_address,
+    "exp": Long,
+    "iat": Long,
+    "iss": TrustedIssuer,
+    "jti"?: String,
+    "name"?: String,
+    "phone_number"?: String,
+    "role"?: Set<String>,
+    "sub": String
+  };
+action "Delete" appliesTo {
+    principal: [User],
+      resource: [Feature],
+        context: Context
+  };
+action "Read" appliesTo {
+    principal: [User],
+      resource: [Feature],
+        context: Context
+  };
+action "Write" appliesTo {
+    principal: [User],
+      resource: [Feature],
+        context: Context
+  };
+}
+
+```
+
 ## Managing Policy-Store for Admin UI
 
 1. During Flex installation, a default policy-store will be saved in Admin UI configuration (in persistence). Admin UI by default will use this policy-store for its access-control. 
