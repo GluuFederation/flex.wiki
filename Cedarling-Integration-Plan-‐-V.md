@@ -154,4 +154,4 @@ permit(
 
 <img width="1437" height="755" alt="image" src="https://github.com/user-attachments/assets/d0f620f7-7980-437f-ac94-ff6a71c7e18c" />
 
-4. The administrator can download the modified policy-store JSON file from the Admin UI and upload it to replace the remote policy store after review. Once the remote policy store is replaced, the changes will be reflected in the Admin UI's access control.
+4. The administrator can view and download the modified policy-store JSON file from the Admin UI and upload it to replace the remote policy store after review. Once the remote policy store is replaced, the changes will be reflected in the Admin UI's access control.
