@@ -26,3 +26,27 @@ end
 Jans Auth Server->>Gluu Flex Admin UI Backend: token
 Gluu Flex Admin UI Backend->>Gluu Flex Admin UI: token
 ```
+
+
+## Alternate diagram
+
+```mermaid
+
+sequenceDiagram
+title License Verification
+autonumber
+actor User
+Gluu Flex Admin UI->>Jans Auth Server: /authorize
+Jans Auth Server->>Gluu Flex Admin UI:code
+Gluu Flex Admin UI->>Jans Auth Server: /token
+update_token script->>cedarling: authz request
+cedarling->>update_token script: authz decision
+alt decision: true
+   update_token script->>Jans Auth Server: add scopes to the token
+else decision: false
+   update_token script->>Jans Auth Server: no scopes added to the token
+end
+Jans Auth Server->>Gluu Flex Admin UI Backend: token
+Gluu Flex Admin UI Backend->>Gluu Flex Admin UI: token
+```
+
