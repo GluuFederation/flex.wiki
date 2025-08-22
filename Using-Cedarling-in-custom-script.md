@@ -23,8 +23,8 @@ alt decision: true
 else decision: false
    update_token script->>Jans Auth Server: no scopes added to the token
 end
-Jans Auth Server->>Gluu Flex Admin UI Backend: token
-Gluu Flex Admin UI Backend->>Gluu Flex Admin UI: token
+Jans Auth Server->>Gluu Flex Admin UI: token
+Gluu Flex Admin UI->>Gluu Flex Admin UI Backend: token
 ```
 
 
