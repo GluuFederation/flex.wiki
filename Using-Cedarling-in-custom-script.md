@@ -18,5 +18,11 @@ Gluu Flex Admin UI Backend->>Jans Auth Server: /token
 Jans Auth Server->> update_token script: access_token + id_token + userinfo_token
 update_token script->>cedarling: access_token + id_token + userinfo_token
 cedarling->>update_token script: authz decision
-
+alt decision: true
+   update_token script->>Jans Auth Server: add scopes to the token
+else decision: false
+   update_token script->>Jans Auth Server: no scopes added to the token
+end
+Jans Auth Server->>Gluu Flex Admin UI Backend: token
+Gluu Flex Admin UI Backend->>Gluu Flex Admin UI: token
 ```
