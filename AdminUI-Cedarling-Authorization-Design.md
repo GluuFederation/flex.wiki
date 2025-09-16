@@ -27,7 +27,7 @@ These are the kinds of principles we can add to our schema and policy store:
 
 ## Admin 
 
-## Admin can manage Auth server config
+**Admin can manage Auth server config**
 
 ```
 permit(
@@ -37,7 +37,7 @@ permit(
 );
 ```
 
-### Admin can manage users
+**Admin can manage users**
 
 ```
 permit(
@@ -47,7 +47,7 @@ permit(
 );
 ```
 
-### Admin can manage OAuth clients
+**Admin can manage OAuth clients**
 
 ```
 permit(
@@ -57,7 +57,7 @@ permit(
 );
 ```
 
-## Admin can manage Custom Scripts
+**Admin can manage Custom Scripts**
 
 ```
 permit(
@@ -69,7 +69,7 @@ permit(
 
 ## Identity Manager
 
-### Manager can manage OAuth clients
+**Manager can manage OAuth clients**
 
 ```
 permit(
