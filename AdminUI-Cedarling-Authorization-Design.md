@@ -1,3 +1,5 @@
+This document defines a Cedar-based fine-grained authorization architecture for the Admin UI. It is modeled on the Gluu AdminUI Cedarling Authorization Design and expands it into a practical implementation plan: schema, roles, resources, policy patterns, evaluation flows, and examples.
+
 # Principals (Actors)
 
 These are the kinds of principles we can add to our schema and policy store:
