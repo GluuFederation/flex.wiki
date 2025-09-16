@@ -5,8 +5,8 @@ These are the kinds of principles we can add to our schema and policy store:
 - Admin: full control across all system settings, manage roles and permissions
 - Identity Manager: manages user lifecycle (create/update/disable users, set passwords, manage settings for clients, scripts, SCIM, FIDO, SAML)
 - Security Auditor: read access to logs, cannot modify critical config
-- App Developer: create & manage OAuth clients, redirect URIs, client secrets for App
-- Support Agent: Limited access, reset password, unlock accounts
+- Developer: create & manage OAuth clients, redirect URIs, client secrets for App
+- Support Staff: Limited access, reset password, unlock accounts
 - End User: Standard user who can manage their own credentials
 
 # Resources
@@ -25,7 +25,7 @@ These are the kinds of principles we can add to our schema and policy store:
 
 # Policies and permissions
 
-## Admin 
+## Admin
 
 **Admin can manage Auth server config**
 
@@ -42,7 +42,7 @@ permit(
 ```
 permit(
   principal in Role::"Admin",
-  action in ["add", "update", "delete", "view"],
+  action in ["add", "update", "delete", "view", "lock", "unlock", "reset_password"],
   resource is User
 );
 ```
@@ -76,5 +76,63 @@ permit(
   principal in Role::"Manager",
   action in ["add", "update", "delete", "view"],
   resource is OAuthClient
+);
+```
+
+**Manager can manage Custom Scripts**
+
+```
+permit(
+  principal in Role::"Manager",
+  action in ["add", "update", "delete", "view"],
+  resource is CustomScripts
+);
+```
+
+## Security Auditor
+
+**Auditor can access logs**
+
+```
+permit(
+  principal in Role::"Auditor",
+  action in ["view"],
+  resource is AuditLog
+);
+```
+
+## Developer
+
+**Develoepr can manage OAuth clients**
+
+```
+permit(
+  principal in Role::"Develoepr",
+  action in ["add", "update", "delete", "view"],
+  resource is OAuthClient
+);
+```
+
+## Support Staff
+
+**Support Staff can lock/unlock user**
+
+```
+permit(
+  principal in Role::"SupportStaff",
+  action in ["lock", "unlock"],
+  resource is User
+);
+```
+
+## End User
+
+**End user can manage profile**
+
+```
+permit(
+  principal in Role::"EndUser",
+  action in ["updatePassword", "updateEmail", "updateName"],
+  resource is Profile
 );
 ```
