@@ -141,6 +141,10 @@ permit(
 
 # Settings in Admin UI
 
+We will provide a fully configured Cedarling project with above above-defined schema, principals, roles, actions, and policies. The user can edit it as per their requirments. 
+
 <img alt="image" src="https://github.com/user-attachments/assets/09220b9b-9ad2-4b22-873b-9d3a982e798b" />
+
+----------------------
 
 <img alt="image" src="https://github.com/user-attachments/assets/88f7aa44-3174-4147-a945-0114dcd348b4" />
