@@ -143,8 +143,8 @@ permit(
 
 We will provide a fully configured Cedarling project with above above-defined schema, principals, roles, actions, and policies. The user can edit it as per their requirments. 
 
-<img alt="image" src="https://github.com/user-attachments/assets/09220b9b-9ad2-4b22-873b-9d3a982e798b" />
+<img width="1752" height="1134" alt="image" src="https://github.com/user-attachments/assets/f845d441-032e-4235-8255-d1626e542804" />
 
 ----------------------
 
-<img alt="image" src="https://github.com/user-attachments/assets/88f7aa44-3174-4147-a945-0114dcd348b4" />
+<img width="1752" height="1189" alt="image" src="https://github.com/user-attachments/assets/049b63d1-5b19-4de8-8133-5f42edfd836d" />
