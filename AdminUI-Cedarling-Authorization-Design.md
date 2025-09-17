@@ -141,6 +141,6 @@ permit(
 
 # Settings in Admin UI
 
-<img width="2060" height="1295" alt="image" src="https://github.com/user-attachments/assets/bec5465d-f1fd-4ac6-972f-732998fb3348" />
+<img alt="image" src="https://github.com/user-attachments/assets/bec5465d-f1fd-4ac6-972f-732998fb3348" />
 
-<img width="2068" height="1335" alt="image" src="https://github.com/user-attachments/assets/88f7aa44-3174-4147-a945-0114dcd348b4" />
+<img alt="image" src="https://github.com/user-attachments/assets/88f7aa44-3174-4147-a945-0114dcd348b4" />
