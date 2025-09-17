@@ -141,10 +141,12 @@ permit(
 
 # Settings in Admin UI
 
-We will provide a fully configured Cedarling project with above above-defined schema, principals, roles, actions, and policies. The user can edit it as per their requirments. 
+We will provide a fully configured Cedarling project with above above-defined schema, principals, roles, actions, and policies. The user can edit it as per their requirments.
+
+We can use jans-lock in here. We can use this same UI to configure jans-lock.
 
 <img alt="image" src="https://github.com/user-attachments/assets/f845d441-032e-4235-8255-d1626e542804" />
 
-----------------------
+---
 
 <img alt="image" src="https://github.com/user-attachments/assets/049b63d1-5b19-4de8-8133-5f42edfd836d" />
