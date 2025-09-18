@@ -110,7 +110,7 @@ permit(
 ```
 permit(
   principal in Role::"Develoepr",
-  action in ["add", "update", "delete", "view"],
+  action in ["add", "update", "view"],
   resource is OAuthClient
 );
 ```
