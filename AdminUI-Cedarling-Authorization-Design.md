@@ -10,6 +10,7 @@ graph LR
 
     %% Top level actors
     U["👥 Users"] -.->|Access components| AUI
+    U["👥 Users"] -.->|Access APIs| CAB
     AD["👤 Admin"] -.->|Enable cedarling<br/>Add Policy store URL| CCP
     AD -.->|Manage policy store<br/>edit/delete schema| PA
 
@@ -29,7 +30,7 @@ graph LR
     %% Policy Authoring
     subgraph PA[Policy Authoring]
         ALPD[🧩 Agama Lab Policy Designer]
-        GHR[ GitHub Repository]
+        GHR[💾 GitHub Repository]
         ALPD -.-> GHR
     end
     class PA blue
