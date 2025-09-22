@@ -9,8 +9,8 @@ graph LR
     classDef orange fill:#f9d5b3,stroke:#000,stroke-width:1px;
 
     %% Top level actors
-    U["👥 Users"] -.->|Access components| AUI
     U["👥 Users"] -.->|Access APIs| CAB
+    U["👥 Users"] -.->|Access components| AUI
     AD["👤 Admin"] -.->|Enable cedarling<br/>Add Policy store URL| CCP
     AD -.->|Manage policy store<br/>edit/delete schema| PA
 
@@ -44,8 +44,8 @@ graph LR
     CCB -.->|Send Audit Data| L
 
     %% Policy store fetch
-    GHR -.->|Fetch policy store| CAB
-    GHR -.->|Fetch policy store| AUI
+    CCB -.->|Fetch policy store| GHR
+    CC -.->|Fetch policy store| GHR
 
 ```
 
