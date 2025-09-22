@@ -1,5 +1,53 @@
 This document defines a Cedar-based fine-grained authorization architecture for the Admin UI. It is modeled on the Gluu AdminUI Cedarling Authorization Design and expands it into a practical implementation plan: schema, roles, resources, policy patterns, evaluation flows, and examples.
 
+```mermaid
+graph LR
+    %% Style definitions
+    classDef green fill:#d5f0d5,stroke:#000,stroke-width:1px;
+    classDef yellow fill:#fff2cc,stroke:#000,stroke-width:1px;
+    classDef blue fill:#d9e8fb,stroke:#000,stroke-width:1px;
+    classDef orange fill:#f9d5b3,stroke:#000,stroke-width:1px;
+
+    %% Top level actors
+    U["👥 Users"] -.->|Access components| AUI
+    AD["👤 Admin"] -.->|Enable cedarling<br/>Add Policy store URL| CCP
+    AD -.->|Manage policy store<br/>edit/delete schema| PA
+
+    %% Admin UI Frontend
+    subgraph AUI[Admin UI Frontend]
+        CCP[Cedarling Config Page]
+        CC[Cedarling Client<br/>- authz user request]
+    end
+    class AUI green
+
+    %% Config API Backend
+    subgraph CAB[Config API Backend]
+        CCB[Cedarling Client<br/>- authz user request]
+    end
+    class CAB yellow
+
+    %% Policy Authoring
+    subgraph PA[Policy Authoring]
+        ALPD[🧩 Agama Lab Policy Designer]
+        GHR[ GitHub Repository]
+        ALPD -.-> GHR
+    end
+    class PA blue
+
+    %% Lock
+    L["🔒 Lock"]
+    class L orange
+
+    %% Connections between UI & Backend
+    CC -.->|Send Audit data| L
+    CCB -.->|Send Audit Data| L
+
+    %% Policy store fetch
+    GHR -.->|Fetch policy store| CAB
+    GHR -.->|Fetch policy store| AUI
+
+```
+
 # Principals (Actors)
 
 These are the kinds of principles we can add to our schema and policy store:
