@@ -60,19 +60,42 @@ These are the kinds of principles we can add to our schema and policy store:
 - Support Staff: Limited access, reset password, unlock accounts
 - End User: Standard user who can manage their own credentials
 
-# Resources
+# Frontend Resources
 
-- AuthServer (Config)
-- User
-- OAuthClient
-- CustomScripts
-- SMTPConfig
-- SAMLConfig
-- AuditLog
-- Scope
-- Assests
-- ConfigAPI
-- Role
+Below are resources with parent group and sub resources.
+
+- System and monitoring
+  - Dashboard
+  - Health
+  - License
+  - MAU
+  - Settings
+  - Security
+  - Webhooks
+  - Assests
+  - AuditLogs
+- AuthServer & configuration
+  - Clients
+  - Scopes
+  - Keys
+  - AuthServerProperties
+  - Logging
+  - SSA
+  - Authn
+  - ConfigAPIPropeties
+  - Sesisons
+- Identity and Access
+  - Users
+  - Scripts
+  - UserClaims
+- Service
+  - Cache
+  - Persistance
+  - SMTP
+  - SCIM
+  - FIDO
+  - SAML
+  - Lock
 
 # Policies and permissions
 
