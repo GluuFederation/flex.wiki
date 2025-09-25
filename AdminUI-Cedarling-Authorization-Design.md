@@ -97,6 +97,16 @@ Below are resources with parent group and sub resources.
   - SAML
   - Lock
 
+# Actions
+
+- `add`
+- `update` 
+- `delete`
+- `view`
+- `lock`
+- `unlock`
+- `reset_password`
+
 # Policies and permissions
 
 ## Admin
