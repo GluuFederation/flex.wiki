@@ -113,33 +113,45 @@ permit(
 );
 ```
 
-**Admin can manage users**
+**Admin can manage Auth Server and Configurations**
 
 ```
+@id("AdminCanManageUserIdentityAndAccess")
 permit(
-  principal in Role::"Admin",
-  action in ["add", "update", "delete", "view", "lock", "unlock", "reset_password"],
-  resource is User
+  principal in Jans::Role::"admin",
+  action in [Jans::Action::"add",
+  Jans::Action::"update",
+  Jans::Action::"view",
+  Jans::Action::"delete"],
+  resource is Jans::IdentityAccessResource
 );
 ```
 
-**Admin can manage OAuth clients**
+**Admin can manage system monitoring**
 
 ```
+@id("AdminCanManageSystemMonitoring")
 permit(
-  principal in Role::"Admin",
-  action in ["add", "update", "delete", "view"],
-  resource is OAuthClient
+  principal in Jans::Role::"admin",
+  action in [Jans::Action::"add",
+  Jans::Action::"update",
+  Jans::Action::"view",
+  Jans::Action::"delete"],
+  resource is Jans::SystemAndMonitoringResource
 );
 ```
 
-**Admin can manage Custom Scripts**
+**Admin can manage services**
 
 ```
+@id("AdminCanManageService")
 permit(
-  principal in Role::"Admin",
-  action in ["add", "update", "delete", "view"],
-  resource is CustomScripts
+  principal in Jans::Role::"admin",
+  action in [Jans::Action::"add",
+  Jans::Action::"update",
+  Jans::Action::"view",
+  Jans::Action::"delete"],
+  resource is Jans::ServiceResource
 );
 ```
 
