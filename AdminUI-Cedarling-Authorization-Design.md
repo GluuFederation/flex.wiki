@@ -74,7 +74,7 @@ Below are resources with parent group and sub resources.
   - Webhooks
   - Assests
   - AuditLogs
-- AuthServer & configuration
+- AuthServer and configuration
   - Clients
   - Scopes
   - Keys
@@ -104,10 +104,12 @@ Below are resources with parent group and sub resources.
 **Admin can manage Auth server config**
 
 ```
+@id("AdminCanManageAuthServerConfiguration")
 permit(
-  principal in Role::"Admin",
-  action in ["view", "update"],
-  resource is AuthServer
+  principal in Jans::Role::"admin",
+  action in [Jans::Action::"view",
+  Jans::Action::"update"],
+  resource is Jans::AuthServerConfigurationResource
 );
 ```
 
