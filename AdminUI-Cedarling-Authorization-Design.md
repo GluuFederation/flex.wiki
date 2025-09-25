@@ -107,6 +107,8 @@ Below are resources with parent group and sub resources.
 - `unlock`
 - `reset_password`
 
+<img alt="action_diagram" src="https://github.com/user-attachments/assets/52e58079-4abb-46bc-8100-e75065b05774" />
+
 # Policies and permissions
 
 ## Admin
