@@ -96,6 +96,7 @@ Below are resources with parent group and sub resources.
   - FIDO
   - SAML
   - Lock
+- Profile
 
 # Actions
 
@@ -172,32 +173,44 @@ permit(
 **Manager can manage OAuth clients**
 
 ```
+@id("ManagerCanManageClients")
 permit(
-  principal in Role::"Manager",
-  action in ["add", "update", "delete", "view"],
-  resource is OAuthClient
+  principal in Jans::Role::"manager",
+  action in [Jans::Action::"add",
+  Jans::Action::"update",
+  Jans::Action::"view",
+  Jans::Action::"delete"],
+  resource is Jans::ClientsResource
 );
 ```
 
 **Manager can manage Custom Scripts**
 
 ```
+@id("ManagerCanManageCustomScripts")
 permit(
-  principal in Role::"Manager",
-  action in ["add", "update", "delete", "view"],
-  resource is CustomScripts
+  principal in Jans::Role::"manager",
+  action in [Jans::Action::"add",
+  Jans::Action::"update",
+  Jans::Action::"view",
+  Jans::Action::"delete"],
+  resource is Jans::ScriptsResource
 );
 ```
 
 ## Security Auditor
 
-**Auditor can access logs**
+**Auditor can access logs and monitor resources**
 
 ```
+@id("AuditorCanManageSystemMonitoring")
 permit(
-  principal in Role::"Auditor",
-  action in ["view"],
-  resource is AuditLog
+  principal in Jans::Role::"auditor",
+  action in [Jans::Action::"add",
+  Jans::Action::"update",
+  Jans::Action::"view",
+  Jans::Action::"delete"],
+  resource is Jans::SystemAndMonitoringResource
 );
 ```
 
@@ -206,10 +219,14 @@ permit(
 **Develoepr can manage OAuth clients**
 
 ```
+@id("DeveloperCanManageClients")
 permit(
-  principal in Role::"Develoepr",
-  action in ["add", "update", "view"],
-  resource is OAuthClient
+  principal in Jans::Role::"developer",
+  action in [Jans::Action::"add",
+  Jans::Action::"update",
+  Jans::Action::"view",
+  Jans::Action::"delete"],
+  resource is Jans::ClientsResource
 );
 ```
 
@@ -218,10 +235,12 @@ permit(
 **Support Staff can lock/unlock user**
 
 ```
+@id("SupportStaffCanManageClients")
 permit(
-  principal in Role::"SupportStaff",
-  action in ["lock", "unlock"],
-  resource is User
+  principal in Jans::Role::"supportstaff",
+  action in [Jans::Action::"lock",
+  Jans::Action::"unlock"],
+  resource is Jans::UsersResource
 );
 ```
 
@@ -230,10 +249,11 @@ permit(
 **End user can manage profile**
 
 ```
+@id("EndUserCanManageClients")
 permit(
-  principal in Role::"EndUser",
-  action in ["updatePassword", "updateEmail", "updateName"],
-  resource is Profile
+  principal in Jans::Role::"enduser",
+  action in [Jans::Action::"update"],
+  resource is Jans::ProfileResource
 );
 ```
 
