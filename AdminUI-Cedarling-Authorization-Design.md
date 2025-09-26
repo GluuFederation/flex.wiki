@@ -110,6 +110,10 @@ Below are resources with parent group and sub resources.
 
 <img alt="action_diagram" src="https://github.com/user-attachments/assets/52e58079-4abb-46bc-8100-e75065b05774" />
 
+# Policy Store
+
+https://github.com/kdhttps/admin-ui-cedarling-config/blob/agama-lab-policy-designer/a817022659d2401a4b0f7c25098793341b71fff9c9fb.json
+
 # Policies and permissions
 
 ## Admin
