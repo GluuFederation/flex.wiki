@@ -123,10 +123,12 @@ https://github.com/kdhttps/admin-ui-cedarling-config/blob/agama-lab-policy-desig
 ```
 @id("AdminCanManageAuthServerConfiguration")
 permit(
-  principal in Jans::Role::"admin",
-  action in [Jans::Action::"view",
-  Jans::Action::"update"],
-  resource is Jans::AuthServerConfigurationResource
+  principal in Gluu::Flex::AdminUI::Role::"admin",
+  action in [Gluu::Flex::AdminUI::Action::"add",
+  Gluu::Flex::AdminUI::Action::"update",
+  Gluu::Flex::AdminUI::Action::"view",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource is Gluu::Flex::AdminUI::AuthServerConfigurationResource
 );
 ```
 
@@ -135,12 +137,12 @@ permit(
 ```
 @id("AdminCanManageUserIdentityAndAccess")
 permit(
-  principal in Jans::Role::"admin",
-  action in [Jans::Action::"add",
-  Jans::Action::"update",
-  Jans::Action::"view",
-  Jans::Action::"delete"],
-  resource is Jans::IdentityAccessResource
+  principal in Gluu::Flex::AdminUI::Role::"admin",
+  action in [Gluu::Flex::AdminUI::Action::"add",
+  Gluu::Flex::AdminUI::Action::"update",
+  Gluu::Flex::AdminUI::Action::"view",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource is Gluu::Flex::AdminUI::IdentityAccessResource
 );
 ```
 
@@ -149,12 +151,12 @@ permit(
 ```
 @id("AdminCanManageSystemMonitoring")
 permit(
-  principal in Jans::Role::"admin",
-  action in [Jans::Action::"add",
-  Jans::Action::"update",
-  Jans::Action::"view",
-  Jans::Action::"delete"],
-  resource is Jans::SystemAndMonitoringResource
+  principal in Gluu::Flex::AdminUI::Role::"admin",
+  action in [Gluu::Flex::AdminUI::Action::"add",
+  Gluu::Flex::AdminUI::Action::"update",
+  Gluu::Flex::AdminUI::Action::"view",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource is Gluu::Flex::AdminUI::SystemAndMonitoringResource
 );
 ```
 
@@ -163,12 +165,12 @@ permit(
 ```
 @id("AdminCanManageService")
 permit(
-  principal in Jans::Role::"admin",
-  action in [Jans::Action::"add",
-  Jans::Action::"update",
-  Jans::Action::"view",
-  Jans::Action::"delete"],
-  resource is Jans::ServiceResource
+  principal in Gluu::Flex::AdminUI::Role::"admin",
+  action in [Gluu::Flex::AdminUI::Action::"add",
+  Gluu::Flex::AdminUI::Action::"update",
+  Gluu::Flex::AdminUI::Action::"view",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource is Gluu::Flex::AdminUI::ServiceResource
 );
 ```
 
@@ -179,12 +181,12 @@ permit(
 ```
 @id("ManagerCanManageClients")
 permit(
-  principal in Jans::Role::"manager",
-  action in [Jans::Action::"add",
-  Jans::Action::"update",
-  Jans::Action::"view",
-  Jans::Action::"delete"],
-  resource is Jans::ClientsResource
+  principal in Gluu::Flex::AdminUI::Role::"manager",
+  action in [Gluu::Flex::AdminUI::Action::"add",
+  Gluu::Flex::AdminUI::Action::"update",
+  Gluu::Flex::AdminUI::Action::"view",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource is Gluu::Flex::AdminUI::ClientsResource
 );
 ```
 
@@ -193,12 +195,12 @@ permit(
 ```
 @id("ManagerCanManageCustomScripts")
 permit(
-  principal in Jans::Role::"manager",
-  action in [Jans::Action::"add",
-  Jans::Action::"update",
-  Jans::Action::"view",
-  Jans::Action::"delete"],
-  resource is Jans::ScriptsResource
+  principal in Gluu::Flex::AdminUI::Role::"manager",
+  action in [Gluu::Flex::AdminUI::Action::"add",
+  Gluu::Flex::AdminUI::Action::"update",
+  Gluu::Flex::AdminUI::Action::"view",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource is Gluu::Flex::AdminUI::ScriptsResource
 );
 ```
 
@@ -209,12 +211,12 @@ permit(
 ```
 @id("AuditorCanManageSystemMonitoring")
 permit(
-  principal in Jans::Role::"auditor",
-  action in [Jans::Action::"add",
-  Jans::Action::"update",
-  Jans::Action::"view",
-  Jans::Action::"delete"],
-  resource is Jans::SystemAndMonitoringResource
+  principal in Gluu::Flex::AdminUI::Role::"auditor",
+  action in [Gluu::Flex::AdminUI::Action::"add",
+  Gluu::Flex::AdminUI::Action::"update",
+  Gluu::Flex::AdminUI::Action::"view",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource is Gluu::Flex::AdminUI::SystemAndMonitoringResource
 );
 ```
 
@@ -225,12 +227,12 @@ permit(
 ```
 @id("DeveloperCanManageClients")
 permit(
-  principal in Jans::Role::"developer",
-  action in [Jans::Action::"add",
-  Jans::Action::"update",
-  Jans::Action::"view",
-  Jans::Action::"delete"],
-  resource is Jans::ClientsResource
+  principal in Gluu::Flex::AdminUI::Role::"developer",
+  action in [Gluu::Flex::AdminUI::Action::"add",
+  Gluu::Flex::AdminUI::Action::"update",
+  Gluu::Flex::AdminUI::Action::"view",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource is Gluu::Flex::AdminUI::ClientsResource
 );
 ```
 
@@ -241,10 +243,10 @@ permit(
 ```
 @id("SupportStaffCanManageClients")
 permit(
-  principal in Jans::Role::"supportstaff",
-  action in [Jans::Action::"lock",
-  Jans::Action::"unlock"],
-  resource is Jans::UsersResource
+  principal in Gluu::Flex::AdminUI::Role::"supportstaff",
+  action in [Gluu::Flex::AdminUI::Action::"lock",
+  Gluu::Flex::AdminUI::Action::"unlock"],
+  resource is Gluu::Flex::AdminUI::UsersResource
 );
 ```
 
@@ -255,9 +257,9 @@ permit(
 ```
 @id("EndUserCanManageClients")
 permit(
-  principal in Jans::Role::"enduser",
-  action in [Jans::Action::"update"],
-  resource is Jans::ProfileResource
+  principal in Gluu::Flex::AdminUI::Role::"enduser",
+  action in [Gluu::Flex::AdminUI::Action::"update"],
+  resource is Gluu::Flex::AdminUI::ProfileResource
 );
 ```
 
