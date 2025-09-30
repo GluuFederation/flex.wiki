@@ -9,7 +9,7 @@ graph LR
     classDef orange fill:#f9d5b3,stroke:#000,stroke-width:1px;
 
     %% Top level actors
-    U["👥 Users"] -.->|Access APIs| CAB
+    AUI -.->|Access APIs| CAB
     U["👥 Users"] -.->|Access components| AUI
     AD["👤 Admin"] -.->|Enable cedarling<br/>Add Policy store URL| CCP
     AD -.->|Manage policy store<br/>edit/delete schema| PA
