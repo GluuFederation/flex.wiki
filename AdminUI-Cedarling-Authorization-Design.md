@@ -132,7 +132,7 @@ permit(
 );
 ```
 
-**Admin can manage Auth Server and Configurations**
+**Admin can manage User Indetity and Access**
 
 ```
 @id("AdminCanManageUserIdentityAndAccess")
