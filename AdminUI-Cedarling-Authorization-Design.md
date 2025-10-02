@@ -49,6 +49,10 @@ graph LR
 
 ```
 
+# Backend Config API Policy store
+
+https://github.com/GluuFederation/flex/wiki/Config-API-Cedarling-Policy-store
+
 # Principals (Actors)
 
 These are the kinds of principles we can add to our schema and policy store:
