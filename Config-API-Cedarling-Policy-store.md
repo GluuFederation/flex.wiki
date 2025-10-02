@@ -7,7 +7,7 @@ https://github.com/kdhttps/admin-ui-cedarling-config/blob/agama-lab-policy-desig
 These are the kinds of principles we can add to our schema and policy store:
 
 - Admin: full control across all system settings, manage roles and permissions
-- Identity Manager: manages user lifecycle (create/update/disable users, set passwords, manage settings for clients, scripts, SCIM, FIDO, SAML)
+- Identity Manager: manages user lifecycle (create/update/disable users, set passwords, manage settings for clients, scripts)
 - Developer: create & manage OAuth clients, redirect URIs, client secrets for App
 
 # Resources
