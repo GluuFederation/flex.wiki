@@ -15,6 +15,7 @@ These are the kinds of principles we can add to our schema and policy store:
 Resources take fron Config API endpoints. Check [swagger here](https://github.com/JanssenProject/jans/blob/main/jans-config-api/docs/jans-config-api-swagger.yaml).
 
 - Configuration
+  - UserManagament
   - Acrs
   - Attribute
   - CacheConfiguration
@@ -105,6 +106,21 @@ permit(
 ```
 
 ## Manager
+
+**Manager can access User management service**
+
+```
+@id("ManagerCanAccessUserManagement")
+permit(
+  principal in Gluu::Flex::ConfigAPI::Role::"manager",
+  action in [Gluu::Flex::ConfigAPI::Action::"GET",
+  Gluu::Flex::ConfigAPI::Action::"POST",
+  Gluu::Flex::ConfigAPI::Action::"PUT",
+  Gluu::Flex::ConfigAPI::Action::"DELETE",
+  Gluu::Flex::ConfigAPI::Action::"PATCH"],
+  resource is Gluu::Flex::ConfigAPI::UserManagament
+);
+```
 
 **Manager can access Authn Authz services**
 
