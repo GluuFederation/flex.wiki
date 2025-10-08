@@ -51,7 +51,7 @@ graph LR
 
 # Backend Config API Policy store
 
-https://github.com/GluuFederation/flex/wiki/Config-API-Cedarling-Policy-store
+https://github.com/JanssenProject/jans/wiki/Protect-Config-API-using-Cedarling
 
 # Principals (Actors)
 
