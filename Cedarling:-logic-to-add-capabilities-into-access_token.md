@@ -1,0 +1,81 @@
+We will maintain following resource:capability mapping in `adminui_resource_capability_mapping` table in database.
+
+#### adminui_resource_capability_mapping
+
+| resource| access_type| capability|
+|--------|------------|-----------|
+|user_claims|READ|https://jans.io/oauth/config/attributes.readonly|
+|user_claims|WRITE|https://jans.io/oauth/config/attributes.write|
+|user_claims|DELETE|https://jans.io/oauth/config/attributes.delete|
+|scopes|READ|https://jans.io/oauth/config/scopes.readonly|
+|scopes|WRITE|https://jans.io/oauth/config/scopes.write|
+|scopes|DELETE|https://jans.io/oauth/config/scopes.delete|
+|scripts|READ|https://jans.io/oauth/config/scripts.readonly|
+|scripts|WRITE|https://jans.io/oauth/config/scripts.write|
+|scripts|DELETE|https://jans.io/oauth/config/scripts.delete|
+|smtp|READ|https://jans.io/oauth/config/smtp.readonly|
+|smtp|WRITE|https://jans.io/oauth/config/smtp.write|
+|clients|READ|https://jans.io/oauth/config/openid/clients.readonly|
+|clients|WRITE|https://jans.io/oauth/config/openid/clients.write|
+|clients|DELETE|https://jans.io/oauth/config/openid/clients.delete|
+|dashboard|READ|https://jans.io/oauth/config/openid/dashboard.readonly|
+|dashboard|WRITE|https://jans.io/oauth/config/openid/dashboard.write|
+|dashboard|DELETE|https://jans.io/oauth/config/openid/dashboard.delete|
+
+
+Now, suppose we have following below policies in policy-store, we will write logic in Update_token script of admin-ui : 
+
+1. Get all the policies by role (e.g. `auditor`) 
+2. Get the actions and resources other those policies. Herein below example the actions of first policy are READ, WRITE, DELETE and resource is `dashboard`. 
+3. The update_token script will refer `adminui_resource_capability_mapping` table and pull the capabilities matching with READ, WRITE, DELETE actions and `dashboard` resource and add those in access_token.
+4. In this way the script will add all the capabilities matching with actions and resource of each and every policy in policy-store.
+
+```
+permit(
+  principal in Gluu::Flex::AdminUI::Role::"auditor",
+  action in [Gluu::Action::"Read", Gluu::Action::"Write", Gluu::Action::"Delete"],
+  resource is Gluu::Flex::AdminUI::dashboard
+);
+
+permit(
+  principal in Gluu::Flex::AdminUI::Role::"auditor",
+  action in [Gluu::Action::"Read", Gluu::Action::"Write", Gluu::Action::"Delete"],
+  resource is Gluu::Flex::AdminUI::health
+);
+
+permit(
+  principal in Gluu::Flex::AdminUI::Role::"auditor",
+  action in [Gluu::Action::"Read"],
+  resource is Gluu::Flex::AdminUI::license
+);
+
+permit(
+  principal in Gluu::Flex::AdminUI::Role::"auditor",
+  action in [Gluu::Action::"Read"],
+  resource is Gluu::Flex::AdminUI::mau
+);
+
+permit(
+  principal in Gluu::Flex::AdminUI::Role::"auditor",
+  action in [Gluu::Action::"Read"],
+  resource is Gluu::Flex::AdminUI::settings
+);
+
+permit(
+  principal in Gluu::Flex::AdminUI::Role::"auditor",
+  action in [Gluu::Action::"Read"],
+  resource is Gluu::Flex::AdminUI::webhooks
+);
+
+permit(
+  principal in Gluu::Flex::AdminUI::Role::"auditor",
+  action in [Gluu::Action::"Read"],
+  resource is Gluu::Flex::AdminUI::assets
+);
+
+permit(
+  principal in Gluu::Flex::AdminUI::Role::"auditor",
+  action in [Gluu::Action::"Read"],
+  resource is Gluu::Flex::AdminUI::auditlogs
+);
+```
