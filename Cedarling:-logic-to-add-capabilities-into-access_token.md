@@ -26,9 +26,9 @@ We will maintain following resource:capability mapping in `adminui_resource_capa
 Now, suppose we have following below policies in policy-store, we will write logic in Update_token script of admin-ui : 
 
 1. Get all the policies by role (e.g. `auditor`) 
-2. Get the actions and resources other those policies. Herein below example the actions of first policy are READ, WRITE, DELETE and resource is `dashboard`. 
+2. Get the actions and resources other those policies. Here in the below example the actions of first policy are READ, WRITE, DELETE and resource is `dashboard`. 
 3. The update_token script will refer `adminui_resource_capability_mapping` table and pull the capabilities matching with READ, WRITE, DELETE actions and `dashboard` resource and add those in access_token.
-4. In this way the script will add all the capabilities matching with actions and resource of each and every policy in policy-store.
+4. In this way the script will add all the capabilities into the access_token, matching with actions and resource of each and every policy in policy-store.
 
 ```
 permit(
