@@ -164,5 +164,53 @@ INSERT INTO adminui_resource_scopes_mapping (resource, access_type, capability) 
 'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
 ]
 ),
+('clients', 'READ', ARRAY[
+'https://jans.io/oauth/config/openid/clients.readonly',
+'https://jans.io/oauth/config/scopes.readonly',
+'https://jans.io/oauth/config/scripts.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('clients', 'READ', ARRAY[
+'https://jans.io/oauth/config/openid/clients.readonly',
+'https://jans.io/oauth/config/scopes.readonly',
+'https://jans.io/oauth/config/scripts.readonly',
+'https://jans.io/oauth/jans-auth-server/config/properties.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('clients', 'WRITE', ARRAY[
+'https://jans.io/oauth/config/openid/clients.write',
+'https://jans.io/oauth/config/scopes.readonly',
+'https://jans.io/oauth/config/scripts.readonly',
+'https://jans.io/oauth/jans-auth-server/config/properties.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('clients', 'DELETE', ARRAY[
+'https://jans.io/oauth/config/openid/clients.delete',
+'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('scopes', 'READ', ARRAY[
+'https://jans.io/oauth/config/scopes.readonly',
+'https://jans.io/oauth/config/attributes.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('scopes', 'WRITE', ARRAY[
+'https://jans.io/oauth/config/scopes.write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('scopes', 'DELETE', ARRAY[
+'https://jans.io/oauth/config/scopes.delete',
+'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+);
 ```
 
