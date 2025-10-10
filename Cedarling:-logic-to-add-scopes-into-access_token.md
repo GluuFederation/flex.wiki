@@ -1,6 +1,6 @@
-We will maintain following resource:capability mapping in `adminui_resource_capability_mapping` table in database.
+We will maintain following resource:scopes mapping in `adminui_resource_scopes_mapping` table in database.
 
-#### adminui_resource_capability_mapping
+#### adminui_resource_scopes_mapping
 
 | resource| access_type| capability|
 |--------|------------|-----------|
@@ -27,8 +27,8 @@ Now, suppose we have following below policies in policy-store, we will write log
 
 1. Get all the policies by role (e.g. `auditor`) 
 2. Get the actions and resources other those policies. Here in the below example the actions of first policy are READ, WRITE, DELETE and resource is `dashboard`. 
-3. The update_token script will refer `adminui_resource_capability_mapping` table and pull the capabilities matching with READ, WRITE, DELETE actions and `dashboard` resource and add those in access_token.
-4. In this way the script will add all the capabilities into the access_token, matching with actions and resource of each and every policy in policy-store.
+3. The update_token script will refer `adminui_resource_scopes_mapping` table and pull the scopes matching with READ, WRITE, DELETE actions and `dashboard` resource and add those in access_token.
+4. In this way the script will add all the scopes into the access_token, matching with actions and resource of each and every policy in policy-store.
 
 ```
 permit(
