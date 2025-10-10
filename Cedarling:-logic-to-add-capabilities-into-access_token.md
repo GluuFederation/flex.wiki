@@ -79,3 +79,90 @@ permit(
   resource is Gluu::Flex::AdminUI::auditlogs
 );
 ```
+#### DB scripts of **adminui_resource_scopes_mapping** table
+
+```
+-- Create the table
+CREATE TABLE adminui_resource_scopes_mapping (
+id SERIAL PRIMARY KEY,
+resource VARCHAR(100) NOT NULL,
+access_type VARCHAR(20) NOT NULL,
+capabilities TEXT[] NOT NULL
+);
+
+-- Create an index on resource and access_type for faster lookups
+CREATE INDEX idx_adminui_resource_access_type
+ON adminui_resource_scopes_mapping (resource, access_type);
+
+-- Insert the records
+INSERT INTO adminui_resource_scopes_mapping (resource, access_type, capability) VALUES
+('dashboard', 'READ', ARRAY[
+'https://jans.io/oauth/config/stats.readonly',
+'jans_stat',
+'https://jans.io/oauth/config/data.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('license', 'READ', ARRAY[
+'https://jans.io/oauth/jans-auth-server/config/adminui/license.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('license', 'WRITE', ARRAY[
+'https://jans.io/oauth/jans-auth-server/config/adminui/license.write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('mau', 'READ', ARRAY[
+'https://jans.io/oauth/config/stats.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('settings', 'READ', ARRAY[
+'https://jans.io/oauth/config/scripts.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/properties.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('settings', 'WRITE', ARRAY[
+'https://jans.io/oauth/jans-auth-server/config/adminui/properties.write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('webhooks', 'READ', ARRAY[
+'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('webhooks', 'WRITE', ARRAY[
+'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('webhooks', 'DELETE', ARRAY[
+'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.delete',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('assets', 'READ', ARRAY[
+'https://jans.io/oauth/config/jans_asset-read',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('assets', 'WRITE', ARRAY[
+'https://jans.io/oauth/config/jans_asset-write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('assets', 'DELETE', ARRAY[
+'https://jans.io/oauth/config/jans_asset-delete',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('audit_logs', 'READ', ARRAY[
+'https://jans.io/oauth/config/logging.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+```
+
