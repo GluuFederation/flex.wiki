@@ -332,8 +332,83 @@ INSERT INTO adminui_resource_scopes_mapping (resource, access_type, capability) 
 'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
 'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
 ]
+),
+('cache', 'READ', ARRAY[
+'https://jans.io/oauth/config/cache.readonly'
+]
+),
+('cache', 'WRITE', ARRAY[
+'https://jans.io/oauth/config/cache.write'
+]
+),
+('persistence', 'READ', ARRAY[
+'https://jans.io/oauth/jans-auth-server/config/properties.readonly'
+]
+),
+('smtp', 'READ', ARRAY[
+'https://jans.io/oauth/config/smtp.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('smtp', 'WRITE', ARRAY[
+'https://jans.io/oauth/config/smtp.write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('scim', 'READ', ARRAY[
+'https://jans.io/scim/config.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('scim', 'WRITE', ARRAY[
+'https://jans.io/scim/config.write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('fido', 'READ', ARRAY[
+'https://jans.io/oauth/config/fido2.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('fido', 'WRITE', ARRAY[
+'https://jans.io/oauth/config/fido2.write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('saml', 'READ', ARRAY[
+'https://jans.io/oauth/config/saml-config.readonly',
+'https://jans.io/oauth/config/saml.readonly',
+'https://jans.io/idp/saml.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('saml', 'WRITE', ARRAY[
+'https://jans.io/oauth/config/saml-config.write',
+'https://jans.io/idp/saml.write',
+'https://jans.io/oauth/config/saml.write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('saml', 'jans_asset-delete', ARRAY[
+'https://jans.io/idp/saml.delete',
+'https://jans.io/oauth/config/saml.write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('lock', 'READ', ARRAY[
+'https://jans.io/oauth/lock-config.readonly',
+'https://jans.io/oauth/lock/read-all',
+'jans_stat',
+'https://jans.io/oauth/lock/telemetry.readonly'
+]
+),
+('lock', 'WRITE', ARRAY[
+'https://jans.io/oauth/lock-config.write',
+'https://jans.io/oauth/lock/telemetry.write',
+'https://jans.io/oauth/lock/log.write',
+'https://jans.io/oauth/lock/health.write'
+]
 );
-
 
 ```
 
