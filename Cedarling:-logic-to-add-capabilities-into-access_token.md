@@ -211,6 +211,64 @@ INSERT INTO adminui_resource_scopes_mapping (resource, access_type, capability) 
 'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
 'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
 ]
-);
+),
+('keys', 'READ', ARRAY[
+'https://jans.io/oauth/config/jwks.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('authentication_server_configuration', 'READ', ARRAY[
+'https://jans.io/oauth/jans-auth-server/config/properties.readonly',
+'https://jans.io/oauth/config/acrs.readonly',
+'https://jans.io/oauth/config/scripts.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('authentication_server_configuration', 'WRITE', ARRAY[
+'https://jans.io/oauth/jans-auth-server/config/properties.write',
+'https://jans.io/oauth/config/acrs.write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('logging', 'READ', ARRAY[
+'https://jans.io/oauth/config/logging.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('logging', 'WRITE', ARRAY[
+'https://jans.io/oauth/config/logging.write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('authentication', 'READ', ARRAY[
+'https://jans.io/oauth/config/database/ldap.readonly',
+'https://jans.io/oauth/config/scripts.readonly',
+'https://jans.io/oauth/config/acrs.readonly',
+'https://jans.io/oauth/jans-auth-server/config/properties.readonly',
+'https://jans.io/oauth/config/agama.readonly',
+'https://jans.io/oauth/config/agama-repo.readonly',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+('authentication', 'WRITE', ARRAY[
+'https://jans.io/oauth/config/database/ldap.write',
+'https://jans.io/oauth/jans-auth-server/config/properties.write',
+'https://jans.io/oauth/config/agama.write',
+'https://jans.io/oauth/config/agama-repo.write',
+'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
+]
+),
+
+
+
+
+
+
+
+
+
+
+
+
 ```
 
