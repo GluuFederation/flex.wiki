@@ -30,6 +30,10 @@ Now, suppose we have following below policies in policy-store, we will write log
 3. The update_token script will refer `adminui_resource_scopes_mapping` table and pull the scopes matching with READ, WRITE, DELETE actions and `dashboard` resource and add those in access_token.
 4. In this way the script will add all the scopes into the access_token, matching with actions and resource of each and every policy in policy-store.
 
+<details>
+
+ <summary>Policies</summary>
+
 ```
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
@@ -79,7 +83,11 @@ permit(
   resource is Gluu::Flex::AdminUI::auditlogs
 );
 ```
-#### DB scripts of **adminui_resource_scopes_mapping** table
+</details>
+
+<details>
+
+ <summary>DB scripts of **adminui_resource_scopes_mapping** table</summary>
 
 ```
 -- Create the table
@@ -411,4 +419,4 @@ INSERT INTO adminui_resource_scopes_mapping (resource, access_type, capability) 
 );
 
 ```
-
+</details>
