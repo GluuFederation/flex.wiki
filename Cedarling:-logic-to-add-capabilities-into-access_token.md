@@ -2,7 +2,7 @@ We will maintain following resource:scopes mapping in `adminui_resource_scopes_m
 
 #### adminui_resource_scopes_mapping
 
-| resource| access_type| capability|
+| resource| access_type| scope|
 |--------|------------|-----------|
 |user_claims|READ|https://jans.io/oauth/config/attributes.readonly|
 |user_claims|WRITE|https://jans.io/oauth/config/attributes.write|
