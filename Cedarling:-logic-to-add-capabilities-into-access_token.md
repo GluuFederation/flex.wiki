@@ -425,3 +425,335 @@ INSERT INTO adminui_resource_scopes_mapping (resource, access_type, scopes) VALU
 <summary>Policy Store</summary>
 https://raw.githubusercontent.com/duttarnab/cedarling_store/refs/heads/agama-lab-policy-designer/3cf98caf8e7fdb289c922ba9514118dcba716ce426ae.json
 </details>
+
+```
+// Requires these dependencies:
+//  - com.fasterxml.jackson.core:jackson-databind
+//  - org.apache.commons:commons-text (optional, for StringEscapeUtils) but not required
+//
+// Example Maven coordinates:
+// <dependency>
+//   <groupId>com.fasterxml.jackson.core</groupId>
+//   <artifactId>jackson-databind</artifactId>
+//   <version>2.15.2</version>
+// </dependency>
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.JsonNodeType;
+
+import java.io.IOException;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.util.Base64;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+
+public class PolicyToScopeMapper {
+
+    private static final ObjectMapper M = new ObjectMapper();
+
+    // Pattern to find principals of the form Gluu::Flex::AdminUI::Role::<RoleName>
+    // matches both with or without quotes
+    private static final Pattern PRINCIPAL_PATTERN =
+            Pattern.compile("Gluu::Flex::AdminUI::Role::([A-Za-z0-9_\\-]+)", Pattern.CASE_INSENSITIVE);
+
+    /**
+     * main entry point if you want to load policy-store from URL
+     */
+    public static Map<String, Set<String>> mapPrincipalsToScopesFromPolicyStoreUrl(String policyStoreUrl,
+                                                                                  JsonNode resourcesJson)
+            throws IOException {
+        JsonNode root = M.readTree(new URL(policyStoreUrl));
+        return mapPrincipalsToScopes(root, resourcesJson);
+    }
+
+    /**
+     * Primary function that implements your described logic.
+     *
+     * @param policyStoreJson   root JSON of policy-store (the file you referenced)
+     * @param resourcesJson     JSON array (or object containing array) produced from SQL -> the JSON you already have
+     * @return map principal(lowercase) -> set of scopes/capabilities
+     */
+    public static Map<String, Set<String>> mapPrincipalsToScopes(JsonNode policyStoreJson, JsonNode resourcesJson) {
+        // 1) Build fast lookup from resourcesJson: resource(lowercased) -> capabilities set
+        Map<String, Set<String>> resourcesLookup = buildResourcesLookup(resourcesJson);
+
+        // 2) Prepare result mapping
+        Map<String, Set<String>> principalToScopes = new HashMap<>();
+
+        // 3) Iterate over policy_stores array (defensive: could be top-level 'policy_stores' or 'policies' fields)
+        JsonNode policyStoresNode = policyStoreJson.path("policy_stores");
+        if (policyStoresNode.isMissingNode() || !policyStoresNode.isArray()) {
+            // fallback: maybe root is a single policy store
+            policyStoresNode = M.createArrayNode().add(policyStoreJson);
+        }
+
+        for (JsonNode policyStore : policyStoresNode) {
+            // decode schema once (we may need it later in step 2)
+            JsonNode decodedSchemaJson = decodeBase64NodeIfPresent(policyStore, "schema");
+
+            // policies may be under policyStore.policies or root.policies
+            JsonNode policiesArray = policyStore.path("policies");
+            if (!policiesArray.isArray()) continue;
+
+            for (JsonNode policy : policiesArray) {
+                // policy_content is base64 encoded JSON according to your description
+                JsonNode policyJson = decodeBase64NodeIfPresent(policy, "policy_content");
+                if (policyJson == null || policyJson.isMissingNode()) continue;
+
+                // extract principals from policy JSON (set)
+                Set<String> principals = extractPrincipalsFromJson(policyJson);
+
+                // extract resource string(s) for this policy
+                // We will search for keys like "resource" or string values that look like resource names.
+                Set<String> policyResources = extractResourceNamesFromPolicy(policyJson);
+
+                // For each resource found, map to capabilities via resourcesLookup
+                Set<String> aggregatedScopes = new HashSet<>();
+                for (String res : policyResources) {
+                    String key = res.toLowerCase(Locale.ROOT);
+                    if (resourcesLookup.containsKey(key)) {
+                        aggregatedScopes.addAll(resourcesLookup.get(key));
+                    } else {
+                        // Step 2: try to find the resource in decoded schema's entityTypes
+                        if (decodedSchemaJson != null && !decodedSchemaJson.isMissingNode()) {
+                            Set<String> entityTypes = findEntityTypesForResourceInSchema(decodedSchemaJson, res);
+                            // for each entityType, try to find matching resource entries in resourcesLookup
+                            for (String et : entityTypes) {
+                                String etKey = et.toLowerCase(Locale.ROOT);
+                                if (resourcesLookup.containsKey(etKey)) {
+                                    aggregatedScopes.addAll(resourcesLookup.get(etKey));
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Map aggregatedScopes to each principal (sanitized to lowercase)
+                for (String princ : principals) {
+                    principalToScopes.computeIfAbsent(princ, k -> new HashSet<>()).addAll(aggregatedScopes);
+                }
+            }
+        }
+
+        return principalToScopes;
+    }
+
+    /* ----------------- Helper utilities ----------------- */
+
+    /**
+     * Build a map: resourceNameLowercased -> set of capability strings
+     * resourcesJson is expected to be an array of objects like:
+     * { "resource": "dashboard", "access_type": "READ", "capabilities": [...] }
+     *
+     * If the JSON shape is different (e.g., wrapped inside an object), pass the array node (resourcesJson.path("data"))
+     */
+    private static Map<String, Set<String>> buildResourcesLookup(JsonNode resourcesJson) {
+        Map<String, Set<String>> lookup = new HashMap<>();
+        if (resourcesJson == null || resourcesJson.isMissingNode()) return lookup;
+
+        Iterable<JsonNode> nodes;
+        if (resourcesJson.isArray()) {
+            nodes = resourcesJson;
+        } else {
+            // try to find an array inside
+            JsonNode arr = resourcesJson.path("resources");
+            if (arr.isArray()) nodes = arr;
+            else return lookup;
+        }
+
+        for (JsonNode entry : nodes) {
+            String resource = null;
+            if (entry.has("resource")) resource = entry.get("resource").asText();
+            else if (entry.has("name")) resource = entry.get("name").asText();
+
+            if (resource == null) continue;
+            String resourceKey = resource.toLowerCase(Locale.ROOT);
+
+            // capabilities could be in "capabilities" or "capability" or similar
+            Set<String> caps = new HashSet<>();
+            JsonNode capsNode = entry.path("capabilities");
+            if (!capsNode.isArray()) capsNode = entry.path("capability"); // fallback
+
+            if (capsNode.isArray()) {
+                for (JsonNode c : capsNode) {
+                    if (c.isTextual()) caps.add(c.asText());
+                }
+            }
+
+            // If already present, union the capabilities
+            lookup.compute(resourceKey, (k, v) -> {
+                if (v == null) return caps;
+                v.addAll(caps);
+                return v;
+            });
+        }
+        return lookup;
+    }
+
+    /**
+     * Decode base64 from a node's field if present and parse as JSON. Return null if decoding/parsing fails or missing.
+     */
+    private static JsonNode decodeBase64NodeIfPresent(JsonNode parent, String fieldName) {
+        JsonNode node = parent.path(fieldName);
+        if (node.isMissingNode() || node.isNull()) return null;
+        String b64 = node.asText("");
+        if (b64.isEmpty()) return null;
+        try {
+            byte[] decoded = Base64.getDecoder().decode(b64);
+            return M.readTree(new String(decoded, StandardCharsets.UTF_8));
+        } catch (IllegalArgumentException | IOException e) {
+            // not valid base64 or not JSON — return null to be defensive
+            return null;
+        }
+    }
+
+    /**
+     * Extract principal names by scanning all string values inside the JSON for the known prefix pattern.
+     * Returns sanitized principals: remove prefix and convert to lowercase.
+     */
+    private static Set<String> extractPrincipalsFromJson(JsonNode json) {
+        Set<String> results = new HashSet<>();
+        // Walk the JSON and inspect textual nodes
+        scanForPrincipals(json, results);
+        return results.stream()
+                .map(p -> p.replaceAll("^\"|\"$", "")) // remove double quotes if any
+                .map(p -> p.toLowerCase(Locale.ROOT))
+                .collect(Collectors.toSet());
+    }
+
+    private static void scanForPrincipals(JsonNode node, Set<String> out) {
+        if (node == null) return;
+        if (node.getNodeType() == JsonNodeType.STRING) {
+            String txt = node.asText();
+            Matcher m = PRINCIPAL_PATTERN.matcher(txt);
+            while (m.find()) {
+                String role = m.group(1);
+                out.add(role);
+            }
+        } else if (node.isContainerNode()) {
+            node.elements().forEachRemaining(child -> scanForPrincipals(child, out));
+            node.fields().forEachRemaining(f -> scanForPrincipals(f.getValue(), out));
+        }
+    }
+
+    /**
+     * Extract candidate resource names from policy JSON. We try:
+     *  - Look for a "resource" key
+     *  - Look for "resources" array of strings
+     *  - Collect any textual fields that look like a resource (fallback)
+     */
+    private static Set<String> extractResourceNamesFromPolicy(JsonNode policyJson) {
+        Set<String> res = new HashSet<>();
+        if (policyJson.has("resource") && policyJson.get("resource").isTextual()) {
+            res.add(policyJson.get("resource").asText());
+        }
+        if (policyJson.has("resources") && policyJson.get("resources").isArray()) {
+            for (JsonNode r : policyJson.get("resources")) {
+                if (r.isTextual()) res.add(r.asText());
+            }
+        }
+
+        // fallback: scan for string tokens that do not contain spaces and are reasonably short
+        // (avoid picking up long URLs)
+        scanForPotentialResourceStrings(policyJson, res);
+
+        return res.stream().filter(Objects::nonNull).collect(Collectors.toSet());
+    }
+
+    private static void scanForPotentialResourceStrings(JsonNode node, Set<String> out) {
+        if (node == null) return;
+        if (node.getNodeType() == JsonNodeType.STRING) {
+            String txt = node.asText().trim();
+            if (txt.length() > 0 && txt.length() < 128 && !txt.contains("http") && txt.matches("^[A-Za-z0-9_\\-:]+$")) {
+                out.add(txt);
+            }
+        } else if (node.isContainerNode()) {
+            node.elements().forEachRemaining(child -> scanForPotentialResourceStrings(child, out));
+            node.fields().forEachRemaining(f -> scanForPotentialResourceStrings(f.getValue(), out));
+        }
+    }
+
+    /**
+     * Given decoded schema JSON (policy-store schema) find entityTypes that correspond
+     * to the requested resource name. We match case-insensitive against:
+     *   - entityType name itself
+     *   - entityType.memberOfTypes array contains the resource name
+     *
+     * Looks under: Gluu::Flex::AdminUI::Resources.entityTypes
+     */
+    private static Set<String> findEntityTypesForResourceInSchema(JsonNode schemaJson, String resourceName) {
+        Set<String> matches = new HashSet<>();
+        if (resourceName == null) return matches;
+        String target = resourceName.toLowerCase(Locale.ROOT);
+
+        // descend to Gluu::Flex::AdminUI::Resources.entityTypes if present (defensive)
+        JsonNode node = schemaJson;
+        // attempt direct navigation if structure uses these nested keys
+        // it's possible the schema JSON is an object with these keys; try both approaches:
+        // 1) direct path: schema["Gluu::Flex::AdminUI::Resources"]["entityTypes"]
+        JsonNode resourcesNode = node.path("Gluu::Flex::AdminUI::Resources");
+        if (resourcesNode.isMissingNode()) {
+            // try flat scanning for "entityTypes"
+            resourcesNode = searchNodeByFieldName(node, "entityTypes");
+        }
+
+        if (resourcesNode != null && resourcesNode.has("entityTypes")) {
+            JsonNode entityTypes = resourcesNode.get("entityTypes");
+            if (entityTypes.isObject()) {
+                entityTypes.fields().forEachRemaining(entry -> {
+                    String etName = entry.getKey();
+                    JsonNode etNode = entry.getValue();
+                    // match entity type name or its memberOfTypes
+                    if (etName != null && etName.equalsIgnoreCase(resourceName)) {
+                        matches.add(etName);
+                    }
+                    JsonNode memberOf = etNode.path("memberOfTypes");
+                    if (memberOf.isArray()) {
+                        for (JsonNode m : memberOf) {
+                            if (m.isTextual() && m.asText().equalsIgnoreCase(resourceName)) {
+                                matches.add(etName);
+                            }
+                        }
+                    }
+                });
+            } else if (entityTypes.isArray()) {
+                // in some schemas entityTypes might be an array with objects that have name/memberOfTypes
+                for (JsonNode etNode : entityTypes) {
+                    String etName = etNode.path("name").asText(null);
+                    if (etName != null && etName.equalsIgnoreCase(resourceName)) matches.add(etName);
+                    JsonNode memberOf = etNode.path("memberOfTypes");
+                    if (memberOf.isArray()) {
+                        for (JsonNode m : memberOf) {
+                            if (m.isTextual() && m.asText().equalsIgnoreCase(resourceName)) {
+                                if (etName != null) matches.add(etName);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return matches;
+    }
+
+    /**
+     * Utility: recursively search JSON tree for first node that has the given field name
+     */
+    private static JsonNode searchNodeByFieldName(JsonNode root, String fieldName) {
+        if (root == null) return null;
+        if (root.has(fieldName)) return root;
+        if (root.isContainerNode()) {
+            for (JsonNode child : root) {
+                JsonNode found = searchNodeByFieldName(child, fieldName);
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+}
+
+```
