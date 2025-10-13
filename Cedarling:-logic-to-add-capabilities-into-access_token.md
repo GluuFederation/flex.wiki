@@ -420,3 +420,8 @@ INSERT INTO adminui_resource_scopes_mapping (resource, access_type, capability) 
 
 ```
 </details>
+
+<details>
+<summary>Policy Store</summary>
+https://raw.githubusercontent.com/duttarnab/cedarling_store/refs/heads/agama-lab-policy-designer/3cf98caf8e7fdb289c922ba9514118dcba716ce426ae.json
+</details>
