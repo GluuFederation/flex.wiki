@@ -48,49 +48,49 @@ permit (
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read", Gluu::Flex::AdminUI::Action::"Write", Gluu::Flex::AdminUI::Action::"Delete"],
-  resource is Gluu::Flex::AdminUI::Action::dashboard
+  resource is Gluu::Flex::AdminUI::Resources::dashboard
 );
 
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read", Gluu::Flex::AdminUI::Action::"Write", Gluu::Flex::AdminUI::Action::"Delete"],
-  resource is Gluu::Flex::AdminUI::Action::health
+  resource is Gluu::Flex::AdminUI::Resources::health
 );
 
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read"],
-  resource is Gluu::Flex::AdminUI::Action::license
+  resource is Gluu::Flex::AdminUI::Resources::license
 );
 
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read"],
-  resource is Gluu::Flex::AdminUI::Action::mau
+  resource is Gluu::Flex::AdminUI::Resources::mau
 );
 
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read"],
-  resource is Gluu::Flex::AdminUI::settings
+  resource is Gluu::Flex::AdminUI::Resources::settings
 );
 
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read"],
-  resource is Gluu::Flex::AdminUI::Action::webhooks
+  resource is Gluu::Flex::AdminUI::Resources::webhooks
 );
 
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read"],
-  resource is Gluu::Flex::AdminUI::Action::assets
+  resource is Gluu::Flex::AdminUI::Resources::assets
 );
 
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read"],
-  resource is Gluu::Flex::AdminUI::Action::auditlogs
+  resource is Gluu::Flex::AdminUI::Resources::auditlogs
 );
 ```
 </details>
