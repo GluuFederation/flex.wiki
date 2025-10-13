@@ -95,7 +95,7 @@ CREATE TABLE adminui_resource_scopes_mapping (
 id SERIAL PRIMARY KEY,
 resource VARCHAR(100) NOT NULL,
 access_type VARCHAR(20) NOT NULL,
-capabilities TEXT[] NOT NULL
+scopes TEXT[] NOT NULL
 );
 
 -- Create an index on resource and access_type for faster lookups
@@ -103,7 +103,7 @@ CREATE INDEX idx_adminui_resource_access_type
 ON adminui_resource_scopes_mapping (resource, access_type);
 
 -- Insert the records
-INSERT INTO adminui_resource_scopes_mapping (resource, access_type, capability) VALUES
+INSERT INTO adminui_resource_scopes_mapping (resource, access_type, scopes) VALUES
 ('dashboard', 'READ', ARRAY[
 'https://jans.io/oauth/config/stats.readonly',
 'jans_stat',
