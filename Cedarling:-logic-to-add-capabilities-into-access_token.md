@@ -428,7 +428,9 @@ https://raw.githubusercontent.com/duttarnab/cedarling_store/refs/heads/agama-lab
 
 <details>
 <summary>Code to create role-to-scopes mapping from policy-store</summary>
+
 ```
+
 package io.jans;
 
 
