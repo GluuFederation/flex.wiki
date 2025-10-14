@@ -2594,10 +2594,12 @@ public final class PolicyToScopeMapper {
 ```
 </details>
 
-2. Admin UI will use the default mapping in configuration for the GUI access-control and accessing config-api endpoints.
+2. By default, the Admin UI will use the default configuration mapping for GUI access control and for accessing Config API endpoints.
 
-3. After logging into Admin UI, the first time after the installation , the administrator can visit `Home >> Security` menu and configure `Admin UI policy store URL` and `Config Api policy store URL`. On updating the backend will call an endpoint to add policy-store urls into the configuration and it will parse the policy-store and update `role-to-scopes` mapping in the Admin UI configuration.
+3. After logging into the Admin UI for the first time after installation, the administrator can navigate to the `Home → Security` menu and configure the `Admin UI Policy Store URL` and `Config API Policy Store URL`. Upon updating, the backend will call an endpoint to add the policy store URLs to the configuration, parse the policy stores, and update the role-to-scopes mapping in the Admin UI configuration.
 
 <img width="1379" height="793" alt="image" src="https://github.com/user-attachments/assets/f1f7a2fa-7d04-4b0e-b8e0-34fcfefd554c" />
 
-4. The embedded cedarling on Admin UI will use the configured policy-store url for GUI access control. The `role-to-scopes` mapping in the Admin UI configuration will be used for adding only the mapped scopes to the token used for accessing the config-api endpoint.
+4. The Admin UI will parse the policy stores and update the role-to-scopes mapping in its configuration every time the policy store URL is updated.
+
+5. The embedded Cedarling in the Admin UI will use the configured policy store URL for GUI access control. The role-to-scopes mapping in the Admin UI configuration will be used to include only the mapped scopes in the token used for accessing Config API endpoints.
