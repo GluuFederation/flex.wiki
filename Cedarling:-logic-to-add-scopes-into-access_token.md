@@ -1532,10 +1532,10 @@ public final class PolicyToScopeMapper {
 
 ## Steps followed for Cedarling integration in Admin UI
 
-1. After Admin UI installation the following **roles**, **permissions ** and **role-to-scopes** mapping will be available in Admin UI configuration in persistence (`jansConfDyn` column of `jansAppConf` table).
+1. After Admin UI installation the following **roles**, **permissions** and **role-to-scopes** mapping will be available in Admin UI configuration in persistence (`jansConfDyn` column of `jansAppConf` table).
 
 <details>
-<summary>Default **roles**, **permissions**, **role-to-scopes** mapping in configuration</summary>
+<summary>Default roles, permissions, role-to-scopes mapping in configuration</summary>
 
 ```
 {
