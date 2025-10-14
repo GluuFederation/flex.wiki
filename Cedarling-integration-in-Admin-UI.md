@@ -74,58 +74,95 @@ Now, suppose we have following below policies in policy-store, we will write log
  <summary>Sample Policies</summary>
 
 ```
-@id("AdminCanAccessAllResourceGropedUnderAdmin")
+@id("AdminCanManageAuthServerConfiguration")
 permit (
   principal in Gluu::Flex::AdminUI::Role::"admin",
   action in [Gluu::Flex::AdminUI::Action::"read",
   Gluu::Flex::AdminUI::Action::"write",
   Gluu::Flex::AdminUI::Action::"delete"],
-  resource is Gluu::Flex::AdminUI::Resources::Admin
+  resource is Gluu::Flex::AdminUI::Resources::AuthServerAndConfiguration
 );
 
+@id("AdminCanManageUserIdentityAndAccess")
+permit (
+  principal in Gluu::Flex::AdminUI::Role::"admin",
+  action in [Gluu::Flex::AdminUI::Action::"read",
+  Gluu::Flex::AdminUI::Action::"write",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource is Gluu::Flex::AdminUI::Resources::IdentityAndAccess
+);
 
+@id("AdminCanManageSystemMonitoring")
+permit (
+  principal in Gluu::Flex::AdminUI::Role::"admin",
+  action in [Gluu::Flex::AdminUI::Action::"read",
+  Gluu::Flex::AdminUI::Action::"write",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource is Gluu::Flex::AdminUI::Resources::SystemAndMonitoring
+);
+
+@id("AdminCanManageService")
+permit (
+  principal in Gluu::Flex::AdminUI::Role::"admin",
+  action in [Gluu::Flex::AdminUI::Action::"read",
+  Gluu::Flex::AdminUI::Action::"write",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource is Gluu::Flex::AdminUI::Resources::Service
+);
+
+// few sample policies without resource grouping
+
+@id("AuditorCanManageDashboard")
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read", Gluu::Flex::AdminUI::Action::"Write", Gluu::Flex::AdminUI::Action::"Delete"],
   resource is Gluu::Flex::AdminUI::Resources::dashboard
 );
 
+@id("AuditorCanManageHealth")
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read", Gluu::Flex::AdminUI::Action::"Write", Gluu::Flex::AdminUI::Action::"Delete"],
   resource is Gluu::Flex::AdminUI::Resources::health
 );
 
+@id("AuditorCanReadLicense")
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read"],
   resource is Gluu::Flex::AdminUI::Resources::license
 );
 
+@id("AuditorCanReadMAU")
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read"],
   resource is Gluu::Flex::AdminUI::Resources::mau
 );
 
+
+@id("AuditorCanReadSettings")
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read"],
   resource is Gluu::Flex::AdminUI::Resources::settings
 );
 
+@id("AuditorCanReadWebhooks")
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read"],
   resource is Gluu::Flex::AdminUI::Resources::webhooks
 );
 
+@id("AuditorCanReadAssets")
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read"],
   resource is Gluu::Flex::AdminUI::Resources::assets
 );
 
+@id("AuditorCanReadAuditLogs")
 permit(
   principal in Gluu::Flex::AdminUI::Role::"auditor",
   action in [Gluu::Flex::AdminUI::Action::"Read"],
