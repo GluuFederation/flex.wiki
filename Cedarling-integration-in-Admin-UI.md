@@ -1,3 +1,5 @@
+## Cedarling: logic to add scopes into access_token
+
 We will maintain following resource:scopes mapping in `adminui_resource_scopes_mapping` table in database.
 <details>
 <summary>TABLE: adminui_resource_scopes_mapping</summary>
