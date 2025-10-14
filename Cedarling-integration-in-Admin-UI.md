@@ -65,9 +65,10 @@ We will maintain following resource:scopes mapping in `adminui_resource_scopes_m
 Now, suppose we have following below policies in policy-store, we will write logic in Update_token script of admin-ui : 
 
 1. Get all the policies by role (e.g. `auditor`) 
-2. Get the actions and resources other those policies. Here in the below example the actions of first policy are READ, WRITE, DELETE and resource is `dashboard`. 
-3. The update_token script will refer `adminui_resource_scopes_mapping` table and pull the scopes matching with READ, WRITE, DELETE actions and `dashboard` resource and add those in access_token.
-4. In this way the script will add all the scopes into the access_token, matching with actions and resource of each and every policy in policy-store.
+2. Get the actions and resources other those policies. Here in the below example the actions of a policy are READ, WRITE, DELETE and resource is `dashboard`. 
+3. On updating the policy-store, the backend will refer `adminui_resource_scopes_mapping` table and pull and aggregate the scopes matching with READ, WRITE, DELETE actions and `dashboard` resource.
+4. In this way the script will aggregate all the scopes for each role, matching with actions and resource of each and every policy in policy-store. This role-to-scopes mapping will be saved in Admin UI configuration (persistence).
+5. The update token script will refer this role-to-scopes mapping to add the required scopes into the access_token based on the role of the logged-in user.
 
 <details>
 
