@@ -1535,7 +1535,7 @@ public final class PolicyToScopeMapper {
 1. After Admin UI installation the following **roles**, **permissions ** and **role-to-scopes** mapping will be available in Admin UI configuration in persistence (`jansConfDyn` column of `jansAppConf` table).
 
 <details>
-<summary>roles, permissions, role-to-scopes mapping in configuration</summary>
+<summary>Default **roles**, **permissions**, **role-to-scopes** mapping in configuration</summary>
 
 ```
 {
