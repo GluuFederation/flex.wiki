@@ -177,7 +177,7 @@ INSERT INTO adminui_resource_scopes_mapping (resource, access_type, scopes) VALU
 'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
 ]
 ),
-('audit_logs', 'READ', ARRAY[
+('auditLogs', 'READ', ARRAY[
 'https://jans.io/oauth/config/logging.readonly',
 'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
 ]
@@ -235,14 +235,14 @@ INSERT INTO adminui_resource_scopes_mapping (resource, access_type, scopes) VALU
 'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
 ]
 ),
-('authentication_server_configuration', 'READ', ARRAY[
+('authenticationServerConfiguration', 'READ', ARRAY[
 'https://jans.io/oauth/jans-auth-server/config/properties.readonly',
 'https://jans.io/oauth/config/acrs.readonly',
 'https://jans.io/oauth/config/scripts.readonly',
 'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
 ]
 ),
-('authentication_server_configuration', 'WRITE', ARRAY[
+('authenticationServerConfiguration', 'WRITE', ARRAY[
 'https://jans.io/oauth/jans-auth-server/config/properties.write',
 'https://jans.io/oauth/config/acrs.write',
 'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
@@ -276,12 +276,12 @@ INSERT INTO adminui_resource_scopes_mapping (resource, access_type, scopes) VALU
 'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
 ]
 ),
-('config_api_configuration', 'READ', ARRAY[
+('configApiConfiguration', 'READ', ARRAY[
 'https://jans.io/oauth/config/properties.readonly',
 'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
 ]
 ),
-('config_api_configuration', 'WRITE', ARRAY[
+('configApiConfiguration', 'WRITE', ARRAY[
 'https://jans.io/oauth/config/properties.write',
 'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
 ]
