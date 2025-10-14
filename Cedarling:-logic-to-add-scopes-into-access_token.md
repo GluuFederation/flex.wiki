@@ -1,6 +1,7 @@
 We will maintain following resource:scopes mapping in `adminui_resource_scopes_mapping` table in database.
+<details>
+<summary>TABLE: adminui_resource_scopes_mapping</summary>
 
-#### adminui_resource_scopes_mapping
 | Resource | Access Type | Scopes |
 |-----------|--------------|--------|
 | dashboard | READ | https://jans.io/oauth/config/stats.readonly,<br>jans_stat,<br>https://jans.io/oauth/config/data.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
@@ -56,7 +57,7 @@ We will maintain following resource:scopes mapping in `adminui_resource_scopes_m
 | saml | DELETE | https://jans.io/idp/saml.delete,<br>https://jans.io/oauth/config/saml.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
 | lock | READ | https://jans.io/oauth/lock-config.readonly,<br>https://jans.io/oauth/lock/read-all,<br>jans_stat,<br>https://jans.io/oauth/lock/telemetry.readonly |
 | lock | WRITE | https://jans.io/oauth/lock-config.write,<br>https://jans.io/oauth/lock/telemetry.write,<br>https://jans.io/oauth/lock/log.write,<br>https://jans.io/oauth/lock/health.write |
-
+</details>
 
 
 Now, suppose we have following below policies in policy-store, we will write logic in Update_token script of admin-ui : 
