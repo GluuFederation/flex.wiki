@@ -441,7 +441,8 @@ https://raw.githubusercontent.com/duttarnab/cedarling_store/refs/heads/agama-lab
 
 ```
 
-package io.jans;
+
+package org.example;
 
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -458,17 +459,17 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
- * Maps principals found inside policy-store policies to capabilities (scopes) derived from SQL JSON.
+ * Maps principals found inside policy-store policies to scopes (scopes) derived from SQL JSON.
  *
  * Key functionalities:
  * - Decodes base64 policy_content for each policy
  * - Extracts principals matching pattern Gluu::Flex::AdminUI::Role::...
- * - Maps resources in policy to capabilities using resourcesJson
+ * - Maps resources in policy to scopes using resourcesJson
  * - Falls back to schema decoding when resources are not directly found
  *
- * Returns: Map<principal, Set<capabilities>>
+ * Returns: Map<principal, Set<scopes>>
  */
-public final class PolicyToScopeMapper2 {
+public final class PolicyToScopeMapper {
 
     // Constants
     private static final ObjectMapper MAPPER = new ObjectMapper();
@@ -484,7 +485,7 @@ public final class PolicyToScopeMapper2 {
     private static final Pattern MULTI_ACTION_PATTERN =
             Pattern.compile("action\\s*in\\s*\\[([^\\]]+)\\]");
 
-    private PolicyToScopeMapper2() {
+    private PolicyToScopeMapper() {
         // Utility class - prevent instantiation
     }
 
@@ -492,11 +493,11 @@ public final class PolicyToScopeMapper2 {
      * Main entry point for mapping principals to scopes.
      *
      * @param policyStoreJson Root JSON containing policy_stores array
-     * @param resourcesJson JSON array from SQL with resource and capabilities arrays
-     * @return Map of principal (sanitized lowercase) to set of capabilities
+     * @param resourcesJson JSON array from SQL with resource and scopes arrays
+     * @return Map of principal (sanitized lowercase) to set of scopes
      */
     public static Map<String, Set<String>> mapPrincipalsToScopes(JsonNode policyStoreJson, JsonNode resourcesJson) {
-        Map<String, Set<String>> resourceToCaps = buildResourceToCapabilities(resourcesJson);
+        Map<String, Set<String>> resourceToCaps = buildResourceToScopes(resourcesJson);
         Set<String> allResourceKeys = resourceToCaps.keySet();
         Map<String, Set<String>> principalToScopes = new HashMap<>();
 
@@ -654,8 +655,8 @@ public final class PolicyToScopeMapper2 {
             // Array form: [Resource1, Resource2]
             String arrayContent = resourceValue.substring(1, resourceValue.length() - 1);
             Arrays.stream(arrayContent.split(","))
-                    .map(PolicyToScopeMapper2::cleanValue)
-                    .map(PolicyToScopeMapper2::normalizeResource)
+                    .map(PolicyToScopeMapper::cleanValue)
+                    .map(PolicyToScopeMapper::normalizeResource)
                     .filter(cleaned -> !cleaned.isEmpty())
                     .forEach(resources::add);
         } else if (!resourceValue.isEmpty()) {
@@ -681,8 +682,8 @@ public final class PolicyToScopeMapper2 {
         if (multiMatcher.find()) {
             String actionsString = multiMatcher.group(1);
             Arrays.stream(actionsString.split(","))
-                    .map(PolicyToScopeMapper2::cleanValue)
-                    .map(PolicyToScopeMapper2::normalizeAction)
+                    .map(PolicyToScopeMapper::cleanValue)
+                    .map(PolicyToScopeMapper::normalizeAction)
                     .filter(cleaned -> !cleaned.isEmpty())
                     .forEach(actions::add);
         }
@@ -738,9 +739,9 @@ public final class PolicyToScopeMapper2 {
     }
 
     /**
-     * Builds resource to capabilities mapping from SQL-derived JSON.
+     * Builds resource to Scopes mapping from SQL-derived JSON.
      */
-    private static Map<String, Set<String>> buildResourceToCapabilities(JsonNode resourcesJson) {
+    private static Map<String, Set<String>> buildResourceToScopes(JsonNode resourcesJson) {
         Map<String, Set<String>> map = new HashMap<>();
         if (resourcesJson == null) return map;
 
@@ -753,9 +754,9 @@ public final class PolicyToScopeMapper2 {
             if (resource == null || accessType == null) continue;
 
             String key = (resource + "~" + accessType).toLowerCase(DEFAULT_LOCALE);
-            Set<String> capabilities = extractCapabilities(item);
+            Set<String> scopes = extractScopes(item);
 
-            map.merge(key, capabilities, (oldSet, newSet) -> {
+            map.merge(key, scopes, (oldSet, newSet) -> {
                 oldSet.addAll(newSet);
                 return oldSet;
             });
@@ -777,21 +778,21 @@ public final class PolicyToScopeMapper2 {
     }
 
     /**
-     * Extracts capabilities from JSON item.
+     * Extracts scopes from JSON item.
      */
-    private static Set<String> extractCapabilities(JsonNode item) {
-        Set<String> capabilities = new HashSet<>();
-        JsonNode capsNode = item.has("capabilities") ? item.get("capabilities") : item.get("capability");
+    private static Set<String> extractScopes(JsonNode item) {
+        Set<String> scopes = new HashSet<>();
+        JsonNode capsNode = item.has("scopes") ? item.get("scopes") : item.get("capability");
 
         if (capsNode != null && capsNode.isArray()) {
             for (JsonNode capability : capsNode) {
                 if (capability.isTextual()) {
-                    capabilities.add(capability.asText());
+                    scopes.add(capability.asText());
                 }
             }
         }
 
-        return capabilities;
+        return scopes;
     }
 
     /**
@@ -1022,7 +1023,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "dashboard",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/stats.readonly",
                            "jans_stat",
                            "https://jans.io/oauth/config/data.readonly",
@@ -1032,7 +1033,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "license",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/jans-auth-server/config/adminui/license.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1040,7 +1041,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "license",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/jans-auth-server/config/adminui/license.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1048,7 +1049,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "mau",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/stats.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1056,7 +1057,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "settings",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/scripts.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/properties.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1065,7 +1066,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "settings",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/jans-auth-server/config/adminui/properties.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1073,7 +1074,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "webhooks",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1081,7 +1082,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "webhooks",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/jans-auth-server/config/adminui/webhook.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1089,7 +1090,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "webhooks",
                          "access_type": "DELETE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/jans-auth-server/config/adminui/webhook.delete",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1097,7 +1098,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "assets",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/jans_asset-read",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1105,7 +1106,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "assets",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/jans_asset-write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1113,15 +1114,15 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "assets",
                          "access_type": "DELETE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/jans_asset-delete",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
                        },
                        {
-                         "resource": "audit_logs",
+                         "resource": "auditLogs",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/logging.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1129,7 +1130,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "clients",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/openid/clients.readonly",
                            "https://jans.io/oauth/config/scopes.readonly",
                            "https://jans.io/oauth/config/scripts.readonly",
@@ -1139,7 +1140,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "clients",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/openid/clients.write",
                            "https://jans.io/oauth/config/scopes.readonly",
                            "https://jans.io/oauth/config/scripts.readonly",
@@ -1151,7 +1152,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "clients",
                          "access_type": "DELETE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/openid/clients.delete",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1160,7 +1161,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "scopes",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/scopes.readonly",
                            "https://jans.io/oauth/config/attributes.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1169,7 +1170,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "scopes",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/scopes.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1178,7 +1179,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "scopes",
                          "access_type": "DELETE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/scopes.delete",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1187,15 +1188,15 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "keys",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/jwks.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
                        },
                        {
-                         "resource": "authentication_server_configuration",
+                         "resource": "authenticationServerConfiguration",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/jans-auth-server/config/properties.readonly",
                            "https://jans.io/oauth/config/acrs.readonly",
                            "https://jans.io/oauth/config/scripts.readonly",
@@ -1203,9 +1204,9 @@ public final class PolicyToScopeMapper2 {
                          ]
                        },
                        {
-                         "resource": "authentication_server_configuration",
+                         "resource": "authenticationServerConfiguration",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/jans-auth-server/config/properties.write",
                            "https://jans.io/oauth/config/acrs.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1214,7 +1215,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "logging",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/logging.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1222,7 +1223,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "logging",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/logging.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1230,7 +1231,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "authentication",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/database/ldap.readonly",
                            "https://jans.io/oauth/config/scripts.readonly",
                            "https://jans.io/oauth/config/acrs.readonly",
@@ -1243,7 +1244,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "authentication",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/database/ldap.write",
                            "https://jans.io/oauth/jans-auth-server/config/properties.write",
                            "https://jans.io/oauth/config/agama.write",
@@ -1252,17 +1253,17 @@ public final class PolicyToScopeMapper2 {
                          ]
                        },
                        {
-                         "resource": "config_api_configuration",
+                         "resource": "configApiConfiguration",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/properties.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
                        },
                        {
-                         "resource": "config_api_configuration",
+                         "resource": "configApiConfiguration",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/properties.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1270,7 +1271,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "session",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/jans-auth-server/session.readonly",
                            "revoke_session",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1279,7 +1280,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "session",
                          "access_type": "DELETE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/jans-auth-server/session.delete",
                            "revoke_session",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1288,7 +1289,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "users",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/user.readonly",
                            "https://jans.io/oauth/config/attributes.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/properties.readonly",
@@ -1298,7 +1299,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "users",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/user.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1307,7 +1308,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "users",
                          "access_type": "DELETE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/user.delete",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1316,7 +1317,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "scripts",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/scripts.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1324,7 +1325,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "scripts",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/scripts.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1333,7 +1334,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "scripts",
                          "access_type": "DELETE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/scripts.delete",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1342,7 +1343,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "attributes",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/attributes.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1350,7 +1351,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "attributes",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/attributes.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1359,7 +1360,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "attributes",
                          "access_type": "DELETE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/attributes.delete",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1368,28 +1369,28 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "cache",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/cache.readonly"
                          ]
                        },
                        {
                          "resource": "cache",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/cache.write"
                          ]
                        },
                        {
                          "resource": "persistence",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/jans-auth-server/config/properties.readonly"
                          ]
                        },
                        {
                          "resource": "smtp",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/smtp.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1397,7 +1398,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "smtp",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/smtp.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1405,7 +1406,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "scim",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/scim/config.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1413,7 +1414,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "scim",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/scim/config.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1421,7 +1422,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "fido",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/fido2.readonly",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1429,7 +1430,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "fido",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/fido2.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
                          ]
@@ -1437,7 +1438,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "saml",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/saml-config.readonly",
                            "https://jans.io/oauth/config/saml.readonly",
                            "https://jans.io/idp/saml.readonly",
@@ -1447,7 +1448,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "saml",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/config/saml-config.write",
                            "https://jans.io/idp/saml.write",
                            "https://jans.io/oauth/config/saml.write",
@@ -1457,7 +1458,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "saml",
                          "access_type": "DELETE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/idp/saml.delete",
                            "https://jans.io/oauth/config/saml.write",
                            "https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"
@@ -1466,7 +1467,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "lock",
                          "access_type": "READ",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/lock-config.readonly",
                            "https://jans.io/oauth/lock/read-all",
                            "jans_stat",
@@ -1476,7 +1477,7 @@ public final class PolicyToScopeMapper2 {
                        {
                          "resource": "lock",
                          "access_type": "WRITE",
-                         "capabilities": [
+                         "scopes": [
                            "https://jans.io/oauth/lock-config.write",
                            "https://jans.io/oauth/lock/telemetry.write",
                            "https://jans.io/oauth/lock/log.write",
@@ -1487,6 +1488,7 @@ public final class PolicyToScopeMapper2 {
                 """;
     }
 }
+
 
 ```
 </details>
