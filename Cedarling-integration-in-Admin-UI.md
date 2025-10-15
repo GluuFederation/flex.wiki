@@ -177,333 +177,80 @@ permit(
  <summary>DB scripts of **adminui_resource_scopes_mapping** table</summary>
 
 ```
--- Create the table
-CREATE TABLE "adminuiResourceScopesMapping" (
-id SERIAL PRIMARY KEY,
-resource VARCHAR(100) NOT NULL,
-access_type VARCHAR(20) NOT NULL,
-scopes TEXT[] NOT NULL
+-- ==============================================
+-- Table: adminUIResourceScopesMapping
+-- ==============================================
+CREATE TABLE IF NOT EXISTS "adminUIResourceScopesMapping" (
+    doc_id VARCHAR(64),
+    objectClass VARCHAR(48),
+    dn VARCHAR(256),
+    resource VARCHAR(100) NOT NULL,
+    accessType VARCHAR(20) NOT NULL,
+    scopes TEXT[] NOT NULL
 );
 
--- Create an index on resource and access_type for faster lookups
-CREATE INDEX idx_adminui_resource_access_type
-ON "adminuiResourceScopesMapping" (resource, access_type);
+CREATE INDEX IF NOT EXISTS idx_adminui_resource_access_type
+ON "adminUIResourceScopesMapping" (resource, accessType);
 
--- Insert the records
-INSERT INTO "adminuiResourceScopesMapping" (resource, access_type, scopes) VALUES
-('dashboard', 'READ', ARRAY[
-'https://jans.io/oauth/config/stats.readonly',
-'jans_stat',
-'https://jans.io/oauth/config/data.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('license', 'READ', ARRAY[
-'https://jans.io/oauth/jans-auth-server/config/adminui/license.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('license', 'WRITE', ARRAY[
-'https://jans.io/oauth/jans-auth-server/config/adminui/license.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('mau', 'READ', ARRAY[
-'https://jans.io/oauth/config/stats.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('settings', 'READ', ARRAY[
-'https://jans.io/oauth/config/scripts.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/properties.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('settings', 'WRITE', ARRAY[
-'https://jans.io/oauth/jans-auth-server/config/adminui/properties.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('webhooks', 'READ', ARRAY[
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('webhooks', 'WRITE', ARRAY[
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('webhooks', 'DELETE', ARRAY[
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.delete',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('assets', 'READ', ARRAY[
-'https://jans.io/oauth/config/jans_asset-read',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('assets', 'WRITE', ARRAY[
-'https://jans.io/oauth/config/jans_asset-write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('assets', 'DELETE', ARRAY[
-'https://jans.io/oauth/config/jans_asset-delete',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('auditLogs', 'READ', ARRAY[
-'https://jans.io/oauth/config/logging.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('clients', 'READ', ARRAY[
-'https://jans.io/oauth/config/openid/clients.readonly',
-'https://jans.io/oauth/config/scopes.readonly',
-'https://jans.io/oauth/config/scripts.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('clients', 'READ', ARRAY[
-'https://jans.io/oauth/config/openid/clients.readonly',
-'https://jans.io/oauth/config/scopes.readonly',
-'https://jans.io/oauth/config/scripts.readonly',
-'https://jans.io/oauth/jans-auth-server/config/properties.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('clients', 'WRITE', ARRAY[
-'https://jans.io/oauth/config/openid/clients.write',
-'https://jans.io/oauth/config/scopes.readonly',
-'https://jans.io/oauth/config/scripts.readonly',
-'https://jans.io/oauth/jans-auth-server/config/properties.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('clients', 'DELETE', ARRAY[
-'https://jans.io/oauth/config/openid/clients.delete',
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('scopes', 'READ', ARRAY[
-'https://jans.io/oauth/config/scopes.readonly',
-'https://jans.io/oauth/config/attributes.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('scopes', 'WRITE', ARRAY[
-'https://jans.io/oauth/config/scopes.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('scopes', 'DELETE', ARRAY[
-'https://jans.io/oauth/config/scopes.delete',
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('keys', 'READ', ARRAY[
-'https://jans.io/oauth/config/jwks.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('authenticationServerConfiguration', 'READ', ARRAY[
-'https://jans.io/oauth/jans-auth-server/config/properties.readonly',
-'https://jans.io/oauth/config/acrs.readonly',
-'https://jans.io/oauth/config/scripts.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('authenticationServerConfiguration', 'WRITE', ARRAY[
-'https://jans.io/oauth/jans-auth-server/config/properties.write',
-'https://jans.io/oauth/config/acrs.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('logging', 'READ', ARRAY[
-'https://jans.io/oauth/config/logging.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('logging', 'WRITE', ARRAY[
-'https://jans.io/oauth/config/logging.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('authentication', 'READ', ARRAY[
-'https://jans.io/oauth/config/database/ldap.readonly',
-'https://jans.io/oauth/config/scripts.readonly',
-'https://jans.io/oauth/config/acrs.readonly',
-'https://jans.io/oauth/jans-auth-server/config/properties.readonly',
-'https://jans.io/oauth/config/agama.readonly',
-'https://jans.io/oauth/config/agama-repo.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('authentication', 'WRITE', ARRAY[
-'https://jans.io/oauth/config/database/ldap.write',
-'https://jans.io/oauth/jans-auth-server/config/properties.write',
-'https://jans.io/oauth/config/agama.write',
-'https://jans.io/oauth/config/agama-repo.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('configApiConfiguration', 'READ', ARRAY[
-'https://jans.io/oauth/config/properties.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('configApiConfiguration', 'WRITE', ARRAY[
-'https://jans.io/oauth/config/properties.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('session', 'READ', ARRAY[
-'https://jans.io/oauth/jans-auth-server/session.readonly',
-'revoke_session',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('session', 'DELETE', ARRAY[
-'https://jans.io/oauth/jans-auth-server/session.delete',
-'revoke_session',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('users', 'READ', ARRAY[
-'ttps://jans.io/oauth/config/user.readonly',
-'https://jans.io/oauth/config/attributes.readonly',
-'https://jans.io/oauth/jans-auth-server/config/properties.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('users', 'WRITE', ARRAY[
-'ttps://jans.io/oauth/config/user.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('users', 'DELETE', ARRAY[
-'ttps://jans.io/oauth/config/user.delete',
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('scripts', 'READ', ARRAY[
-'https://jans.io/oauth/config/scripts.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('scripts', 'WRITE', ARRAY[
-'https://jans.io/oauth/config/scripts.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('scripts', 'DELETE', ARRAY[
-'https://jans.io/oauth/config/scripts.delete',
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('attributes', 'READ', ARRAY[
-'https://jans.io/oauth/config/attributes.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('attributes', 'WRITE', ARRAY[
-'https://jans.io/oauth/config/attributes.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('attributes', 'DELETE', ARRAY[
-'https://jans.io/oauth/config/attributes.delete',
-'https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('cache', 'READ', ARRAY[
-'https://jans.io/oauth/config/cache.readonly'
-]
-),
-('cache', 'WRITE', ARRAY[
-'https://jans.io/oauth/config/cache.write'
-]
-),
-('persistence', 'READ', ARRAY[
-'https://jans.io/oauth/jans-auth-server/config/properties.readonly'
-]
-),
-('smtp', 'READ', ARRAY[
-'https://jans.io/oauth/config/smtp.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('smtp', 'WRITE', ARRAY[
-'https://jans.io/oauth/config/smtp.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('scim', 'READ', ARRAY[
-'https://jans.io/scim/config.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('scim', 'WRITE', ARRAY[
-'https://jans.io/scim/config.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('fido', 'READ', ARRAY[
-'https://jans.io/oauth/config/fido2.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('fido', 'WRITE', ARRAY[
-'https://jans.io/oauth/config/fido2.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('saml', 'READ', ARRAY[
-'https://jans.io/oauth/config/saml-config.readonly',
-'https://jans.io/oauth/config/saml.readonly',
-'https://jans.io/idp/saml.readonly',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('saml', 'WRITE', ARRAY[
-'https://jans.io/oauth/config/saml-config.write',
-'https://jans.io/idp/saml.write',
-'https://jans.io/oauth/config/saml.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('saml', 'jans_asset-delete', ARRAY[
-'https://jans.io/idp/saml.delete',
-'https://jans.io/oauth/config/saml.write',
-'https://jans.io/oauth/jans-auth-server/config/adminui/logging.write'
-]
-),
-('lock', 'READ', ARRAY[
-'https://jans.io/oauth/lock-config.readonly',
-'https://jans.io/oauth/lock/read-all',
-'jans_stat',
-'https://jans.io/oauth/lock/telemetry.readonly'
-]
-),
-('lock', 'WRITE', ARRAY[
-'https://jans.io/oauth/lock-config.write',
-'https://jans.io/oauth/lock/telemetry.write',
-'https://jans.io/oauth/lock/log.write',
-'https://jans.io/oauth/lock/health.write'
-]
-);
+-- ==============================================
+-- Insert Records (UUIDs are static)
+-- ==============================================
+INSERT INTO "adminUIResourceScopesMapping" (doc_id, dn, objectClass, resource, accessType, scopes) VALUES
+('f9c23f63-184a-4777-a01c-ea928eb96054', 'inum=f9c23f63-184a-4777-a01c-ea928eb96054,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'dashboard', 'READ', ARRAY['https://jans.io/oauth/config/stats.readonly','jans_stat','https://jans.io/oauth/config/data.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('491408e9-8870-45b0-88cc-86455830c3d7', 'inum=491408e9-8870-45b0-88cc-86455830c3d7,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'license', 'READ', ARRAY['https://jans.io/oauth/jans-auth-server/config/adminui/license.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('4a273022-268a-4bd9-b173-7ca8e79fc906', 'inum=4a273022-268a-4bd9-b173-7ca8e79fc906,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'license', 'WRITE', ARRAY['https://jans.io/oauth/jans-auth-server/config/adminui/license.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('57eef8f1-93d5-43b7-b859-de6f59572ced', 'inum=57eef8f1-93d5-43b7-b859-de6f59572ced,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'mau', 'READ', ARRAY['https://jans.io/oauth/config/stats.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('000b7e87-5168-4c21-85ad-e717cafc8e8b', 'inum=000b7e87-5168-4c21-85ad-e717cafc8e8b,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'settings', 'READ', ARRAY['https://jans.io/oauth/config/scripts.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/properties.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('10c51b99-af6d-467d-a66c-991c4af9779b', 'inum=10c51b99-af6d-467d-a66c-991c4af9779b,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'settings', 'WRITE', ARRAY['https://jans.io/oauth/jans-auth-server/config/adminui/properties.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('b5525233-4c64-41c1-b00b-91a334bf57cb', 'inum=b5525233-4c64-41c1-b00b-91a334bf57cb,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'webhooks', 'READ', ARRAY['https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('4140d9e7-021f-4a5f-8054-838a8e54b2da', 'inum=4140d9e7-021f-4a5f-8054-838a8e54b2da,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'webhooks', 'WRITE', ARRAY['https://jans.io/oauth/jans-auth-server/config/adminui/webhook.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('e4dcafe6-786f-4a7f-aa42-3b9d64fd792c', 'inum=e4dcafe6-786f-4a7f-aa42-3b9d64fd792c,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'webhooks', 'DELETE', ARRAY['https://jans.io/oauth/jans-auth-server/config/adminui/webhook.delete','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('6b3fa54a-6b39-4d6a-8af6-f775084ff3e2', 'inum=6b3fa54a-6b39-4d6a-8af6-f775084ff3e2,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'assets', 'READ', ARRAY['https://jans.io/oauth/config/jans_asset-read','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('014fe962-0fea-49c4-9798-eb51ce80204f', 'inum=014fe962-0fea-49c4-9798-eb51ce80204f,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'assets', 'WRITE', ARRAY['https://jans.io/oauth/config/jans_asset-write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('b9ff6c69-4fc7-4a23-8ba7-7a250d80ea11', 'inum=b9ff6c69-4fc7-4a23-8ba7-7a250d80ea11,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'assets', 'DELETE', ARRAY['https://jans.io/oauth/config/jans_asset-delete','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('d9b5076c-9678-4d7e-8830-89d125cf2e74', 'inum=d9b5076c-9678-4d7e-8830-89d125cf2e74,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'auditLogs', 'READ', ARRAY['https://jans.io/oauth/config/logging.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('35ed86f5-fde4-4502-aff3-c0250b841f33', 'inum=35ed86f5-fde4-4502-aff3-c0250b841f33,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'clients', 'READ', ARRAY['https://jans.io/oauth/config/openid/clients.readonly','https://jans.io/oauth/config/scopes.readonly','https://jans.io/oauth/config/scripts.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('fbf1e29b-369c-4fc9-8ab6-197ee9ed257c', 'inum=fbf1e29b-369c-4fc9-8ab6-197ee9ed257c,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'clients', 'READ', ARRAY['https://jans.io/oauth/config/openid/clients.readonly','https://jans.io/oauth/config/scopes.readonly','https://jans.io/oauth/config/scripts.readonly','https://jans.io/oauth/jans-auth-server/config/properties.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('7d9558b3-8bc3-4727-96c9-67afe41e833c', 'inum=7d9558b3-8bc3-4727-96c9-67afe41e833c,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'clients', 'WRITE', ARRAY['https://jans.io/oauth/config/openid/clients.write','https://jans.io/oauth/config/scopes.readonly','https://jans.io/oauth/config/scripts.readonly','https://jans.io/oauth/jans-auth-server/config/properties.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('77aa2e0e-a67d-4f90-a28c-a9b6077c3a7d', 'inum=77aa2e0e-a67d-4f90-a28c-a9b6077c3a7d,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'clients', 'DELETE', ARRAY['https://jans.io/oauth/config/openid/clients.delete','https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('8d8e1d19-2ab8-4e2f-ab81-9ee7ed36f9e3', 'inum=8d8e1d19-2ab8-4e2f-ab81-9ee7ed36f9e3,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'scopes', 'READ', ARRAY['https://jans.io/oauth/config/scopes.readonly','https://jans.io/oauth/config/attributes.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('07ec2f0c-2426-4d00-8cb7-9dea43bce3e0', 'inum=07ec2f0c-2426-4d00-8cb7-9dea43bce3e0,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'scopes', 'WRITE', ARRAY['https://jans.io/oauth/config/scopes.write','https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('3a0c4bb3-46ab-425f-bbe4-0b0515c221e1', 'inum=3a0c4bb3-46ab-425f-bbe4-0b0515c221e1,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'scopes', 'DELETE', ARRAY['https://jans.io/oauth/config/scopes.delete','https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('12849fe5-e4c3-437f-94bc-d24848e275bb', 'inum=12849fe5-e4c3-437f-94bc-d24848e275bb,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'keys', 'READ', ARRAY['https://jans.io/oauth/config/jwks.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('f614a842-f887-43af-a0bb-708976449610', 'inum=f614a842-f887-43af-a0bb-708976449610,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'authenticationServerConfiguration', 'READ', ARRAY['https://jans.io/oauth/jans-auth-server/config/properties.readonly','https://jans.io/oauth/config/acrs.readonly','https://jans.io/oauth/config/scripts.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('d8c3bc28-054b-4906-9819-1a0db8030b37', 'inum=d8c3bc28-054b-4906-9819-1a0db8030b37,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'authenticationServerConfiguration', 'WRITE', ARRAY['https://jans.io/oauth/jans-auth-server/config/properties.write','https://jans.io/oauth/config/acrs.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('8888368f-f108-4606-9834-dd331c527866', 'inum=8888368f-f108-4606-9834-dd331c527866,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'logging', 'READ', ARRAY['https://jans.io/oauth/config/logging.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('52133aed-b1f4-46a0-824d-761148e7866d', 'inum=52133aed-b1f4-46a0-824d-761148e7866d,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'logging', 'WRITE', ARRAY['https://jans.io/oauth/config/logging.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('eb61570d-1b5c-4433-84d7-276d210194d4', 'inum=eb61570d-1b5c-4433-84d7-276d210194d4,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'authentication', 'READ', ARRAY['https://jans.io/oauth/config/database/ldap.readonly','https://jans.io/oauth/config/scripts.readonly','https://jans.io/oauth/config/acrs.readonly','https://jans.io/oauth/jans-auth-server/config/properties.readonly','https://jans.io/oauth/config/agama.readonly','https://jans.io/oauth/config/agama-repo.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('1eee190b-c2fb-455c-8ef4-0c22fde9f73a', 'inum=1eee190b-c2fb-455c-8ef4-0c22fde9f73a,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'authentication', 'WRITE', ARRAY['https://jans.io/oauth/config/database/ldap.write','https://jans.io/oauth/jans-auth-server/config/properties.write','https://jans.io/oauth/config/agama.write','https://jans.io/oauth/config/agama-repo.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('1b64711b-9935-49e9-be27-35f92e40fac3', 'inum=1b64711b-9935-49e9-be27-35f92e40fac3,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'configApiConfiguration', 'READ', ARRAY['https://jans.io/oauth/config/properties.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('87a66767-b740-4357-acb3-d37299f7d760', 'inum=87a66767-b740-4357-acb3-d37299f7d760,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'configApiConfiguration', 'WRITE', ARRAY['https://jans.io/oauth/config/properties.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('7ceb0830-8b3d-455b-ba03-28cd4e7e9385', 'inum=7ceb0830-8b3d-455b-ba03-28cd4e7e9385,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'session', 'READ', ARRAY['https://jans.io/oauth/jans-auth-server/session.readonly','revoke_session','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('26c54ba2-0adb-47d1-b64d-5266d75ef6d6', 'inum=26c54ba2-0adb-47d1-b64d-5266d75ef6d6,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'session', 'DELETE', ARRAY['https://jans.io/oauth/jans-auth-server/session.delete','revoke_session','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('37488733-1b14-4648-a270-2c0f4dec2813', 'inum=37488733-1b14-4648-a270-2c0f4dec2813,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'users', 'READ', ARRAY['https://jans.io/oauth/config/user.readonly','https://jans.io/oauth/config/attributes.readonly','https://jans.io/oauth/jans-auth-server/config/properties.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('b4952238-fae5-4d62-bfed-8a8e343fdffc', 'inum=b4952238-fae5-4d62-bfed-8a8e343fdffc,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'users', 'WRITE', ARRAY['https://jans.io/oauth/config/user.write','https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('3f2d534e-13e3-46a5-8062-de37d7c5da75', 'inum=3f2d534e-13e3-46a5-8062-de37d7c5da75,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'users', 'DELETE', ARRAY['https://jans.io/oauth/config/user.delete','https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('c938bb27-ba6a-41f5-9506-86746e8c92bb', 'inum=c938bb27-ba6a-41f5-9506-86746e8c92bb,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'scripts', 'READ', ARRAY['https://jans.io/oauth/config/scripts.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('9c8e3351-8ac9-4bb9-8548-f63d7f1a56eb', 'inum=9c8e3351-8ac9-4bb9-8548-f63d7f1a56eb,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'scripts', 'WRITE', ARRAY['https://jans.io/oauth/config/scripts.write','https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('3da24565-7d2b-4bc4-9f33-9b4720741fb1', 'inum=3da24565-7d2b-4bc4-9f33-9b4720741fb1,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'scripts', 'DELETE', ARRAY['https://jans.io/oauth/config/scripts.delete','https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('c3359124-ee0b-4df6-9290-0f6a6837808c', 'inum=c3359124-ee0b-4df6-9290-0f6a6837808c,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'attributes', 'READ', ARRAY['https://jans.io/oauth/config/attributes.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('a9c5bae2-7e18-4dc4-904b-b1b756fc9807', 'inum=a9c5bae2-7e18-4dc4-904b-b1b756fc9807,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'attributes', 'WRITE', ARRAY['https://jans.io/oauth/config/attributes.write','https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('e2532e04-f656-455e-83b6-10c1e2ab24bb', 'inum=e2532e04-f656-455e-83b6-10c1e2ab24bb,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'attributes', 'DELETE', ARRAY['https://jans.io/oauth/config/attributes.delete','https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('45e1e36f-6225-4701-93a4-33b5afac2ed8', 'inum=45e1e36f-6225-4701-93a4-33b5afac2ed8,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'cache', 'READ', ARRAY['https://jans.io/oauth/config/cache.readonly']),
+('766e21e3-ea1c-4421-8b1a-8c7cfeb20699', 'inum=766e21e3-ea1c-4421-8b1a-8c7cfeb20699,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'cache', 'WRITE', ARRAY['https://jans.io/oauth/config/cache.write']),
+('a315242a-2eac-42cf-8d67-63072f1465bf', 'inum=a315242a-2eac-42cf-8d67-63072f1465bf,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'persistence', 'READ', ARRAY['https://jans.io/oauth/jans-auth-server/config/properties.readonly']),
+('e9dea5be-d659-49cf-88aa-38e240e37aa6', 'inum=e9dea5be-d659-49cf-88aa-38e240e37aa6,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'smtp', 'READ', ARRAY['https://jans.io/oauth/config/smtp.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('67b8301b-7adc-4b7f-8ffe-dc6c12a57bae', 'inum=67b8301b-7adc-4b7f-8ffe-dc6c12a57bae,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'smtp', 'WRITE', ARRAY['https://jans.io/oauth/config/smtp.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('92f0f66b-5618-40c6-8c48-744bd03fbeae', 'inum=92f0f66b-5618-40c6-8c48-744bd03fbeae,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'scim', 'READ', ARRAY['https://jans.io/scim/config.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('bae361b3-6013-4812-94d2-b04e4d55a5a2', 'inum=bae361b3-6013-4812-94d2-b04e4d55a5a2,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'scim', 'WRITE', ARRAY['https://jans.io/scim/config.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('9846cf37-e701-4c52-881f-3d433233bf58', 'inum=9846cf37-e701-4c52-881f-3d433233bf58,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'fido', 'READ', ARRAY['https://jans.io/oauth/config/fido2.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('4a953049-ddf1-4d55-aa4f-760f08b584a0', 'inum=4a953049-ddf1-4d55-aa4f-760f08b584a0,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'fido', 'WRITE', ARRAY['https://jans.io/oauth/config/fido2.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('ce8c6212-a183-4b71-bc4b-3dfef88d1cd0', 'inum=ce8c6212-a183-4b71-bc4b-3dfef88d1cd0,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'saml', 'READ', ARRAY['https://jans.io/oauth/config/saml-config.readonly','https://jans.io/oauth/config/saml.readonly','https://jans.io/idp/saml.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('5e01fe2a-86f6-4f3b-ac84-ec8928bbe78f', 'inum=5e01fe2a-86f6-4f3b-ac84-ec8928bbe78f,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'saml', 'WRITE', ARRAY['https://jans.io/oauth/config/saml-config.write','https://jans.io/idp/saml.write','https://jans.io/oauth/config/saml.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('0dbbcf8f-6c5f-4d1b-90f6-985dd694d20a', 'inum=0dbbcf8f-6c5f-4d1b-90f6-985dd694d20a,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'saml', 'jans_asset-delete', ARRAY['https://jans.io/idp/saml.delete','https://jans.io/oauth/config/saml.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
+('9fa4b8c8-e980-440e-b3cd-4ac1f01f8338', 'inum=9fa4b8c8-e980-440e-b3cd-4ac1f01f8338,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'lock', 'READ', ARRAY['https://jans.io/oauth/lock-config.readonly','https://jans.io/oauth/lock/read-all','jans_stat','https://jans.io/oauth/lock/telemetry.readonly']),
+('4cb58914-f463-4015-beae-a36c38ec9f53', 'inum=4cb58914-f463-4015-beae-a36c38ec9f53,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'lock', 'WRITE', ARRAY['https://jans.io/oauth/lock-config.write','https://jans.io/oauth/lock/telemetry.write','https://jans.io/oauth/lock/log.write','https://jans.io/oauth/lock/health.write']);
+
 
 ```
 </details>
