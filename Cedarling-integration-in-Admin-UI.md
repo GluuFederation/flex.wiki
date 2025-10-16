@@ -257,6 +257,7 @@ INSERT INTO "adminUIResourceScopesMapping" (doc_id, inum, dn, "objectClass", res
 </details>
 
 <details>
+
 ```
 INSERT INTO "adminUIResourceScopesMapping" (doc_id, inum, dn, "objectClass", resource, "accessType", scopes) VALUES
 ('f9c23f63-184a-4777-a01c-ea928eb96054','f9c23f63-184a-4777-a01c-ea928eb96054','inum=f9c23f63-184a-4777-a01c-ea928eb96054,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans','adminUIResourceScopesMapping','dashboard','READ','["https://jans.io/oauth/config/stats.readonly","jans_stat","https://jans.io/oauth/config/data.readonly","https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"]'::jsonb),
