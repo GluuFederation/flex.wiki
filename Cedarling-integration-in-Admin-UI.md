@@ -182,20 +182,20 @@ permit(
 -- ==============================================
 CREATE TABLE IF NOT EXISTS "adminUIResourceScopesMapping" (
     doc_id VARCHAR(64),
-    objectClass VARCHAR(48),
+    "objectClass" VARCHAR(48),
     dn VARCHAR(256),
     resource VARCHAR(100) NOT NULL,
-    accessType VARCHAR(20) NOT NULL,
+    "accessType" VARCHAR(20) NOT NULL,
     scopes TEXT[] NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_adminui_resource_access_type
-ON "adminUIResourceScopesMapping" (resource, accessType);
+ON "adminUIResourceScopesMapping" (resource, "accessType");
 
 -- ==============================================
 -- Insert Records (UUIDs are static)
 -- ==============================================
-INSERT INTO "adminUIResourceScopesMapping" (doc_id, dn, objectClass, resource, accessType, scopes) VALUES
+INSERT INTO "adminUIResourceScopesMapping" (doc_id, dn, "objectClass", resource, "accessType", scopes) VALUES
 ('f9c23f63-184a-4777-a01c-ea928eb96054', 'inum=f9c23f63-184a-4777-a01c-ea928eb96054,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'dashboard', 'READ', ARRAY['https://jans.io/oauth/config/stats.readonly','jans_stat','https://jans.io/oauth/config/data.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
 ('491408e9-8870-45b0-88cc-86455830c3d7', 'inum=491408e9-8870-45b0-88cc-86455830c3d7,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'license', 'READ', ARRAY['https://jans.io/oauth/jans-auth-server/config/adminui/license.readonly','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
 ('4a273022-268a-4bd9-b173-7ca8e79fc906', 'inum=4a273022-268a-4bd9-b173-7ca8e79fc906,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans', 'adminUIResourceScopesMapping', 'license', 'WRITE', ARRAY['https://jans.io/oauth/jans-auth-server/config/adminui/license.write','https://jans.io/oauth/jans-auth-server/config/adminui/logging.write']),
