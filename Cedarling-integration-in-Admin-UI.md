@@ -183,6 +183,7 @@ permit(
 CREATE TABLE IF NOT EXISTS "adminUIResourceScopesMapping" (
     doc_id VARCHAR(64),
     "objectClass" VARCHAR(48),
+    "inum" VARCHAR(64),
     dn VARCHAR(256),
     resource VARCHAR(100) NOT NULL,
     "accessType" VARCHAR(20) NOT NULL,
