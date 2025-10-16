@@ -326,8 +326,11 @@ INSERT INTO "adminUIResourceScopesMapping" (doc_id, inum, dn, "objectClass", res
 ('0dbbcf8f-6c5f-4d1b-90f6-985dd694d20a','0dbbcf8f-6c5f-4d1b-90f6-985dd694d20a','inum=0dbbcf8f-6c5f-4d1b-90f6-985dd694d20a,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans','adminUIResourceScopesMapping','saml','DELETE','["https://jans.io/idp/saml.delete","https://jans.io/oauth/config/saml.write","https://jans.io/oauth/jans-auth-server/config/adminui/logging.write"]'::jsonb),
 ('9fa4b8c8-e980-440e-b3cd-4ac1f01f8338','9fa4b8c8-e980-440e-b3cd-4ac1f01f8338','inum=9fa4b8c8-e980-440e-b3cd-4ac1f01f8338,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans','adminUIResourceScopesMapping','lock','READ','["https://jans.io/oauth/lock-config.readonly","https://jans.io/oauth/lock/read-all","jans_stat","https://jans.io/oauth/lock/telemetry.readonly"]'::jsonb),
 ('4cb58914-f463-4015-beae-a36c38ec9f53','4cb58914-f463-4015-beae-a36c38ec9f53','inum=4cb58914-f463-4015-beae-a36c38ec9f53,ou=adminUIResourceScopesMapping,ou=admin-ui,o=jans','adminUIResourceScopesMapping','lock','WRITE','["https://jans.io/oauth/lock-config.write","https://jans.io/oauth/lock/telemetry.write","https://jans.io/oauth/lock/log.write","https://jans.io/oauth/lock/health.write"]'::jsonb);
+
 ```
 </details>
+
+
 <details>
 <summary>Policy Store</summary>
 https://raw.githubusercontent.com/duttarnab/cedarling_store/refs/heads/agama-lab-policy-designer/3cf98caf8e7fdb289c922ba9514118dcba716ce426ae.json
