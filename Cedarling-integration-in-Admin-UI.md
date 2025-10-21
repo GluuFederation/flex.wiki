@@ -2478,3 +2478,150 @@ public final class PolicyToScopeMapper {
 4. The Admin UI will parse the policy stores and update the role-to-scopes mapping in its configuration every time the policy store URL is updated.
 
 5. The embedded Cedarling in the Admin UI will use the configured policy store URL for GUI access control. The role-to-scopes mapping in the Admin UI configuration will be used to include only the mapped scopes in the token used for accessing Config API endpoints.
+
+
+
+<details>
+
+<summary>default entities</summary>
+
+```
+[
+   
+    {
+        "uid": { "type": "Features", "id": "Dashboard"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "SystemAndMonitoring" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "License"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "SystemAndMonitoring" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "MAU"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "SystemAndMonitoring" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "Security"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "SystemAndMonitoring" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "Webhooks"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "SystemAndMonitoring" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "Assests"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "SystemAndMonitoring" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "AuditLogs"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "SystemAndMonitoring" }]
+    },
+
+    {
+        "uid": { "type": "Features", "id": "Clients"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "AuthServerAndConfiguration" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "Scopes"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "AuthServerAndConfiguration" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "Keys"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "AuthServerAndConfiguration" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "AuthenticationServerConfiguration"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "AuthServerAndConfiguration" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "Logging"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "AuthServerAndConfiguration" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "SSA"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "AuthServerAndConfiguration" }]
+    },
+     {
+        "uid": { "type": "Features", "id": "Authentication"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "AuthServerAndConfiguration" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "ConfigApiConfiguration"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "AuthServerAndConfiguration" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "Sesison"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "AuthServerAndConfiguration" }]
+    },
+
+    {
+        "uid": { "type": "Features", "id": "Users"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "IdentityAndAccess" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "Scripts"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "IdentityAndAccess" }]
+    },
+        {
+        "uid": { "type": "Features", "id": "UserClaims"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "IdentityAndAccess" }]
+    },
+
+    {
+        "uid": { "type": "Features", "id": "Cache"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "Service" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "Persistance"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "Service" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "SMTP"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "Service" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "SCIM"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "Service" }]
+    },
+    {
+        "uid": { "type": "Features", "id": "FIDO"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "Service" }]
+    },
+        {
+        "uid": { "type": "Features", "id": "SAML"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "Service" }]
+    },
+        {
+        "uid": { "type": "Features", "id": "Lock"},
+        "attrs": {},
+        "parents": [{ "type": "ParentResource", "id": "Service" }]
+    }
+]
+
+```
+</details>
