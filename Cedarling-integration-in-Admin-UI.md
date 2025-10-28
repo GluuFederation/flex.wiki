@@ -187,7 +187,7 @@ CREATE TABLE IF NOT EXISTS "adminUIResourceScopesMapping" (
     dn VARCHAR(256),
     resource VARCHAR(100) NOT NULL,
     "accessType" VARCHAR(20) NOT NULL,
-    scopes TEXT[] NOT NULL
+    scopes JSONB NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_adminui_resource_access_type
