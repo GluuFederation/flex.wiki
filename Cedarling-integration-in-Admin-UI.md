@@ -61,9 +61,9 @@ We will maintain following resource:scopes mapping in `adminui_resource_scopes_m
 | SAML | DELETE | https://jans.io/idp/saml.delete,<br>https://jans.io/oauth/config/saml.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
 | Lock | READ | https://jans.io/oauth/lock-config.readonly,<br>https://jans.io/oauth/lock/read-all,<br>jans_stat,<br>https://jans.io/oauth/lock/telemetry.readonly |
 | Lock | WRITE | https://jans.io/oauth/lock-config.write,<br>https://jans.io/oauth/lock/telemetry.write,<br>https://jans.io/oauth/lock/log.write,<br>https://jans.io/oauth/lock/health.write |
-|Security|READ|https://jans.io/oauth/jans-auth-server/config/adminui/user/role.readonly, |
-|Security|WRITE||
-|Security|DELETE||
+|Security|READ|https://jans.io/oauth/jans-auth-server/config/adminui/user/role.readonly, https://jans.io/oauth/jans-auth-server/config/adminui/user/permission.readonly, https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.readonly, https://jans.io/oauth/jans-auth-server/config/adminui/security.readonly, https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+|Security|WRITE|https://jans.io/oauth/jans-auth-server/config/adminui/user/role.write, https://jans.io/oauth/jans-auth-server/config/adminui/user/permission.write, https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.write, https://jans.io/oauth/jans-auth-server/config/adminui/security.write, https://jans.io/oauth/jans-auth-server/config/adminui/logging.write|
+|Security|DELETE|https://jans.io/oauth/jans-auth-server/config/adminui/user/role.delete, https://jans.io/oauth/jans-auth-server/config/adminui/user/permission.delete, https://jans.io/oauth/jans-auth-server/config/adminui/user/rolePermissionMapping.delete, https://jans.io/oauth/jans-auth-server/config/adminui/logging.write|
 </details>
 
 
