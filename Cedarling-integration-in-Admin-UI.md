@@ -4,61 +4,66 @@ We will maintain following resource:scopes mapping in `adminui_resource_scopes_m
 <details>
 <summary>TABLE: adminui_resource_scopes_mapping</summary>
 
+
+
 | Resource | Access Type | Scopes |
 |-----------|--------------|--------|
-| dashboard | READ | https://jans.io/oauth/config/stats.readonly,<br>jans_stat,<br>https://jans.io/oauth/config/data.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| license | READ | https://jans.io/oauth/jans-auth-server/config/adminui/license.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| license | WRITE | https://jans.io/oauth/jans-auth-server/config/adminui/license.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| mau | READ | https://jans.io/oauth/config/stats.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| settings | READ | https://jans.io/oauth/config/scripts.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/properties.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| settings | WRITE | https://jans.io/oauth/jans-auth-server/config/adminui/properties.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| webhooks | READ | https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| webhooks | WRITE | https://jans.io/oauth/jans-auth-server/config/adminui/webhook.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| webhooks | DELETE | https://jans.io/oauth/jans-auth-server/config/adminui/webhook.delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| assets | READ | https://jans.io/oauth/config/jans_asset-read,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| assets | WRITE | https://jans.io/oauth/config/jans_asset-write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| assets | DELETE | https://jans.io/oauth/config/jans_asset-delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| auditLogs | READ | https://jans.io/oauth/config/logging.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| clients | READ | https://jans.io/oauth/config/openid/clients.readonly,<br>https://jans.io/oauth/config/scopes.readonly,<br>https://jans.io/oauth/config/scripts.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| clients | WRITE | https://jans.io/oauth/config/openid/clients.write,<br>https://jans.io/oauth/config/scopes.readonly,<br>https://jans.io/oauth/config/scripts.readonly,<br>https://jans.io/oauth/jans-auth-server/config/properties.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| clients | DELETE | https://jans.io/oauth/config/openid/clients.delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| scopes | READ | https://jans.io/oauth/config/scopes.readonly,<br>https://jans.io/oauth/config/attributes.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| scopes | WRITE | https://jans.io/oauth/config/scopes.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| scopes | DELETE | https://jans.io/oauth/config/scopes.delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| keys | READ | https://jans.io/oauth/config/jwks.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| authenticationServerConfiguration | READ | https://jans.io/oauth/jans-auth-server/config/properties.readonly,<br>https://jans.io/oauth/config/acrs.readonly,<br>https://jans.io/oauth/config/scripts.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| authenticationServerConfiguration | WRITE | https://jans.io/oauth/jans-auth-server/config/properties.write,<br>https://jans.io/oauth/config/acrs.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| logging | READ | https://jans.io/oauth/config/logging.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| logging | WRITE | https://jans.io/oauth/config/logging.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| authentication | READ | https://jans.io/oauth/config/database/ldap.readonly,<br>https://jans.io/oauth/config/scripts.readonly,<br>https://jans.io/oauth/config/acrs.readonly,<br>https://jans.io/oauth/jans-auth-server/config/properties.readonly,<br>https://jans.io/oauth/config/agama.readonly,<br>https://jans.io/oauth/config/agama-repo.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| authentication | WRITE | https://jans.io/oauth/config/database/ldap.write,<br>https://jans.io/oauth/jans-auth-server/config/properties.write,<br>https://jans.io/oauth/config/agama.write,<br>https://jans.io/oauth/config/agama-repo.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| configApiConfiguration | READ | https://jans.io/oauth/config/properties.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| configApiConfiguration | WRITE | https://jans.io/oauth/config/properties.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| session | READ | https://jans.io/oauth/jans-auth-server/session.readonly,<br>revoke_session,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| session | DELETE | https://jans.io/oauth/jans-auth-server/session.delete,<br>revoke_session,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| users | READ | https://jans.io/oauth/config/user.readonly,<br>https://jans.io/oauth/config/attributes.readonly,<br>https://jans.io/oauth/jans-auth-server/config/properties.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| users | WRITE | https://jans.io/oauth/config/user.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| users | DELETE | https://jans.io/oauth/config/user.delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| scripts | READ | https://jans.io/oauth/config/scripts.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| scripts | WRITE | https://jans.io/oauth/config/scripts.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| scripts | DELETE | https://jans.io/oauth/config/scripts.delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| attributes | READ | https://jans.io/oauth/config/attributes.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| attributes | WRITE | https://jans.io/oauth/config/attributes.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| attributes | DELETE | https://jans.io/oauth/config/attributes.delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| cache | READ | https://jans.io/oauth/config/cache.readonly |
-| cache | WRITE | https://jans.io/oauth/config/cache.write |
-| persistence | READ | https://jans.io/oauth/jans-auth-server/config/properties.readonly |
-| smtp | READ | https://jans.io/oauth/config/smtp.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| smtp | WRITE | https://jans.io/oauth/config/smtp.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| scim | READ | https://jans.io/scim/config.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| scim | WRITE | https://jans.io/scim/config.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| fido | READ | https://jans.io/oauth/config/fido2.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| fido | WRITE | https://jans.io/oauth/config/fido2.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| saml | READ | https://jans.io/oauth/config/saml-config.readonly,<br>https://jans.io/oauth/config/saml.readonly,<br>https://jans.io/idp/saml.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| saml | WRITE | https://jans.io/oauth/config/saml-config.write,<br>https://jans.io/idp/saml.write,<br>https://jans.io/oauth/config/saml.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| saml | DELETE | https://jans.io/idp/saml.delete,<br>https://jans.io/oauth/config/saml.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
-| lock | READ | https://jans.io/oauth/lock-config.readonly,<br>https://jans.io/oauth/lock/read-all,<br>jans_stat,<br>https://jans.io/oauth/lock/telemetry.readonly |
-| lock | WRITE | https://jans.io/oauth/lock-config.write,<br>https://jans.io/oauth/lock/telemetry.write,<br>https://jans.io/oauth/lock/log.write,<br>https://jans.io/oauth/lock/health.write |
+| Dashboard | READ | https://jans.io/oauth/config/stats.readonly,<br>jans_stat,<br>https://jans.io/oauth/config/data.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| License | READ | https://jans.io/oauth/jans-auth-server/config/adminui/license.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| License | WRITE | https://jans.io/oauth/jans-auth-server/config/adminui/license.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| MAU | READ | https://jans.io/oauth/config/stats.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Settings | READ | https://jans.io/oauth/config/scripts.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/properties.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Settings | WRITE | https://jans.io/oauth/jans-auth-server/config/adminui/properties.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Webhooks | READ | https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Webhooks | WRITE | https://jans.io/oauth/jans-auth-server/config/adminui/webhook.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Webhooks | DELETE | https://jans.io/oauth/jans-auth-server/config/adminui/webhook.delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Assests | READ | https://jans.io/oauth/config/jans_asset-read,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Assests | WRITE | https://jans.io/oauth/config/jans_asset-write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Assests | DELETE | https://jans.io/oauth/config/jans_asset-delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| AuditLogs | READ | https://jans.io/oauth/config/logging.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Clients | READ | https://jans.io/oauth/config/openid/clients.readonly,<br>https://jans.io/oauth/config/scopes.readonly,<br>https://jans.io/oauth/config/scripts.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Clients | WRITE | https://jans.io/oauth/config/openid/clients.write,<br>https://jans.io/oauth/config/scopes.readonly,<br>https://jans.io/oauth/config/scripts.readonly,<br>https://jans.io/oauth/jans-auth-server/config/properties.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Clients | DELETE | https://jans.io/oauth/config/openid/clients.delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Scopes | READ | https://jans.io/oauth/config/scopes.readonly,<br>https://jans.io/oauth/config/attributes.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Scopes | WRITE | https://jans.io/oauth/config/scopes.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Scopes | DELETE | https://jans.io/oauth/config/scopes.delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Keys | READ | https://jans.io/oauth/config/jwks.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| AuthenticationServerConfiguration | READ | https://jans.io/oauth/jans-auth-server/config/properties.readonly,<br>https://jans.io/oauth/config/acrs.readonly,<br>https://jans.io/oauth/config/scripts.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| AuthenticationServerConfiguration | WRITE | https://jans.io/oauth/jans-auth-server/config/properties.write,<br>https://jans.io/oauth/config/acrs.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Logging | READ | https://jans.io/oauth/config/logging.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Logging | WRITE | https://jans.io/oauth/config/logging.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Authentication | READ | https://jans.io/oauth/config/database/ldap.readonly,<br>https://jans.io/oauth/config/scripts.readonly,<br>https://jans.io/oauth/config/acrs.readonly,<br>https://jans.io/oauth/jans-auth-server/config/properties.readonly,<br>https://jans.io/oauth/config/agama.readonly,<br>https://jans.io/oauth/config/agama-repo.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Authentication | WRITE | https://jans.io/oauth/config/database/ldap.write,<br>https://jans.io/oauth/jans-auth-server/config/properties.write,<br>https://jans.io/oauth/config/agama.write,<br>https://jans.io/oauth/config/agama-repo.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| ConfigApiConfiguration | READ | https://jans.io/oauth/config/properties.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| ConfigApiConfiguration | WRITE | https://jans.io/oauth/config/properties.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Sesison | READ | https://jans.io/oauth/jans-auth-server/session.readonly,<br>revoke_session,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Sesison | DELETE | https://jans.io/oauth/jans-auth-server/session.delete,<br>revoke_session,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Users | READ | https://jans.io/oauth/config/user.readonly,<br>https://jans.io/oauth/config/attributes.readonly,<br>https://jans.io/oauth/jans-auth-server/config/properties.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Users | WRITE | https://jans.io/oauth/config/user.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Users | DELETE | https://jans.io/oauth/config/user.delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Scripts | READ | https://jans.io/oauth/config/scripts.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Scripts | WRITE | https://jans.io/oauth/config/scripts.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Scripts | DELETE | https://jans.io/oauth/config/scripts.delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Attributes | READ | https://jans.io/oauth/config/attributes.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Attributes | WRITE | https://jans.io/oauth/config/attributes.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Attributes | DELETE | https://jans.io/oauth/config/attributes.delete,<br>https://jans.io/oauth/jans-auth-server/config/adminui/webhook.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Cache | READ | https://jans.io/oauth/config/cache.readonly |
+| Cache | WRITE | https://jans.io/oauth/config/cache.write |
+| Persistance | READ | https://jans.io/oauth/jans-auth-server/config/properties.readonly |
+| SMTP | READ | https://jans.io/oauth/config/smtp.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| SMTP | WRITE | https://jans.io/oauth/config/smtp.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| SCIM | READ | https://jans.io/scim/config.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| SCIM | WRITE | https://jans.io/scim/config.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| FIDO | READ | https://jans.io/oauth/config/fido2.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| FIDO | WRITE | https://jans.io/oauth/config/fido2.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| SAML | READ | https://jans.io/oauth/config/saml-config.readonly,<br>https://jans.io/oauth/config/saml.readonly,<br>https://jans.io/idp/saml.readonly,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| SAML | WRITE | https://jans.io/oauth/config/saml-config.write,<br>https://jans.io/idp/saml.write,<br>https://jans.io/oauth/config/saml.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| SAML | DELETE | https://jans.io/idp/saml.delete,<br>https://jans.io/oauth/config/saml.write,<br>https://jans.io/oauth/jans-auth-server/config/adminui/logging.write |
+| Lock | READ | https://jans.io/oauth/lock-config.readonly,<br>https://jans.io/oauth/lock/read-all,<br>jans_stat,<br>https://jans.io/oauth/lock/telemetry.readonly |
+| Lock | WRITE | https://jans.io/oauth/lock-config.write,<br>https://jans.io/oauth/lock/telemetry.write,<br>https://jans.io/oauth/lock/log.write,<br>https://jans.io/oauth/lock/health.write |
+|Security|READ|https://jans.io/oauth/jans-auth-server/config/adminui/user/role.readonly, |
+|Security|WRITE||
+|Security|DELETE||
 </details>
 
 
