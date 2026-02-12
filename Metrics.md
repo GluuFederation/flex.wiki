@@ -9,3 +9,12 @@
 |New Registered Users|/analytics/adoption|1|
 |Total Registered Users|/analytics/adoption|1|
 |Passkey Enrollment Rate|/analytics/adoption|0.50|
+|------|----------|--------|
+|Time to Authentication|||
+|Authentication Avg Duration| /analytics/performance| 172.0 msec|
+|Registration Avg Duration| /analytics/performance| 261.0 msec|
+|Registration Max Duration| /analytics/performance| 472.0 msec|
+|Authentication Min Duration| /analytics/performance| 172.0 msec|
+|Registration Min Duration| /analytics/performance| 51.0 msec|
+|Authentication Max Duration| /analytics/performance| 172.0 msec|
+
