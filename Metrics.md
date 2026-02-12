@@ -1,5 +1,4 @@
 
-Passkey Authentication Success Rate --- ()
 
 |Fields| Endpoint | Example|
 |------|----------|--------|
