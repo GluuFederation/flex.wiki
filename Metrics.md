@@ -19,3 +19,21 @@
 |Registration Min Duration| /analytics/performance| 51.0 msec|
 |Authentication Max Duration| /analytics/performance| 172.0 msec|
 
+Aggregation
+
+|Fields| Endpoint | Example|
+|------|----------|--------|
+|startTime
+|endTime
+|uniqueUsers
+|deviceTypes - platform, cross-platform
+|registrationAttempts
+|registrationFailures
+|registrationSuccesses
+|authenticationAttempts
+|authenticationFailures
+|authenticationSuccesses
+|registrationAvgDuration
+|registrationSuccessRate
+|authenticationAvgDuration
+|authenticationSuccessRate
