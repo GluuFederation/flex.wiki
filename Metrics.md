@@ -23,17 +23,17 @@ Aggregation
 
 |Fields| Endpoint | Example|
 |------|----------|--------|
-|startTime
-|endTime
-|uniqueUsers
-|deviceTypes - platform, cross-platform
-|registrationAttempts
-|registrationFailures
-|registrationSuccesses
-|authenticationAttempts
-|authenticationFailures
-|authenticationSuccesses
-|registrationAvgDuration
-|registrationSuccessRate
-|authenticationAvgDuration
-|authenticationSuccessRate
+|startTime|||
+|endTime|||
+|uniqueUsers|||
+|deviceTypes - platform, cross-platform|||
+|registrationAttempts|||
+|registrationFailures|||
+|registrationSuccesses|||
+|authenticationAttempts|||
+|authenticationFailures|||
+|authenticationSuccesses|||
+|registrationAvgDuration|||
+|registrationSuccessRate|||
+|authenticationAvgDuration|||
+|authenticationSuccessRate|||
