@@ -45,3 +45,7 @@ Aggregation
 
 <img width="626" height="472" alt="image" src="https://github.com/user-attachments/assets/9b02618b-da47-4ed1-8e9c-dd551ef89f09" />
 
+<img width="703" height="530" alt="image" src="https://github.com/user-attachments/assets/74aab6ba-1f35-47d0-bb40-787e43eb59d3" />
+
+<img width="703" height="530" alt="image" src="https://github.com/user-attachments/assets/f30b4e8c-3c4d-40b6-a249-b03c8e294ec9" />
+
