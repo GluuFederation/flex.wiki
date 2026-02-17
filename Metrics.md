@@ -37,3 +37,7 @@ Aggregation
 |registrationSuccessRate|||
 |authenticationAvgDuration|||
 |authenticationSuccessRate|||
+
+
+<img width="626" height="472" alt="image" src="https://github.com/user-attachments/assets/32626dbf-25e5-46b3-a97b-d104f8f87a0c" />
+
