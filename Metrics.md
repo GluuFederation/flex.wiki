@@ -3,8 +3,8 @@
 |Fields| Endpoint | Example|
 |------|----------|--------|
 |Passkey Authentication Success Rate|`/analytics/errors`|0.75|
-|Passkey Authentication Error Rate|`/analytics/errors`|0.25|
-|Passkey Authentication Drop-off Rate|/metrics/aggregations/{type}/summary|To Be Added|
+|Passkey Authentication Error Rate|`/analytics/errors`|0.15|
+|Passkey Authentication Drop-off Rate|/metrics/aggregations/{type}/summary|0.10|
 |------|----------|--------|
 |Passkey Enrollment Rate|||
 |New Registered Users|/analytics/adoption|1|
