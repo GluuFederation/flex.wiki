@@ -9,7 +9,7 @@
 |Passkey Enrollment Rate|||
 |New Registered Users|/analytics/adoption|1|
 |Total Registered Users|/analytics/adoption|1|
-|Passkey Enrollment Rate|/analytics/adoption|0.50|
+|Passkey Admoption Rate|/analytics/adoption|0.50|
 |------|----------|--------|
 |Time to Authentication|||
 |Authentication Avg Duration| /analytics/performance| 172.0 msec|
