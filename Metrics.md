@@ -5,6 +5,7 @@
 |Graph Name|Endpoint|Field|
 |-------|--------|-----|
 |Passkey Authentication|/metrics/analytics/errors| successRate, failureRate, dropOffRate|
+|Passkey Adoption Rate|/analytics/adoption| newUsers, totalUniqueUsers, adoptionRate|
 ## Hourly
 ![Passkey Metrics Dashboard Aggregation Tab Hourly (1)](https://github.com/user-attachments/assets/ad596490-181b-4d42-bc91-cc226ba23877)
 
