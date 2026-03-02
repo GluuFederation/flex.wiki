@@ -9,6 +9,19 @@
 |Onboarding Time Graph|/analytics/performance|registrationAvgDuration, registrationMaxDuration, registrationMinDuration, authenticationMinDuration, authenticationAvgDuration, authenticationMaxDuration|
 ## Hourly
 ![Passkey Metrics Dashboard Aggregation Tab Hourly (1)](https://github.com/user-attachments/assets/ad596490-181b-4d42-bc91-cc226ba23877)
+|Graph Name|Endpoint|Field|
+|-------|--------|-----|
+|Hourly Registration and Authentication Activity|/metrics/aggregations/Hourly| registrationAttempts, registrationSuccesses, authenticationAttempts, authenticationSuccesses|
+|Daily Registration and Authentication Activity|/metrics/aggregations/Daily| registrationAttempts, registrationSuccesses, authenticationAttempts, authenticationSuccesses|
+|Weekly Registration and Authentication Activity|/metrics/aggregations/Weekly| registrationAttempts, registrationSuccesses, authenticationAttempts, authenticationSuccesses|
+|Monthly Registration and Authentication Activity|/metrics/aggregations/Monthly| registrationAttempts, registrationSuccesses, authenticationAttempts, authenticationSuccesses|
+
+|Graph Name|Endpoint|Field|
+|-------|--------|-----|
+|Hourly Registration and Authentication Duration|/metrics/aggregations/Hourly|registrationAvgDuration, authenticationAvgDuration|
+|Daily Registration and Authentication Duration|/metrics/aggregations/Daily|registrationAvgDuration, authenticationAvgDuration|
+|Weekly Registration and Authentication Duration|/metrics/aggregations/Weekly|registrationAvgDuration, authenticationAvgDuration|
+|Monthly Registration and Authentication Duration|/metrics/aggregations/Monthly|registrationAvgDuration, authenticationAvgDuration|
 
 ## Daily Aggregation
 ![Passkey Metrics Dashboard Aggregation Tab Daily](https://github.com/user-attachments/assets/bc9d9207-001f-4867-8574-7d51a0f1c078)
