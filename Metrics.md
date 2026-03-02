@@ -1,9 +1,17 @@
+## General
 
 ![Passkey Metrics Dashboard General Tab](https://github.com/user-attachments/assets/da833165-ee9c-46bf-a5cc-e3aad29cbe86)
+## Hourly
+![Passkey Metrics Dashboard Aggregation Tab Hourly (1)](https://github.com/user-attachments/assets/ad596490-181b-4d42-bc91-cc226ba23877)
 
+## Daily Aggregation
 ![Passkey Metrics Dashboard Aggregation Tab Daily](https://github.com/user-attachments/assets/bc9d9207-001f-4867-8574-7d51a0f1c078)
-![Passkey Metrics Dashboard Aggregation Tab Hourly](https://github.com/user-attachments/assets/3dca2402-2329-49f4-9923-67be256ac337)
 
+## Weekly Aggregation
+![Passkey Metrics Dashboard Aggregation Tab Weekly](https://github.com/user-attachments/assets/05a62189-a3fb-4449-80f1-0be24e61c8a3)
+
+## Monthly Aggregation
+![Passkey Metrics Dashboard Aggregation Tab Monthly](https://github.com/user-attachments/assets/2daf7ff2-76b9-43c8-93e5-d5211494ca22)
 
 
 
