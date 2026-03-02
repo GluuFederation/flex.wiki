@@ -1,6 +1,10 @@
 ## General
 
 ![Passkey Metrics Dashboard General Tab](https://github.com/user-attachments/assets/da833165-ee9c-46bf-a5cc-e3aad29cbe86)
+
+|Graph Name|Endpoint|Field|
+|-------|--------|-----|
+|Passkey Authentication|/metrics/analytics/errors| successRate, failureRate, dropOffRate|
 ## Hourly
 ![Passkey Metrics Dashboard Aggregation Tab Hourly (1)](https://github.com/user-attachments/assets/ad596490-181b-4d42-bc91-cc226ba23877)
 
