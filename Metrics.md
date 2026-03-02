@@ -1,4 +1,11 @@
 
+![Passkey Metrics Dashboard General Tab](https://github.com/user-attachments/assets/da833165-ee9c-46bf-a5cc-e3aad29cbe86)
+
+![Passkey Metrics Dashboard Aggregation Tab Daily](https://github.com/user-attachments/assets/bc9d9207-001f-4867-8574-7d51a0f1c078)
+![Passkey Metrics Dashboard Aggregation Tab Hourly](https://github.com/user-attachments/assets/3dca2402-2329-49f4-9923-67be256ac337)
+
+
+
 
 |Fields| Endpoint | Example|
 |------|----------|--------|
