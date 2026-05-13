@@ -1,8 +1,8 @@
 
-<img width="243" height="150" alt="gluu_rag_architecture" src="https://github.com/user-attachments/assets/ec247de1-1411-413d-827c-0a0bd6a382f2" />
+<img width="915" height="778" alt="gluu_rag_architecture" src="https://github.com/user-attachments/assets/ec247de1-1411-413d-827c-0a0bd6a382f2" />
 
 
-<img width="159" height="150" alt="gluu_assistant_architecture" src="https://github.com/user-attachments/assets/c4f33f8e-4380-4b21-b548-2d143190d0fa" />
+<img width="645" height="725" alt="gluu_assistant_architecture" src="https://github.com/user-attachments/assets/c4f33f8e-4380-4b21-b548-2d143190d0fa" />
 
 
 ## Phase 1 — Ingestion (runs once to build the knowledge base)
