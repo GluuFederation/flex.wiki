@@ -2,6 +2,7 @@
 
 Line chart of authenticationFailures per hour vs rolling 7-day baseline. Spikes signal brute-force or credential stuffing campaigns.
 
+**Rolling 7-day baseline**: The typical number of authentication failures for that same hour, calculated using data from the preceding 7 days.
 
 |API|Fields|
 |---|------|
