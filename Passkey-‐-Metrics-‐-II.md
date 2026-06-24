@@ -134,7 +134,7 @@ User × hour heatmap of authentication attempts. Cells far above a user's normal
 
 <img width="725" height="293" alt="image" src="https://github.com/user-attachments/assets/8acc320b-dab4-4da2-ae87-352c8224f9cc" />
 
-6. Authenticator / Device Shift
+## 6. Authenticator / Device Shift (Appears not very important)
 
 Stacked area of platform vs cross-platform authenticator usage over time. A sudden shift — especially paired with failure spikes — can indicate device-swap abuse or stolen security keys.
 
