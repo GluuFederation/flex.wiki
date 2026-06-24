@@ -102,5 +102,14 @@ A chart of top IPs by failure count can reveal:
 2. Many IPs with similar failure counts → possible distributed password-spraying or credential-stuffing attack.
 3. Sudden increase in total failures compared to the baseline → suspicious authentication activity worth investigating.
 
+## 3. Drop-off vs completion rate
+
+Stacked area chart showing the proportion of authentication attempts that result in success, failure, or drop-off over time. An elevated drop-off rate—where authentication is initiated but never completed—may indicate automated bots probing endpoints, testing usernames, or validating workflows without attempting a full login.
+
+|API|Fields|
+|---|------|
+|GET /jans-fido2/restv1/metrics/aggregations/{aggregationType}|authenticationSuccessRate, authenticationDropOffRate, startTime / period|
+
+<img width="725" height="293" alt="image" src="https://github.com/user-attachments/assets/96b58bd3-eadc-4f99-a08d-cf74954eb826" />
 
 
