@@ -123,3 +123,24 @@ Donut / stacked bar showing share of INVALID_CREDENTIAL vs USER_CANCELLED vs TIM
 
 <img width="725" height="293" alt="image" src="https://github.com/user-attachments/assets/44b2730e-247c-4ddb-8a39-57ae0fd267b0" />
 
+## 5. Per-User Velocity Heatmap
+
+User × hour heatmap of authentication attempts. Cells far above a user's normal rate flag account-targeting attacks or compromised sessions.
+
+|API|Fields|
+|---|------|
+|GET /metrics/entries/user/{userId}|userId, timestamp, operationType, status|
+
+
+<img width="725" height="293" alt="image" src="https://github.com/user-attachments/assets/8acc320b-dab4-4da2-ae87-352c8224f9cc" />
+
+6. Authenticator / Device Shift
+
+Stacked area of platform vs cross-platform authenticator usage over time. A sudden shift — especially paired with failure spikes — can indicate device-swap abuse or stolen security keys.
+
+|API|Fields|
+|---|------|
+|GET /metrics/analytics/devices|authenticatorTypes, deviceTypes, browsers|
+
+<img width="725" height="293" alt="image" src="https://github.com/user-attachments/assets/25af3f4e-fbec-4598-b0f8-3ec1bf0ecca5" />
+
