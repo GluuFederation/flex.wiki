@@ -28,6 +28,10 @@ If today's value is 65 failures during the same hour, the line chart would show 
 
 Bar chart of the top IP addresses ranked by authentication failure count within a sliding time window. A sharp concentration of failures from a single IP may indicate a bot-driven brute-force attack, while elevated failures distributed across many IPs may suggest a password-spraying or credential-stuffing campaign.
 
+|API|Fields|
+|---|------|
+|GET /metrics/entries <br> GET /metrics/entries/operation/AUTHENTICATION|ipAddress , status = FAILURE, timestamp|
+
 <img width="741" height="299" alt="image" src="https://github.com/user-attachments/assets/74b953c2-5d69-42fb-a290-d796c2fdd477" />
 
 **Password Spraying**
