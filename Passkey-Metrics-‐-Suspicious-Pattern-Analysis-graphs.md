@@ -8,7 +8,7 @@ Line chart showing hourly authenticationFailures against a **rolling 7-day basel
 
 <img width="741" height="299" alt="image" src="https://github.com/user-attachments/assets/607ec3af-6155-4ef8-826e-afddfe44e71d" />
 
-**Rolling 7-day baseline**: The typical number of authentication failures for that same hour, calculated using data from the preceding 7 days. For example, if you are looking at 10:00–11:00 AM today, the baseline could be:
+**What is Rolling 7-day baseline?**: The typical number of authentication failures for that same hour, calculated using data from the preceding 7 days. For example, if you are looking at 10:00–11:00 AM today, the baseline could be:
 
 |Day | Authentication Failures (10–11 AM)|
 |-- | --|
