@@ -34,7 +34,7 @@ Bar chart of the top IP addresses ranked by authentication failure count within 
 
 <img width="741" height="299" alt="image" src="https://github.com/user-attachments/assets/74b953c2-5d69-42fb-a290-d796c2fdd477" />
 
-**Password Spraying**
+**What is Password Spraying?**
 
 Instead of trying many passwords against one account (which would quickly trigger account lockouts), an attacker tries a small number of common passwords across many accounts.
 
@@ -54,7 +54,7 @@ Instead of trying many passwords against one account (which would quickly trigge
 |charlie@example.com | Spring2026!|
 |david@example.com | Spring2026!|
 
-**Credential Stuffing**
+**What is Credential Stuffing?**
 
 An attacker uses real username/password pairs stolen from previous data breaches and tries them on another service.
 
