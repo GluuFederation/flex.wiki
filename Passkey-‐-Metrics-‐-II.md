@@ -112,4 +112,14 @@ Stacked area chart showing the proportion of authentication attempts that result
 
 <img width="725" height="293" alt="image" src="https://github.com/user-attachments/assets/96b58bd3-eadc-4f99-a08d-cf74954eb826" />
 
+## 4. Error Category Breakdown
+
+Donut / stacked bar showing share of INVALID_CREDENTIAL vs USER_CANCELLED vs TIMEOUT over time. Shift from USER_CANCELLED toward INVALID_CREDENTIAL signals credential attack.
+
+|API|Fields|
+|---|------|
+|GET GET /metrics/analytics/errors| errorCategories, errorCounts, topErrors|
+
+
+<img width="725" height="293" alt="image" src="https://github.com/user-attachments/assets/44b2730e-247c-4ddb-8a39-57ae0fd267b0" />
 
