@@ -30,3 +30,73 @@ Bar chart of the top IP addresses ranked by authentication failure count within 
 
 <img width="741" height="299" alt="image" src="https://github.com/user-attachments/assets/74b953c2-5d69-42fb-a290-d796c2fdd477" />
 
+**Password Spraying**
+
+Instead of trying many passwords against one account (which would quickly trigger account lockouts), an attacker tries a small number of common passwords across many accounts.
+
+
+|Username | Password Tried|
+|-- | --|
+|alice@example.com | Welcome123|
+|bob@example.com | Welcome123|
+|charlie@example.com | Welcome123|
+|david@example.com | Welcome123|
+
+
+|Username | Password Tried|
+|-- | --|
+|alice@example.com | Spring2026!|
+|bob@example.com | Spring2026!|
+|charlie@example.com | Spring2026!|
+|david@example.com | Spring2026!|
+
+**Credential Stuffing**
+
+An attacker uses real username/password pairs stolen from previous data breaches and tries them on another service.
+
+|Username | Password|
+|-- | --|
+|alice@example.com | MyOldPassword1|
+|bob@example.com | Secret123!|
+|charlie@example.com | Password2024!|
+
+The attacker obtained these credentials from a breached website and is betting that users reused the same password elsewhere.
+
+**How They Look in Logs**
+
+- Brute Force: One IP attacking one account:
+
+```
+192.0.2.10 -> admin -> FAIL
+192.0.2.10 -> admin -> FAIL
+192.0.2.10 -> admin -> FAIL
+```
+
+- Password Spraying: One password against many users:
+
+```
+192.0.2.10 -> alice -> FAIL
+192.0.2.10 -> bob -> FAIL
+192.0.2.10 -> charlie -> FAIL
+192.0.2.10 -> david -> FAIL
+```
+
+- Credential Stuffing: Many username/password combinations:
+
+```
+192.0.2.10 -> alice -> FAIL
+198.51.100.12 -> bob -> SUCCESS
+203.0.113.7 -> charlie -> FAIL
+198.51.100.15 -> david -> SUCCESS
+```
+
+**Why Your IP Failure Chart Helps**
+
+A chart of top IPs by failure count can reveal:
+
+1. One IP dominating failures → likely brute-force bot.
+2. Many IPs with similar failure counts → possible distributed password-spraying or credential-stuffing attack.
+3. Sudden increase in total failures compared to the baseline → suspicious authentication activity worth investigating.
+
+
+
