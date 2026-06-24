@@ -1,6 +1,6 @@
 ## 1. Auth Failure Spike Timeline
 
-Line chart showing hourly authenticationFailures against a rolling 7-day baseline. Significant spikes may indicate brute-force attacks or credential-stuffing campaigns.
+Line chart showing hourly authenticationFailures against a **rolling 7-day baseline**. Significant spikes may indicate brute-force attacks or credential-stuffing campaigns.
 
 |API|Fields|
 |---|------|
