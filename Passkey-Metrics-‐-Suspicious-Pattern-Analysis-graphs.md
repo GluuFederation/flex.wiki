@@ -144,7 +144,7 @@ Stacked area of platform vs cross-platform authenticator usage over time. A sudd
 
 <img width="725" height="293" alt="image" src="https://github.com/user-attachments/assets/25af3f4e-fbec-4598-b0f8-3ec1bf0ecca5" />
 
-## Thinking on following
+## Thinking on similar Dashboard in Admin UI
 
 <img width="785" height="643" alt="image" src="https://github.com/user-attachments/assets/a34942c1-fa27-415e-b266-08feef390723" />
 
