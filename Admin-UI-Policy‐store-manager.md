@@ -13,7 +13,7 @@ This page lists all policy stores that have been uploaded to Admin UI.
 
 <img width="820" height="498" alt="image" src="https://github.com/user-attachments/assets/56370c73-c755-4df8-bd1a-20a12dfac598" />
 
-## Edit a existing
+## Edit a existing policy-store archive
 
 Users can edit any previously uploaded policy store archive by adding, modifying, or deleting policy files within the archive. After making the desired changes, they can download the updated policy store as a .cjar archive. The downloaded policy store can then be uploaded back to Admin UI to apply the updated access control policies. 
 
