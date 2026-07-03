@@ -4,6 +4,18 @@ We already have a feature to upload a new policy store to customize access contr
 
 <img width="820" height="425" alt="image" src="https://github.com/user-attachments/assets/26d42c94-dee5-4b20-87b3-75848e23829d" />
 
+******Endpoint Used:******
+
+POST /api/v1/admin-ui/security/policyStore
+
+```
+Request body
+
+{
+  "description": "policy-store description",
+  ""
+}
+```
 
 ## Policy Store History Page
 
