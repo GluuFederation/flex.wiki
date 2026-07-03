@@ -75,21 +75,12 @@ Returns a single policy store by its ID (`inum`).
 Users can upload a new policy store through the **Cedarling Configuration** screen, accessible
 via **Security → Cedarling** in the left navigation menu.
  
-![Cedarling Configuration screen — policy store upload](cedarling-configuration-screen.png)
- 
-The screen guides the user through the recommended workflow before uploading:
- 
-1. Fork the **Gluu Flex Admin UI Policy Store** project.
-2. Open the forked repository using **Agama Lab's Policy Designer**.
-3. Make the required modifications to the Cedar policies for Admin UI access control and save the changes.
-4. Ensure the hostname of the OpenID Configuration Endpoint matches the hostname of your OpenID Provider.
-5. Release the policy store using Agama Lab (produces a `.cjar` file).
-6. Open the Cedarling Policy Store configuration screen and upload the downloaded `.cjar` file.
 On upload, the backend:
 - Validates the file is a well-formed `.cjar` archive.
 - Parses the Cedar policies to extract roles and role-to-scope mappings.
-- Stores the archive content (Base64-encoded) in the `document` column.
+- Create a new Policy-Store record and stores the archive content (Base64-encoded) in the `document` column.
 - Sets `jansStatus` of the new record to `inactive` (the administrator must explicitly activate it).
+
 **API endpoint:**
  
 ```
