@@ -207,3 +207,15 @@ DELETE /api/v1/admin-ui/security/policyStore/{policyStoreId}
 | `POST` | `/api/v1/admin-ui/security/policyStore` | Upload a new policy store |
 | `PUT` | `/api/v1/admin-ui/security/policyStore/{policyStoreId}` | Activate or deactivate a policy store |
 | `DELETE` | `/api/v1/admin-ui/security/policyStore/{policyStoreId}` | Delete a policy store |
+
+## Audit of Policy Store upload
+
+Whenever a policy store is uploaded or modified, an audit log entry will be created containing the user ID, policy store name, upload/ edit/ delete timestamp, and the user-provided comments explaining the reason for the upload or modification.
+
+The exiting audit log module will be used to register an audit log from admin-ui.
+
+## Supports alerting via webhooks
+
+Users must be able to configure webhook call on uploading, editing or deleting any policy-store.
+
+The exiting Weekhooks module will be used for this.
