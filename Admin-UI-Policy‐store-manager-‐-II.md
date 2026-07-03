@@ -149,8 +149,9 @@ Users can inspect and modify the contents of any policy store directly in the br
 **Archive Explorer**, opened by clicking the **Open** button on any row in the Policy Store History
 page.
  
-![Policy Store Archive Explorer — directory tree and file editor](policy-store-archive-explorer.png)
  
+<img width="1470" height="674" alt="image" src="https://github.com/user-attachments/assets/21772203-9bad-4ef3-bb3e-09fb74e6cfa3" />
+
 The explorer provides a split-pane view:
  
 - **Left pane** — directory tree showing all files and folders inside the `.cjar` archive.
