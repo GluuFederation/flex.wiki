@@ -24,6 +24,7 @@ CREATE TABLE adminUIPolicyStore (
     displayname  varchar(128) NULL,   -- Policy Store name
     description  varchar(768) NULL,   -- Policy Store description
     document     text         NULL,   -- Policy store byte-array encoded as string
+    jansUsrDN    varchar(128) NULL,   -- Uploaded by
     creationdate timestamp    NULL,   -- Policy store creation date
     jansLastUpd  timestamp    NULL,   -- Policy store last updated date
     jansStatus   varchar(16)  NULL    -- Either 'active' or 'inactive'
@@ -44,7 +45,7 @@ CREATE TABLE adminUIPolicyStore (
 | `creationdate` | `2026-07-03 09:58:37.204` |
 | `jansLastUpd` | *(empty on first creation)* |
 | `jansStatus` | `active` |
-
+| `jansUsrDN` | `inum=f7f332c2-5422-4e9d-a59e-6e92bfa4ca9b,ou=people,o=jans` |
  
 > **Note:** The `document` column holds the `.cjar` archive content as a Base64-encoded string.
 > One and only one row must always have `jansStatus = 'active'` at any given time.
