@@ -97,8 +97,8 @@ POST /api/v1/admin-ui/security/policyStore
 All uploaded policy stores, along with their upload date, status, and comments, are visible on the
 **Policy Store History** page under **Security → Cedarling**.
  
-<img width="1470" height="563" alt="image" src="https://github.com/user-attachments/assets/8a27d0b8-666d-4348-ab51-664456b24ad3" />
- 
+<img width="1470" height="500" alt="image" src="https://github.com/user-attachments/assets/2eee41e1-2e64-4935-a7a6-d53be6510262" />
+
 Each row in the table shows:
  
 | Column | Description |
