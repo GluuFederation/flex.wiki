@@ -84,6 +84,8 @@ On upload, the backend:
 - Create a new Policy-Store record and stores the archive content (Base64-encoded) in the `document` column.
 - Sets `jansStatus` of the new record to `inactive` (the administrator must explicitly activate it).
 
+<img width="738" height="579" alt="image" src="https://github.com/user-attachments/assets/b528300d-615c-4dcf-96db-1782e997280c" />
+
 **API endpoint:**
  
 ```
