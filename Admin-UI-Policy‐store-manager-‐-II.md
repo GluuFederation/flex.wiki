@@ -38,11 +38,13 @@ CREATE TABLE adminUIPolicyStore (
 | `objectclass` | `adminUIPolicyStore` |
 | `dn` | `inum=3983c975-ff18-4bee-9430-0a44ad6b8a5f,ou=adminUIPolicyStore,ou=admin-ui,o=jans` |
 | `inum` | `3983c975-ff18-4bee-9430-0a44ad6b8a5f` |
+| `displayname` | `ps-1` |
 | `description` | `Default Admin UI Policy Store` |
 | `document` | `UEsDBBQAAAAAAPdcylwAAAAAAAAAAAAAAAAJAAAAZW50aXRpZXMvUEsDBBQAAAAAAPd...` |
 | `creationdate` | `2026-07-03 09:58:37.204` |
 | `jansLastUpd` | *(empty on first creation)* |
 | `jansStatus` | `active` |
+
  
 > **Note:** The `document` column holds the `.cjar` archive content as a Base64-encoded string.
 > One and only one row must always have `jansStatus = 'active'` at any given time.
