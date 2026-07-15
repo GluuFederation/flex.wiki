@@ -16,19 +16,20 @@ All policy stores are persisted in the `adminUIPolicyStore` table:
  
 ```sql
 -- Table to store Admin UI policy stores
-CREATE TABLE adminUIPolicyStore (
-    doc_id       varchar(64)  NULL,   -- Auto-generated unique document ID
+CREATE TABLE "adminUIPolicyStore" (
+    doc_id       varchar(64)  NOT NULL,   -- Auto-generated unique document ID
     objectclass  varchar(48)  NULL,
     dn           varchar(128) NULL,
     inum         varchar(64)  NULL,   -- Policy Store ID
     displayname  varchar(128) NULL,   -- Policy Store name
     description  varchar(768) NULL,   -- Policy Store description
     document     text         NULL,   -- Policy store byte-array encoded as string
-    jansUsrDN    varchar(128) NULL,   -- Uploaded by
+    "jansUsrDN"    varchar(128) NULL,   -- Uploaded by
     creationdate timestamp    NULL,   -- Policy store creation date
-    jansLastUpd  timestamp    NULL,   -- Policy store last updated date
-    jansStatus   varchar(16)  NULL    -- Either 'active' or 'inactive'
+    "jansLastUpd"  timestamp    NULL,   -- Policy store last updated date
+    "jansStatus"   varchar(16)  NULL    -- Either 'active' or 'inactive'
 );
+
 ```
  
 ### Sample Default Policy Store Entry
