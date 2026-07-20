@@ -18,14 +18,6 @@
 **Usage statistics (Stat service)** — monthly active users (MAU, estimated with a HyperLogLog sketch, so individual user identities are never stored) and token issuance counts broken down by grant type. Stored monthly per server node under `ou=stat` and served by the statistics endpoint.
 
 
-
-
-
-
-Claude is AI and can make mistakes. Please double-check responses.
-
-
-Requested metrics status · MD
 # Requested Metrics — Status Against jans-auth-server
  
 | # | Metric You Want | Status | Details |
