@@ -1,4 +1,4 @@
-## Metrics Present
+## Metrics Already Present
 
 **Activity metrics** — counters and timing statistics recorded while the server handles requests, written periodically to the database under the `ou=metric` branch. These power monitoring of authentication and token activity.
 
