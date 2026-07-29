@@ -49,7 +49,7 @@ delta[i] = count[i] − count[i−1]
 
 **Steps:**
 
-1. 
+1. Get data from database
 
 ```
 -- Total registered users (denominator)
@@ -62,7 +62,7 @@ AND  jansEndDate BETWEEN :rangeStart AND :rangeEnd
 ORDER  BY jansHost, jansEndDate;
 
 ```
-2. 
+2. Apply Formula
 
 ```
 existing = total at rangeStart        (baseline before the range)
