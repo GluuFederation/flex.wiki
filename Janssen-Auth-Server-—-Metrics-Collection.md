@@ -19,7 +19,7 @@
 
 ## Possible graphs
 
-### Auth success vs failure over time
+### 1. Auth success vs failure over time
 
 - **metricType** : user_authentication_success, user_authentication_failure
 - **y-axis** : count
@@ -27,7 +27,7 @@
 
 <img width="477" height="250" alt="image" src="https://github.com/user-attachments/assets/ce7662c9-ddb1-47e7-a647-b207593d1f08" />
 
-### Authentication success rate
+### 2. Authentication success rate
 
 - **metricType** : user_authentication_success, user_authentication_failure
 - **formula** : 100 × succ_delta / (succ_delta + fail_delta)
@@ -39,14 +39,6 @@ delta[i] = count[i] − count[i−1]
 **Some explaination:**
 <img width="692" height="638" alt="image" src="https://github.com/user-attachments/assets/85909346-c6d7-4d11-88b8-0c9881b84208" />
 
-### DCR volume per hour
+### 3. DCR volume per hour
 
 <img width="692" height="221" alt="image" src="https://github.com/user-attachments/assets/973b9ee5-049c-4ca2-ad46-b1ec0b60167f" />
-
-
-### Login throughput (load-average style)
-
-- **metricType** : user_authentication_rate
-
-<img width="692" height="283" alt="image" src="https://github.com/user-attachments/assets/2d5dab5d-8d50-4535-bd05-8fc11a895f28" />
-
