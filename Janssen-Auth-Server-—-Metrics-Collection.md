@@ -90,3 +90,8 @@ WHERE  jansMetricTyp IN ('user_authentication_rate','dynamic_client_registration
   AND  jansEndDate BETWEEN :start AND :end
 GROUP  BY jansMetricTyp;
 ```
+
+### 6. Hourly registration and authentication activity
+
+<img width="693" height="376" alt="image" src="https://github.com/user-attachments/assets/af1b4998-e190-4f65-9f22-6c908dc0e88d" />
+
