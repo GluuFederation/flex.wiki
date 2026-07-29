@@ -95,3 +95,6 @@ GROUP  BY jansMetricTyp;
 
 <img width="693" height="376" alt="image" src="https://github.com/user-attachments/assets/af1b4998-e190-4f65-9f22-6c908dc0e88d" />
 
+**Auth attempts** — _user_authentication_rate_ timer count, delta'd per tick and summed per hour (that's how 14h shows 14). 
+**Auth success** — _user_authentication_success_ counter deltas (13 at 14h; the gap between the two bars is exactly the one failure, which you could also plot from user_authentication_failure). 
+**Reg attempts** — dynamic_client_registration_rate timer count deltas. Because the timer wraps createClient in try/finally, it stops on both success and error — so its count is genuinely "attempts," which is what you want for this bar.
