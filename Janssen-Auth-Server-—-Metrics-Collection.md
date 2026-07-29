@@ -36,8 +36,13 @@ delta[i] = count[i] − count[i−1]
 
 <img width="692" height="305" alt="image" src="https://github.com/user-attachments/assets/5abc5846-db18-4165-94f7-0951b0c0d3de" />
 
+**Some explaination:**
+<img width="692" height="638" alt="image" src="https://github.com/user-attachments/assets/85909346-c6d7-4d11-88b8-0c9881b84208" />
+
+
 ### Login throughput (load-average style)
 
 - **metricType** : user_authentication_rate
 
-<img width="692" height="283" alt="image" src="https://github.com/user-attachments/assets/4e78ea16-ff0c-4c6a-8db1-b4a354b794af" />
+<img width="692" height="283" alt="image" src="https://github.com/user-attachments/assets/2d5dab5d-8d50-4535-bd05-8fc11a895f28" />
+
