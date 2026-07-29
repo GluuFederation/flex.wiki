@@ -41,15 +41,19 @@ delta[i] = count[i] − count[i−1]
 
 ### 3. DCR volume per hour
 
+- **metricType** : 'dynamic_client_registration_rate'
+
 <img width="692" height="221" alt="image" src="https://github.com/user-attachments/assets/973b9ee5-049c-4ca2-ad46-b1ec0b60167f" />
 
 ### 4. Client registration adoption rate
+
+- **metricType** : 'dynamic_client_registration_rate'
 
 <img width="653" height="323" alt="image" src="https://github.com/user-attachments/assets/b1a86b59-a0f4-4af8-b4bd-20c471b9fe30" />
 
 **Steps:**
 
-1. Get data from database
+a. Get data from database
 
 ```
 -- Total registered users (denominator)
@@ -62,11 +66,27 @@ AND  jansEndDate BETWEEN :rangeStart AND :rangeEnd
 ORDER  BY jansHost, jansEndDate;
 
 ```
-2. Apply Formula
+b. Apply Formula
 
 ```
 existing = total at rangeStart        (baseline before the range)
 new      = total at rangeEnd − existing
 totalNow = total at rangeEnd
 rate     = new ÷ totalNow × 100
+```
+
+### 5. Authentication vs registration: time performance
+
+- **metricType** : 'user_authentication_rate','dynamic_client_registration_rate'
+
+<img width="704" height="371" alt="image" src="https://github.com/user-attachments/assets/8f47e0e6-1375-4f3a-bbb5-e761e20e7520" />
+
+```
+SELECT jansMetricTyp,
+       MIN(JSON_EXTRACT(jansData,'$.min')) AS min_ms,
+       MAX(JSON_EXTRACT(jansData,'$.max')) AS max_ms
+FROM   jansMetric
+WHERE  jansMetricTyp IN ('user_authentication_rate','dynamic_client_registration_rate')
+  AND  jansEndDate BETWEEN :start AND :end
+GROUP  BY jansMetricTyp;
 ```
