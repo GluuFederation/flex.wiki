@@ -39,6 +39,10 @@ delta[i] = count[i] − count[i−1]
 **Some explaination:**
 <img width="692" height="638" alt="image" src="https://github.com/user-attachments/assets/85909346-c6d7-4d11-88b8-0c9881b84208" />
 
+### DCR volume per hour
+
+<img width="692" height="221" alt="image" src="https://github.com/user-attachments/assets/973b9ee5-049c-4ca2-ad46-b1ec0b60167f" />
+
 
 ### Login throughput (load-average style)
 
