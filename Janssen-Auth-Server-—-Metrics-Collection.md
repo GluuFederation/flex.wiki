@@ -22,9 +22,22 @@
 ### Auth success vs failure over time
 
 - **metricType** : user_authentication_success, user_authentication_failure
+- **y-axis** : count
+- **x-axis** : time axis
 
 <img width="477" height="250" alt="image" src="https://github.com/user-attachments/assets/ce7662c9-ddb1-47e7-a647-b207593d1f08" />
 
 ### Authentication success rate
 
+- **metricType** : user_authentication_success, user_authentication_failure
+- **formula** : 100 × succ_delta / (succ_delta + fail_delta)
+delta[i] = count[i] − count[i−1]
+(if a count drops (post-restart), take the new count as the delta. With your actual success rows across the Jul 27 burst:)
 
+<img width="692" height="305" alt="image" src="https://github.com/user-attachments/assets/5abc5846-db18-4165-94f7-0951b0c0d3de" />
+
+### Login throughput (load-average style)
+
+- **metricType** : user_authentication_rate
+
+<img width="692" height="283" alt="image" src="https://github.com/user-attachments/assets/4e78ea16-ff0c-4c6a-8db1-b4a354b794af" />
