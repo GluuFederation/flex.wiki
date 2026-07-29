@@ -77,6 +77,8 @@ rate     = new ÷ totalNow × 100
 
 ### 5. Authentication vs registration: time performance
 
+**metricType**: _user_authentication_rate_ , _user_authentication_success_ , _dynamic_client_registration_rate_
+
 - **metricType** : 'user_authentication_rate','dynamic_client_registration_rate'
 
 <img width="704" height="371" alt="image" src="https://github.com/user-attachments/assets/8f47e0e6-1375-4f3a-bbb5-e761e20e7520" />
@@ -97,4 +99,4 @@ GROUP  BY jansMetricTyp;
 
 **Auth attempts** — _user_authentication_rate_ timer count, delta'd per tick and summed per hour (that's how 14h shows 14). 
 **Auth success** — _user_authentication_success_ counter deltas (13 at 14h; the gap between the two bars is exactly the one failure, which you could also plot from user_authentication_failure). 
-**Reg attempts** — dynamic_client_registration_rate timer count deltas. Because the timer wraps createClient in try/finally, it stops on both success and error — so its count is genuinely "attempts," which is what you want for this bar.
+**Reg attempts** — _dynamic_client_registration_rate_ timer count deltas. Because the timer wraps createClient in try/finally, it stops on both success and error — so its count is genuinely "attempts," which is what you want for this bar.
