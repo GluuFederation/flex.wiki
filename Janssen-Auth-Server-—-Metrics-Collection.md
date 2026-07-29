@@ -42,3 +42,19 @@ delta[i] = count[i] − count[i−1]
 ### 3. DCR volume per hour
 
 <img width="692" height="221" alt="image" src="https://github.com/user-attachments/assets/973b9ee5-049c-4ca2-ad46-b1ec0b60167f" />
+
+### 4. Client registration adoption rate
+
+<img width="653" height="323" alt="image" src="https://github.com/user-attachments/assets/b1a86b59-a0f4-4af8-b4bd-20c471b9fe30" />
+
+**Steps:**
+
+1. Get tot
+
+```
+-- Total registered users (denominator)
+SELECT COUNT(*) FROM jansPerson;                              -- e.g. 12
+
+```
+
+2. 
