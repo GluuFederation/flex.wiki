@@ -49,12 +49,24 @@ delta[i] = count[i] − count[i−1]
 
 **Steps:**
 
-1. Get tot
+1. 
 
 ```
 -- Total registered users (denominator)
 SELECT COUNT(*) FROM jansPerson;                              -- e.g. 12
 
-```
+SELECT jansEndDate, JSON_EXTRACT(jansData, '$.count') AS cnt
+FROM   jansMetric
+WHERE  jansMetricTyp = 'dynamic_client_registration_rate'
+AND  jansEndDate BETWEEN :rangeStart AND :rangeEnd
+ORDER  BY jansHost, jansEndDate;
 
+```
 2. 
+
+```
+existing = total at rangeStart        (baseline before the range)
+new      = total at rangeEnd − existing
+totalNow = total at rangeEnd
+rate     = new ÷ totalNow × 100
+```
