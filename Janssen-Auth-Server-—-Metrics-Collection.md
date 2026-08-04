@@ -24,15 +24,17 @@
 
 **Response:**
 
+```
 ["user_authentication_success", "user_authentication_failure", "dynamic_client_registration_rate", ...]
-
+```
 
 ## 2. GET /api/v1/metrics/metricTypGrp
 
 **Response:**
 
+```
 ["basic", "otp", "fido", "agama_pw", ...]
-
+```
 
 ## 2. GET /api/v1/metrics/entries/{metricType}
 
@@ -46,10 +48,11 @@
 
 **Response:**
 
+```
 [{
    ...	entries from the `jansMetric` table matching the date range, metricType and metricTypGrp()
 }]
-
+```
 
 
 ## 3. GET /api/v1/metrics/registration/adoption
@@ -60,11 +63,12 @@
 
 **Response:**
 
+```
 {
   "totalUsersRegistered": 34,//int
   "mau": 15, int 
-	
 }
+```
 
 Remarks: 
 MAU of that date from `jansStatEntry` table
@@ -82,6 +86,7 @@ totalUsersRegistered = Total count of active users registered from  `jansPerson`
 
 **Response:**
 
+```
 [{
 	"successCount": 55,
 	"failureCount": 45,
@@ -89,6 +94,7 @@ totalUsersRegistered = Total count of active users registered from  `jansPerson`
 	"failureRate": 45, (in %)
 
 }]
+```
 
 **Remarks:** 
 
