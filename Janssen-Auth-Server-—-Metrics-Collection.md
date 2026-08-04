@@ -17,6 +17,94 @@
  
 **Usage statistics (Stat service)** — monthly active users (MAU, estimated with a HyperLogLog sketch, so individual user identities are never stored) and token issuance counts broken down by grant type. Stored monthly per server node under `ou=stat` and served by the statistics endpoint.
 
+## Config API Metrics endpoints
+
+## 1. GET /api/v1/metrics/metricTypes
+
+
+**Response:**
+
+["user_authentication_success", "user_authentication_failure", "dynamic_client_registration_rate", ...]
+
+
+## 2. GET /api/v1/metrics/metricTypGrp
+
+**Response:**
+
+["basic", "otp", "fido", "agama_pw", ...]
+
+
+## 2. GET /api/v1/metrics/entries/{metricType}
+
+**Params:**
+
+- start-date
+- end-date
+- metricTypGrp
+- metricType : "user_authentication_success", "user_authentication_failure", "dynamic_client_registration_rate", ...
+
+
+**Response:**
+
+[{
+   ...	entries from the `jansMetric` table matching the date range and metricType
+}]
+
+
+
+## 3. GET /api/v1/metrics/registration/adoption
+
+**Params:**
+
+- date (mm-yyyy)
+
+**Response:**
+
+{
+  "totalUsersRegistered": 34,//int
+  "mau": 15, int 
+	
+}
+
+Remarks: 
+MAU of that date from `jansStatEntry` table
+totalUsersRegistered = Total count of active users registered from  `jansPerson` table.
+
+
+## 4. GET /api/v1/metrics/authentication/summary/{aggregationType}
+
+
+**Params:**
+
+- start-date
+- end-date
+- aggregationType : HOURLY, DAILY, WEEKLY, MONTHLY
+
+**Response:**
+
+[{
+	"successCount": 55,
+	"failureCount": 45,
+	"successRate": 55, (in %)
+	"failureRate": 45, (in %)
+
+}]
+
+**Remarks:** 
+
+For `aggregationType`, this is how the records will be collected and displayed on HOURLY, DAILY, WEEKLY, MONTHLY basis.
+
+- HOURLY - It will be the count of all the user_authentication_success rows , user_authentication_failure and rows for hourly window [start, start+1h] falling in the date range
+- DAILY - It will be the count of all the user_authentication_success rows , user_authentication_failure and rows for daily window [midnight, midnight+1d) falling in the date range
+- WEEKLY - It will be the count of all the user_authentication_success rows , user_authentication_failure and rows for weekly window [start, start+1week) falling in the date range
+- Monthly  - It will be the count of all the user_authentication_success rows , user_authentication_failure and rows for monthly window [start, start+1month) falling in the date range
+
+
+Success Rate (%) = Success Count×100/Success Count+Failure Count
+
+Failure Rate (%) = Failure Count×100/Success Count+Failure Count
+
+
 ## Possible graphs
 
 ### 1. Auth success vs failure over time
@@ -24,6 +112,7 @@
 - **metricType** : user_authentication_success, user_authentication_failure
 - **y-axis** : count
 - **x-axis** : time axis
+- **endpoint** : /api/v1/metrics/authentication/summary/{HOURLY} or /api/v1/metrics/entries/{user_authentication_success}
 
 <img width="477" height="250" alt="image" src="https://github.com/user-attachments/assets/ce7662c9-ddb1-47e7-a647-b207593d1f08" />
 
