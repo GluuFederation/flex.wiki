@@ -47,7 +47,7 @@
 **Response:**
 
 [{
-   ...	entries from the `jansMetric` table matching the date range and metricType
+   ...	entries from the `jansMetric` table matching the date range, metricType and metricTypGrp()
 }]
 
 
@@ -109,7 +109,6 @@ Failure Rate (%) = Failure Count×100/Success Count+Failure Count
 
 ### 1. Auth success vs failure over time
 
-- **metricType** : user_authentication_success, user_authentication_failure
 - **y-axis** : count
 - **x-axis** : time axis
 - **endpoint** : /api/v1/metrics/authentication/summary/{HOURLY} or /api/v1/metrics/entries/{user_authentication_success}
@@ -119,54 +118,29 @@ Failure Rate (%) = Failure Count×100/Success Count+Failure Count
 ### 2. Authentication success rate
 
 - **metricType** : user_authentication_success, user_authentication_failure
-- **formula** : 100 × succ_delta / (succ_delta + fail_delta)
-delta[i] = count[i] − count[i−1]
-(if a count drops (post-restart), take the new count as the delta. With your actual success rows across the Jul 27 burst:)
+- **endpoint** : /api/v1/metrics/authentication/summary/{HOURLY} 
 
 <img width="692" height="305" alt="image" src="https://github.com/user-attachments/assets/5abc5846-db18-4165-94f7-0951b0c0d3de" />
 
-**Some explaination:**
-<img width="692" height="638" alt="image" src="https://github.com/user-attachments/assets/85909346-c6d7-4d11-88b8-0c9881b84208" />
 
-### 3. DCR volume per hour
+### 3. DCR volume per time
 
-- **metricType** : 'dynamic_client_registration_rate'
+- **endpoint** : /api/v1/metrics/entries/{dynamic_client_registration_rate}
+- **y-axis** : per-tick deltas of count
+- **x-axis** : time axis
 
 <img width="692" height="221" alt="image" src="https://github.com/user-attachments/assets/973b9ee5-049c-4ca2-ad46-b1ec0b60167f" />
 
-### 4. Client registration adoption rate
+### 4. Users activity rate
 
-- **metricType** : 'dynamic_client_registration_rate'
+- **endpoint** : /api/v1/metrics/registration/adoption
 
-<img width="653" height="323" alt="image" src="https://github.com/user-attachments/assets/b1a86b59-a0f4-4af8-b4bd-20c471b9fe30" />
+<img width="681" height="319" alt="image" src="https://github.com/user-attachments/assets/091c71c1-b210-4f99-98d3-b08140cf42a4" />
 
-**Steps:**
 
-a. Get data from database
+### 5. Authentication : time performance
 
-```
--- Total registered users (denominator)
-SELECT COUNT(*) FROM jansPerson;                              -- e.g. 12
-
-SELECT jansEndDate, JSON_EXTRACT(jansData, '$.count') AS cnt
-FROM   jansMetric
-WHERE  jansMetricTyp = 'dynamic_client_registration_rate'
-AND  jansEndDate BETWEEN :rangeStart AND :rangeEnd
-ORDER  BY jansHost, jansEndDate;
-
-```
-b. Apply Formula
-
-```
-existing = total at rangeStart        (baseline before the range)
-new      = total at rangeEnd − existing
-totalNow = total at rangeEnd
-rate     = new ÷ totalNow × 100
-```
-
-### 5. Authentication vs registration: time performance
-
-**metricType**: _user_authentication_rate_ , _user_authentication_success_ , _dynamic_client_registration_rate_
+**metricType**: _user_authentication_rate_ , _user_authentication_success_ 
 
 - **metricType** : 'user_authentication_rate','dynamic_client_registration_rate'
 
