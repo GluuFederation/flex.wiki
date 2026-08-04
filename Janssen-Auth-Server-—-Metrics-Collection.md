@@ -47,7 +47,7 @@ Get the entries in **jansMetric** table by metricType, metricTypGrp within a dat
 
 - start-date
 - end-date
-- metricTypGrp
+- metricTypGrp: list of acrs like basic, otp, fido2, agama_pw etc
 - metricType : "user_authentication_success", "user_authentication_failure", "dynamic_client_registration_rate", ...
 
 
