@@ -117,7 +117,7 @@ Failure Rate (%) = Failure Count×100/Success Count+Failure Count
 
 - **y-axis** : count
 - **x-axis** : time axis
-- **endpoint** : /api/v1/metrics/authentication/summary/{HOURLY} or /api/v1/metrics/entries/{user_authentication_success}
+- **endpoint** : /api/v1/metrics/authentication/summary/{HOURLY} or /api/v1/metrics/entries/{user_authentication_success+user_authentication_failure}
 
 <img width="477" height="250" alt="image" src="https://github.com/user-attachments/assets/ce7662c9-ddb1-47e7-a647-b207593d1f08" />
 
@@ -146,26 +146,22 @@ Failure Rate (%) = Failure Count×100/Success Count+Failure Count
 
 ### 5. Authentication : time performance
 
-**metricType**: _user_authentication_rate_ , _user_authentication_success_ 
+- **endpoint** : /api/v1/metrics/entries/{user_authentication_rate}
+- **field** : mean of jansData column
 
-- **metricType** : 'user_authentication_rate','dynamic_client_registration_rate'
+<img width="834" height="330" alt="image" src="https://github.com/user-attachments/assets/2280ef54-2ab2-4817-bd6a-a714c04a89c2" />
 
-<img width="704" height="371" alt="image" src="https://github.com/user-attachments/assets/8f47e0e6-1375-4f3a-bbb5-e761e20e7520" />
 
-```
-SELECT jansMetricTyp,
-       MIN(JSON_EXTRACT(jansData,'$.min')) AS min_ms,
-       MAX(JSON_EXTRACT(jansData,'$.max')) AS max_ms
-FROM   jansMetric
-WHERE  jansMetricTyp IN ('user_authentication_rate','dynamic_client_registration_rate')
-  AND  jansEndDate BETWEEN :start AND :end
-GROUP  BY jansMetricTyp;
-```
+### 6. Authentication request volumes by ACR
 
-### 6. Hourly registration and authentication activity
+- **endpoint** : /api/v1/metrics/entries/{user_authentication_success+ user_authentication_failure}. Use `metricTypGrp` param to specify the `acr` list 
 
-<img width="693" height="376" alt="image" src="https://github.com/user-attachments/assets/af1b4998-e190-4f65-9f22-6c908dc0e88d" />
+<img width="1293" height="587" alt="image" src="https://github.com/user-attachments/assets/dd8ab817-bc91-4f26-8590-a355189a8cca" />
 
-**Auth attempts** — _user_authentication_rate_ timer count, delta'd per tick and summed per hour (that's how 14h shows 14). 
-**Auth success** — _user_authentication_success_ counter deltas (13 at 14h; the gap between the two bars is exactly the one failure, which you could also plot from user_authentication_failure). 
-**Reg attempts** — _dynamic_client_registration_rate_ timer count deltas. Because the timer wraps createClient in try/finally, it stops on both success and error — so its count is genuinely "attempts," which is what you want for this bar.
+### 7. Authentication request latency by ACR
+
+- **endpoint** : /api/v1/metrics/entries/{user_authentication_rate}. Use `metricTypGrp` param to specify the `acr` list 
+- **field** : mean of jansData column
+
+<img width="1291" height="590" alt="image" src="https://github.com/user-attachments/assets/e389eb8f-814b-487b-98b7-f69a3a8d3fd4" />
+
