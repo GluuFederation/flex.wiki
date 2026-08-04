@@ -21,6 +21,7 @@
 
 ## 1. GET /api/v1/metrics/metricTypes
 
+Get all the available metricTypes.
 
 **Response:**
 
@@ -30,6 +31,8 @@
 
 ## 2. GET /api/v1/metrics/metricTypGrp
 
+Get all the **metricTypGrp** (acr_values) whose entries are already present in **jansMetric** table
+
 **Response:**
 
 ```
@@ -37,6 +40,8 @@
 ```
 
 ## 2. GET /api/v1/metrics/entries/{metricType}
+
+Get the entries in **jansMetric** table by metricType, metricTypGrp within a date range.
 
 **Params:**
 
@@ -56,6 +61,8 @@
 
 
 ## 3. GET /api/v1/metrics/registration/adoption
+
+Get the fields shown in response for a given date parameter
 
 **Params:**
 
@@ -77,6 +84,7 @@ totalUsersRegistered = Total count of active users registered from  `jansPerson`
 
 ## 4. GET /api/v1/metrics/authentication/summary/{aggregationType}
 
+Get fields shown in response as per the aggregationType
 
 **Params:**
 
