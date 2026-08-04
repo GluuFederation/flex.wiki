@@ -72,8 +72,8 @@ Get the fields shown in response for a given date parameter
 
 ```
 {
-  "totalUsersRegistered": 34,//int
-  "mau": 15, int 
+  "totalUsersRegistered": 34,//int value for total user registered
+  "mau": 15, //int value of active user for that date 
 }
 ```
 
