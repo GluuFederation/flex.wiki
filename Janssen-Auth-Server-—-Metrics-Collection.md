@@ -108,10 +108,10 @@ Get fields shown in response as per the aggregationType
 
 For `aggregationType`, this is how the records will be collected and displayed on HOURLY, DAILY, WEEKLY, MONTHLY basis.
 
-- HOURLY - It will be the count of all the user_authentication_success rows , user_authentication_failure and rows for hourly window [start, start+1h] falling in the date range
-- DAILY - It will be the count of all the user_authentication_success rows , user_authentication_failure and rows for daily window [midnight, midnight+1d) falling in the date range
-- WEEKLY - It will be the count of all the user_authentication_success rows , user_authentication_failure and rows for weekly window [start, start+1week) falling in the date range
-- Monthly  - It will be the count of all the user_authentication_success rows , user_authentication_failure and rows for monthly window [start, start+1month) falling in the date range
+- HOURLY - It will be the count of all the user_authentication_success rows , user_authentication_failure and rows for the hourly windows [start, start+1h] falling in the date range
+- DAILY - It will be the count of all the user_authentication_success rows , user_authentication_failure and rows for daily windows [midnight, midnight+1d) falling in the date range
+- WEEKLY - It will be the count of all the user_authentication_success rows , user_authentication_failure and rows for weekly windows [start, start+1week) falling in the date range
+- Monthly  - It will be the count of all the user_authentication_success rows , user_authentication_failure and rows for monthly windows [start, start+1month) falling in the date range
 
 
 Success Rate (%) = Success Count×100/Success Count+Failure Count
