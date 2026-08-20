@@ -18,7 +18,7 @@ All policy stores are persisted in the `adminUIPolicyStore` table:
 -- Table to store Admin UI policy stores
 CREATE TABLE "adminUIPolicyStore" (
     doc_id       varchar(64)  NOT NULL,   -- Auto-generated unique document ID
-    objectclass  varchar(48)  NULL,
+    "objectClass"  varchar(48)  NULL,
     dn           varchar(128) NULL,
     inum         varchar(64)  NULL,   -- Policy Store ID
     displayname  varchar(128) NULL,   -- Policy Store name
