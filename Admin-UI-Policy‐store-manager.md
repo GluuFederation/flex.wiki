@@ -25,7 +25,7 @@ CREATE TABLE "adminUIPolicyStore" (
     description  varchar(768) NULL,   -- Policy Store description
     document     text         NULL,   -- Policy store byte-array encoded as string
     "jansUsrDN"    varchar(128) NULL,   -- Uploaded by
-    creationdate timestamp    NULL,   -- Policy store creation date
+    "creationDate" timestamp    NULL,   -- Policy store creation date
     "jansLastUpd"  timestamp    NULL,   -- Policy store last updated date
     "jansStatus"   varchar(16)  NULL    -- Either 'active' or 'inactive'
 );
