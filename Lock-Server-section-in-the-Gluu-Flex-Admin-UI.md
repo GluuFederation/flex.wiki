@@ -13,7 +13,9 @@
 
 Edit Lock server configuration
 
-## General
+### Fields
+
+#### General
  
 Lock identity and connection to the Auth Server.
  
@@ -28,7 +30,7 @@ Lock identity and connection to the Auth Server.
 | `messageConsumerType` | PubSub consumer service. | No | String | DISABLED |
 | `errorReasonEnabled` | Return the detailed reason of an error from the Auth Server. | No | Boolean | false |
  
-## Protection & Audit
+#### Protection & Audit
  
 How Lock endpoints are protected and where audit entries are stored.
  
@@ -37,7 +39,7 @@ How Lock endpoints are protected and where audit entries are stored.
 | `protectionMode` | Protection mode for the Lock server. | No | Enum: oauth, cedarling | oauth |
 | `auditPersistenceMode` | Audit persistence mode. internal keeps entries in Lock storage. config-api forwards them to the Config API. | No | Enum: internal, config-api | internal |
  
-## Cedarling
+#### Cedarling
  
 Embedded policy engine. Policy sources are also managed on the Policy Stores screen.
  
@@ -52,7 +54,7 @@ Embedded policy engine. Policy sources are also managed on the Policy Stores scr
 | `cedarlingConfiguration.policySources[].authorizationToken` | Authorization token to access the policy store URI. Secret. | No | String | none |
 | `cedarlingConfiguration.policySources[].enabled` | Specify if the policy source is enabled. | No | Boolean | none |
  
-## gRPC
+#### gRPC
  
 gRPC server for Cedarling and TRACE clients.
  
@@ -64,7 +66,7 @@ gRPC server for Cedarling and TRACE clients.
 | `grpcConfiguration.tlsCertChainFilePath` | Path of the PEM certificate chain file. Needed when TLS is used. | Conditional | String | none |
 | `grpcConfiguration.tlsPrivateKeyFilePath` | Path of the PEM private key file. Needed when TLS is used. | Conditional | String | none |
  
-## TRACE
+#### TRACE
  
 Signed evidence ingestion. A value of 0 or less falls back to the default, except where noted.
  
@@ -100,7 +102,7 @@ Signed evidence ingestion. A value of 0 or less falls back to the default, excep
 | `traceConfiguration.clientDomainBindings[].evidenceDomainId` | Evidence domain the client is bound to. | Yes (per binding) | String | none |
 | `traceConfiguration.clientDomainBindings[].allowedProducerIds` | Producer IDs the client may submit for. "*" allows any producer. | No | List of String | none |
  
-## Logging
+#### Logging
  
 Logger settings.
  
@@ -112,7 +114,7 @@ Logger settings.
 | `disableJdkLogger` | Disable JDK loggers. | No | Boolean | true |
 | `disableExternalLoggerConfiguration` | Disable the external log4j override. | No | Boolean | true |
  
-## Metrics & Statistics
+#### Metrics & Statistics
  
 Statistics capture and metric reporting.
  
@@ -124,7 +126,7 @@ Statistics capture and metric reporting.
 | `metricReporterInterval` | Interval for the metric reporter. | No | Integer | none |
 | `metricReporterKeepDataDays` | Days to keep reported metric data. | No | Integer | none |
  
-## Metric Aggregation
+#### Metric Aggregation
  
 Builds HOURLY, DAILY, WEEKLY and MONTHLY rows from raw metric rows. Runs only when the metric reporter is enabled. Missing values use the defaults.
  
@@ -143,7 +145,7 @@ Builds HOURLY, DAILY, WEEKLY and MONTHLY rows from raw metric rows. Runs only wh
 | `metricAggregationConfiguration.keepMonthlyDays` | Days to keep monthly rows. | No | Integer | 3650 |
 | `metricAggregationConfiguration.leaseSeconds` | Lease time of the aggregation job lock. | No | Integer | 600 |
  
-## Clean Service
+#### Clean Service
  
 Removal of expired data.
  
