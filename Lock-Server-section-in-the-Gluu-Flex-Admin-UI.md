@@ -44,6 +44,6 @@ Configure TRACE, the Lock feature that stores signed evidence of governed agent 
 
 Let an administrator or auditor browse signed TRACE records and see what was signed, by whom, and whether the record is in good standing.
 
-<img width="2720" height="2002" alt="TRACE Records" src="https://github.com/user-attachments/assets/ce7b6372-f995-4257-bab2-f74275379344" />
+<img alt="TRACE Records" src="https://github.com/user-attachments/assets/ce7b6372-f995-4257-bab2-f74275379344" />
 
 
