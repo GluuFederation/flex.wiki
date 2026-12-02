@@ -13,7 +13,148 @@
 
 Edit Lock server configuration
 
-<img alt="Configuration" src="https://github.com/user-attachments/assets/dd1cb06e-bca3-4f26-a347-acff52742a3e" />
+## General
+ 
+Lock identity and connection to the Auth Server.
+ 
+| Field name | Description | Mandatory | Field type | Default |
+|---|---|---|---|---|
+| `baseEndpoint` | Lock base endpoint URL. | Yes | String | none |
+| `openIdIssuer` | OpenID issuer URL. | Yes | String | none |
+| `clientId` | Lock client ID. | Yes | String | none |
+| `clientPassword` | Lock client password. Secret: write-only in the UI. | Conditional | String | none |
+| `baseDN` | Entry base distinguished name (DN) that identifies the starting point of a search. | No | String | none |
+| `tokenChannels` | List of token channel names. | No | List of String | jans_token |
+| `messageConsumerType` | PubSub consumer service. | No | String | DISABLED |
+| `errorReasonEnabled` | Return the detailed reason of an error from the Auth Server. | No | Boolean | false |
+ 
+## Protection & Audit
+ 
+How Lock endpoints are protected and where audit entries are stored.
+ 
+| Field name | Description | Mandatory | Field type | Default |
+|---|---|---|---|---|
+| `protectionMode` | Protection mode for the Lock server. | No | Enum: oauth, cedarling | oauth |
+| `auditPersistenceMode` | Audit persistence mode. internal keeps entries in Lock storage. config-api forwards them to the Config API. | No | Enum: internal, config-api | internal |
+ 
+## Cedarling
+ 
+Embedded policy engine. Policy sources are also managed on the Policy Stores screen.
+ 
+| Field name | Description | Mandatory | Field type | Default |
+|---|---|---|---|---|
+| `cedarlingConfiguration.enabled` | Specify if Cedarling is enabled. | No | Boolean | false |
+| `cedarlingConfiguration.logType` | Log type. | No | Enum: OFF, MEMORY, STD_OUT | STD_OUT |
+| `cedarlingConfiguration.logLevel` | System log level. | No | Enum: FATAL, ERROR, WARN, INFO, DEBUG, TRACE | INFO |
+| `cedarlingConfiguration.externalPolicyStoreUri` | External policy store URI. | No | String | none |
+| `cedarlingConfiguration.maxEntries` | Maximum number of entries in the policy store file. | No | Integer | 0 |
+| `cedarlingConfiguration.policySources[].policyStoreUri` | URI to a policy store. Can be a JSON file, a zip or a .cjar archive. | Yes (per source) | String | none |
+| `cedarlingConfiguration.policySources[].authorizationToken` | Authorization token to access the policy store URI. Secret. | No | String | none |
+| `cedarlingConfiguration.policySources[].enabled` | Specify if the policy source is enabled. | No | Boolean | none |
+ 
+## gRPC
+ 
+gRPC server for Cedarling and TRACE clients.
+ 
+| Field name | Description | Mandatory | Field type | Default |
+|---|---|---|---|---|
+| `grpcConfiguration.serverMode` | gRPC server mode. | No | Enum: disabled, bridge, plain_server, tls_server | bridge |
+| `grpcConfiguration.grpcPort` | Specify the gRPC port. | No | Integer | 50051 |
+| `grpcConfiguration.useTls` | Use TLS for gRPC communication. | No | Boolean | false |
+| `grpcConfiguration.tlsCertChainFilePath` | Path of the PEM certificate chain file. Needed when TLS is used. | Conditional | String | none |
+| `grpcConfiguration.tlsPrivateKeyFilePath` | Path of the PEM private key file. Needed when TLS is used. | Conditional | String | none |
+ 
+## TRACE
+ 
+Signed evidence ingestion. A value of 0 or less falls back to the default, except where noted.
+ 
+| Field name | Description | Mandatory | Field type | Default |
+|---|---|---|---|---|
+| `traceConfiguration.enabled` | Enable TRACE evidence ingestion endpoints. When off, TRACE calls return invalid_request. | No | Boolean | true |
+| `traceConfiguration.defaultEvidenceDomainId` | Evidence domain used when a submitting client has no explicit binding. | No | String | none |
+| `traceConfiguration.defaultAllowedProducerIds` | Producer IDs a client without a binding may submit records for. Empty means none. | No | List of String | empty |
+| `traceConfiguration.latenessThresholdSeconds` | Seconds after signed_at that a record is accepted before it is flagged late. | No | Integer | 300 |
+| `traceConfiguration.policyMismatchGraceSeconds` | Seconds after the last Lock node stops serving a policy store release during which records are not flagged policy_mismatch_flag. 0 is allowed. | No | Integer | 300 |
+| `traceConfiguration.policyReleaseRetentionDays` | Days a policy store release that no node serves is kept for the release check. | No | Integer | 30 |
+| `traceConfiguration.maxFutureSkewSeconds` | Seconds that signed_at may be ahead of the Lock clock before the record is rejected. | No | Integer | 300 |
+| `traceConfiguration.maxRequestBytes` | Maximum accepted TRACE request body size. | No | Integer | 262144 |
+| `traceConfiguration.maxJsonDepth` | Maximum accepted JSON nesting depth of an assertion. | No | Integer | 32 |
+| `traceConfiguration.maxStringLength` | Maximum accepted JSON string length (UTF-16 units). | No | Integer | 8192 |
+| `traceConfiguration.maxArrayLength` | Maximum accepted JSON array length. | No | Integer | 256 |
+| `traceConfiguration.maxObjectMembers` | Maximum accepted JSON object member count. | No | Integer | 256 |
+| `traceConfiguration.receiptAllocationRetryLimit` | Maximum attempts to claim one receipt-chain sequence number on the one-by-one path. | No | Integer | 8 |
+| `traceConfiguration.rangeAllocationRetryLimit` | Maximum attempts to reserve a contiguous receipt range for a batch before it falls back to per-record ingest. | No | Integer | 32 |
+| `traceConfiguration.rangeAllocationBackoffMs` | Base of the jittered exponential backoff before a batch retries its receipt range. 0 disables the wait. | No | Integer | 5 |
+| `traceConfiguration.rangeAllocationMaxBackoffMs` | Cap of one backoff wait before a receipt range retry. | No | Integer | 250 |
+| `traceConfiguration.batchIngestEnabled` | Write a bulk request with one atomic database transaction when the store supports it. | No | Boolean | false |
+| `traceConfiguration.batchVerifyThreads` | Threads that verify elements of one batch in parallel. 0 verifies in the request thread. Clamped to 64. | No | Integer | 0 |
+| `traceConfiguration.postCommitCorrelationThreads` | Threads that update derived flags of neighboring records after a batch commit. 0 updates in the request thread. Clamped to 64. | No | Integer | 0 |
+| `traceConfiguration.correlationRetryLimit` | Maximum retries when a correlation neighbor update hits a version conflict. | No | Integer | 3 |
+| `traceConfiguration.receiptRepairIntervalSeconds` | Interval between receipt repair timer runs. | No | Integer | 300 |
+| `traceConfiguration.pendingReceiptTimeoutSeconds` | Seconds a PENDING receipt may stay unresolved before the repair timer settles it. | No | Integer | 120 |
+| `traceConfiguration.maxBulkRecords` | Maximum number of assertions in one bulk request. | No | Integer | 100 |
+| `traceConfiguration.maxBulkRequestBytes` | Maximum total body size buffered for one bulk request. Clamped to 16777216. | No | Integer | 4194304 |
+| `traceConfiguration.chainRegistrationMode` | How producer chains come to exist. PRE_REGISTERED allows the admin API only. FIRST_OBSERVED registers a chain on its first genesis record. An unknown value is treated as PRE_REGISTERED. | No | Enum: PRE_REGISTERED, FIRST_OBSERVED | PRE_REGISTERED |
+| `traceConfiguration.cryptoProvider` | TRACE cryptography implementation. JAVA is in-process. NATIVE uses the native binding. An unknown value is treated as JAVA. | No | Enum: JAVA, NATIVE | JAVA |
+| `traceConfiguration.clientDomainBindings[].clientId` | OAuth client ID bound to the evidence domain. | Yes (per binding) | String | none |
+| `traceConfiguration.clientDomainBindings[].evidenceDomainId` | Evidence domain the client is bound to. | Yes (per binding) | String | none |
+| `traceConfiguration.clientDomainBindings[].allowedProducerIds` | Producer IDs the client may submit for. "*" allows any producer. | No | List of String | none |
+ 
+## Logging
+ 
+Logger settings.
+ 
+| Field name | Description | Mandatory | Field type | Default |
+|---|---|---|---|---|
+| `loggingLevel` | Logging level of loggers. | No | String | none |
+| `loggingLayout` | Logging layout used for the loggers. | No | String | none |
+| `externalLoggerConfiguration` | Path to the external log4j2 logging configuration. | No | String | none |
+| `disableJdkLogger` | Disable JDK loggers. | No | Boolean | true |
+| `disableExternalLoggerConfiguration` | Disable the external log4j override. | No | Boolean | true |
+ 
+## Metrics & Statistics
+ 
+Statistics capture and metric reporting.
+ 
+| Field name | Description | Mandatory | Field type | Default |
+|---|---|---|---|---|
+| `statEnabled` | Active stat enabled. | No | Boolean | false |
+| `statTimerIntervalInSeconds` | Statistical data capture time interval. | No | Integer | none |
+| `metricReporterEnabled` | Enable the metric reporter. | No | Boolean | none |
+| `metricReporterInterval` | Interval for the metric reporter. | No | Integer | none |
+| `metricReporterKeepDataDays` | Days to keep reported metric data. | No | Integer | none |
+ 
+## Metric Aggregation
+ 
+Builds HOURLY, DAILY, WEEKLY and MONTHLY rows from raw metric rows. Runs only when the metric reporter is enabled. Missing values use the defaults.
+ 
+| Field name | Description | Mandatory | Field type | Default |
+|---|---|---|---|---|
+| `metricAggregationConfiguration.enabled` | Turn aggregation on. | No | Boolean | true |
+| `metricAggregationConfiguration.runIntervalSeconds` | Seconds between aggregation runs. | No | Integer | 300 |
+| `metricAggregationConfiguration.maxBucketsPerRun` | Maximum buckets built in one run. | No | Integer | 48 |
+| `metricAggregationConfiguration.recomputeHourly` | Number of recent hourly buckets recomputed per run. | No | Integer | 2 |
+| `metricAggregationConfiguration.recomputeDaily` | Number of recent daily buckets recomputed per run. | No | Integer | 1 |
+| `metricAggregationConfiguration.recomputeWeekly` | Number of recent weekly buckets recomputed per run. | No | Integer | 1 |
+| `metricAggregationConfiguration.recomputeMonthly` | Number of recent monthly buckets recomputed per run. | No | Integer | 1 |
+| `metricAggregationConfiguration.keepHourlyDays` | Days to keep hourly rows. | No | Integer | 90 |
+| `metricAggregationConfiguration.keepDailyDays` | Days to keep daily rows. | No | Integer | 730 |
+| `metricAggregationConfiguration.keepWeeklyDays` | Days to keep weekly rows. | No | Integer | 1825 |
+| `metricAggregationConfiguration.keepMonthlyDays` | Days to keep monthly rows. | No | Integer | 3650 |
+| `metricAggregationConfiguration.leaseSeconds` | Lease time of the aggregation job lock. | No | Integer | 600 |
+ 
+## Clean Service
+ 
+Removal of expired data.
+ 
+| Field name | Description | Mandatory | Field type | Default |
+|---|---|---|---|---|
+| `cleanServiceInterval` | Time interval for the Clean Service. | No | Integer | none |
+| `cleanServiceBatchChunkSize` | Each clean up iteration fetches a chunk of expired data per base DN and removes it from storage. | No | Integer | none |
+<img alt="Jans Lock Configuration" src="https://github.com/user-attachments/assets/a873e1d2-874c-457c-bcc2-1f4000059135" />
+
+
+<!--<img alt="Configuration" src="https://github.com/user-attachments/assets/dd1cb06e-bca3-4f26-a347-acff52742a3e" />-->
 
 ## Policy Stores
 
