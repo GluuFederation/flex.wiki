@@ -1,3 +1,12 @@
+# Lock Admin UI – Index
+
+1. [Lock Configuration](#lock-configuration) – Edit and manage the Lock server configuration.
+2. [Policy Stores](#policy-stores) – Register, enable, disable, and remove policy store sources, and view the stores currently loaded by Lock.
+3. [Audit Logs](#audit-logs) – Search and inspect authorization decision logs submitted by PDPs to Lock.
+4. [Health and Telemetry](#health-and-telemetry) – View health and telemetry records reported by Lock nodes and PDPs, along with Lock statistics.
+5. [TRACE Settings](#trace-settings) – Configure TRACE, manage producer keys and chains, and control the storage of signed evidence of governed agent actions.
+6. [TRACE Records](#trace-records) – Browse and inspect signed TRACE records, including their contents, signers, and integrity status.
+
 ## Lock Configuration
 
 ### Purpose
