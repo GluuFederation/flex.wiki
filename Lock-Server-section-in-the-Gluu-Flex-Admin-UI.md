@@ -168,6 +168,22 @@ Removal of expired data.
 
 Let administrators register, enable, disable and remove the policy store sources that Lock loads, and see which stores Lock has loaded.
 
+## Operations
+ 
+| Action | Config API operation | Scope | Notes |
+|---|---|---|---|
+| List sources | `GET /lock/policy-stores` | `lock-config.readonly` | Also accepted: `lock-config.write`, `lock.readonly`, `lock.admin`. Returns `{ "sources": [...], "loaded": ... }`. The screen uses only `sources`. Each source has `policyStoreUri` and `enabled` |
+| Add or update a source | `POST /lock/policy-stores` | `lock-config.write` | Upsert by `policyStoreUri`. Returns the saved `policyStoreUri` and `enabled`. Returns 400 when the URI is not an absolute https URI or when `authorizationToken` is sent |
+| Remove a source | `DELETE /lock/policy-stores?policyStoreUri=...` | `lock-config.write` | Returns 204 on success and 404 when the URI is not registered |
+
+## Fields
+
+| Field name | Description | Mandatory | Field type | Default |
+|---|---|---|---|---|
+| `policyStoreUri` | URI of the policy store. Can be a JSON file, a zip or a `.cjar` archive. Must be an absolute `https` URI with a host. It identifies the source, so it cannot change on edit | Yes | String (URI) | none |
+| `enabled` | Whether Lock loads this source | No | Boolean | true |
+| `authorizationToken` | Token used to fetch the URI. Write-only. Not accepted by the policy stores endpoint. Set it in Jans Lock Configuration, under Cedarling, Policy Sources | No | String (secret) | none |
+
 <!--<img alt="Policy Stores" src="https://github.com/user-attachments/assets/daa603d4-4150-42b0-b24c-734b68ede015" />-->
 <img alt="Policy Stores" src="https://github.com/user-attachments/assets/92028ecb-3a3b-4465-8a09-ab5461135082" />
 
