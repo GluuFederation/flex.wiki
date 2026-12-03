@@ -187,7 +187,7 @@ Show health and telemetry records that Lock nodes and PDPs report, and the Lock 
 <img alt="Lock Health" src="https://github.com/user-attachments/assets/3dc3c295-e542-45f2-a6c6-cebcf6138d70" />
 <img alt="Lock Telemetry" src="https://github.com/user-attachments/assets/55399f49-71ae-4f69-8301-a8a73ea81fe6" />
 
-
+<!--
 ## TRACE Settings
 
 ### Purpose
@@ -204,4 +204,4 @@ Let an administrator or auditor browse signed TRACE records and see what was sig
 
 <img alt="TRACE Records" src="https://github.com/user-attachments/assets/ce7b6372-f995-4257-bab2-f74275379344" />
 
-
+-->
