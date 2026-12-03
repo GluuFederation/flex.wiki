@@ -241,6 +241,24 @@ Search the authorization decision logs that PDPs send to Lock, and inspect singl
 
 Show health and telemetry records that Lock nodes and PDPs report, and the Lock statistics report.
 
+## Operations
+ 
+| Operation | Endpoint | Operation ID | Scopes | Used by screen |
+|---|---|---|---|---|
+| Search health entries | `GET /lock/audit/health/search` | `request-lock-health-records-event-range` | `lock/health.readonly`. Also accepted: `lock/health.write`, `config/lock.admin`, `lock/read-all`, `config/read-all` | Yes |
+
+## Response Fields
+
+| Field name | Description | Mandatory | Field type | Shown in |
+|---|---|---|---|---|
+| `inum` | Unique ID of the stored entry. Set by the server. | Server-set | String | Row key |
+| `creationDate` | Time Lock stored the entry. Not the report time. | Server-set | String, ISO 8601, UTC | Not shown |
+| `eventTime` | Time the node made the report. Used for the date range and for sorting in the browser. | Yes | String, ISO 8601, UTC | Event Date and Event Time columns |
+| `service` | Name of the service that sent the report, for example `Lock Server`. | No | String | Service column |
+| `nodeName` | ID of the node that sent the report. | No | String | Node column |
+| `status` | Overall status of the node, for example `running`. The model defines no fixed list. See "Status values". | No | String | Status column, as a chip |
+| `engineStatus` | State of each engine component, as key and value pairs. Keys are component names, for example `policy_load` and `core`. The key set is not fixed. Values are strings. | No | Object, string to string map | Engine status column and panel |
+
 <!--<img alt="Health & Telemetry" src="https://github.com/user-attachments/assets/f931f41f-2ca9-45ba-a633-f120fbbc58a3" />-->
 
 <img alt="Lock Health" src="https://github.com/user-attachments/assets/3dc3c295-e542-45f2-a6c6-cebcf6138d70" />
