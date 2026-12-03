@@ -17,6 +17,13 @@
 
 Edit Lock server configuration
 
+## Operations
+ 
+| Operation | Endpoint | Operation ID | Scopes | Used by screen |
+|---|---|---|---|---|
+| Get configuration | `GET /lock/lockConfig` | `get-lock-properties` | `lock-config.readonly`. Also accepted: `lock-config.write`, `config/lock.admin`, `lock/read-all`, `config/read-all` | Yes. Loads the form |
+| Patch configuration | `PATCH /lock/lockConfig` | `patch-lock-properties` | `lock-config.write`. Same extra scopes as PUT | Yes. Saves the form |
+
 ### Fields
 
 #### General
