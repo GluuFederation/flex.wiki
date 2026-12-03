@@ -244,6 +244,29 @@ Show health and telemetry records that Lock nodes and PDPs report, and the Lock 
 <!--<img alt="Health & Telemetry" src="https://github.com/user-attachments/assets/f931f41f-2ca9-45ba-a633-f120fbbc58a3" />-->
 
 <img alt="Lock Health" src="https://github.com/user-attachments/assets/3dc3c295-e542-45f2-a6c6-cebcf6138d70" />
+
+## Telemetry
+
+## Operations
+ 
+| Operation | Endpoint | Operation ID | Scopes | Used by screen |
+|---|---|---|---|---|
+| Search telemetry entries | `GET /lock/audit/telemetry/search` | `request-lock-telemetry-records-event-range` | `lock/telemetry.readonly`. Also accepted: `lock/telemetry.write`, `config/lock.admin`, `lock/read-all`, `config/read-all` | Yes |
+
+## Response Fields
+
+| Field name | Description | Mandatory | Field type | Shown in |
+|---|---|---|---|---|
+| `inum` | Unique ID of the stored entry. Set by the server. | Server-set | String | Row key |
+| `creationDate` | Time Lock stored the entry. This is the only time field in the model. | Server-set | String, ISO 8601, UTC | Created Date and Created Time columns |
+| `service` | Name of the service that sent the report, for example `Lock Server`. | No | String | Service column |
+| `nodeName` | ID of the node that sent the report. | No | String | Node column |
+| `status` | Status of the service, for example `running`. The model defines no fixed list. | No | String | Status column, as a chip |
+| `intervalSecs` | Collection interval of the report, in seconds, for example `5`. | No | Integer (64-bit) | Interval column |
+| `policyStats` | Evaluation counter per policy. Key is the policy name. Value is the count. | No | Object, string to number map | Policy stats column and panel |
+| `errorCounters` | Error counter per error type. Key is the error type. Value is the count. | No | Object, string to number map | Error counters column and panel |
+| `operationalStats` | Operational counters, for example requests, decisions and evaluation times. Key is the metric name. Value is the number. | No | Object, string to number map | Operational stats column and panel |
+
 <img alt="Lock Telemetry" src="https://github.com/user-attachments/assets/55399f49-71ae-4f69-8301-a8a73ea81fe6" />
 
 <!--
