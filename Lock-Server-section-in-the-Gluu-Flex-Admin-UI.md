@@ -193,6 +193,45 @@ Let administrators register, enable, disable and remove the policy store sources
 
 Search the authorization decision logs that PDPs send to Lock, and inspect single entries.
 
+## Operations
+ 
+| Operation | Endpoint | Operation ID | Scopes | Used by screen |
+|---|---|---|---|---|
+| Search log entries | `GET /lock/audit/log/search` | `request-lock-log-records-event-range` | `lock/log.readonly`. Also accepted: `lock/log.write`, `config/lock.admin`, `lock/read-all`, `config/read-all` | Yes |
+
+## Fields
+
+| Field name | Screen label | Description | Mandatory | Field type |
+|---|---|---|---|---|
+| `eventStartDate` | Start Date | Start of the event time range. Inclusive. Compared with `eventTime`. Must be ISO 8601 in UTC with a trailing `Z`, for example `2026-12-02T00:00:00Z`. | Yes | String, ISO 8601 instant |
+| `eventEndDate` | End Date | End of the event time range. Inclusive. Same format as the start date. | Yes | String, ISO 8601 instant |
+| `requestId` | Request ID | Exact match on the Cedarling request ID. Not a partial match. Ignored when blank. | No | String, 64 characters maximum |
+| `policyStoreId` | Policy Store ID | Exact match on the policy store ID used for the decision. Ignored when blank. | No | String, 255 characters maximum |
+| `policyStoreVersion` | Version | Exact match on the policy store version. Ignored when blank. | No | String, 255 characters maximum |
+| `limit` | Not shown. Set by the rows-per-page control | Maximum number of entries the server returns. Default 50 (shared `ApiConstants.DEFAULT_LIST_SIZE`, not in the checked sources, so not verified). See "Paging". | No | Integer |
+
+## Response Fields
+
+| Field name | Description | Mandatory | Field type | Shown in |
+|---|---|---|---|---|
+| `inum` | Unique ID of the stored entry. Set by the server. | Server-set | String | Row key |
+| `creationDate` | Time Lock stored the entry. Not the decision time. | Server-set | String, ISO 8601, UTC | Detail |
+| `eventTime` | Time the decision happened. Used for the date range and for sorting in the browser. | Yes | String, ISO 8601, UTC | Date and Time columns |
+| `service` | Name of the service that wrote the entry, for example `Lock Server`. | No | String | Detail |
+| `nodeName` | ID of the node that wrote the entry. | No | String | Detail |
+| `eventType` | Type of event, for example `Decision`. | No | String | Detail |
+| `severityLevel` | Severity of the event. Values: `info`, `warning`, `error`, `critical`. | No | String, enum | Detail, as a chip |
+| `action` | Action that was requested, in Cedar form, for example `Jans::Action::"POST"`. | No | String | Log Entry column |
+| `requestedResource` | Resource that was requested, in Cedar form. | No | String | Log Entry column |
+| `principalId` | ID of the user or workload that made the request. | No | String | Log Entry column, detail |
+| `clientId` | ID of the client that made the request. | No | String | Detail |
+| `jti` | ID of the token used for the request. | No | String | Detail |
+| `decisionResult` | Result of the decision. Values: `ALLOW`, `DENY`. | No | String, enum | Decision column, as a chip |
+| `requestId` | Cedarling request ID. The value in `contextInformation.request_id` wins when it is present. | No | String | Detail |
+| `policyStoreId` | Policy store used for the decision. The value in `contextInformation.policystore_id` wins when present. | No | String | Detail |
+| `policyStoreVersion` | Policy store version used for the decision. The value in `contextInformation.policystore_version` wins when present. | No | String | Detail |
+| `contextInformation` | Extra context from the client as flat key and value pairs. | No | Object, string to string map | Detail, as key and value rows |
+
 <!--<img alt="Audit Logs" src="https://github.com/user-attachments/assets/a03364d1-f8c0-45dd-8582-f1adbac7f71c" />-->
 <img alt="Lock Audit Log" src="https://github.com/user-attachments/assets/fba9c668-d918-49ba-a534-022c708a7830" />
 
