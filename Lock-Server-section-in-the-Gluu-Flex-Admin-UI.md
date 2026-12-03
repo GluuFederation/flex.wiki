@@ -182,8 +182,8 @@ Show health and telemetry records that Lock nodes and PDPs report, and the Lock 
 
 <!--<img alt="Health & Telemetry" src="https://github.com/user-attachments/assets/f931f41f-2ca9-45ba-a633-f120fbbc58a3" />-->
 
-<img width="2720" height="3300" alt="Lock Health" src="https://github.com/user-attachments/assets/3dc3c295-e542-45f2-a6c6-cebcf6138d70" />
-<img width="2720" height="3500" alt="Lock Telemetry" src="https://github.com/user-attachments/assets/55399f49-71ae-4f69-8301-a8a73ea81fe6" />
+<img alt="Lock Health" src="https://github.com/user-attachments/assets/3dc3c295-e542-45f2-a6c6-cebcf6138d70" />
+<img alt="Lock Telemetry" src="https://github.com/user-attachments/assets/55399f49-71ae-4f69-8301-a8a73ea81fe6" />
 
 
 ## TRACE Settings
