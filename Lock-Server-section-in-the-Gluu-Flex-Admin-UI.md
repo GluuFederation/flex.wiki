@@ -172,7 +172,8 @@ Let administrators register, enable, disable and remove the policy store sources
 
 Search the authorization decision logs that PDPs send to Lock, and inspect single entries.
 
-<img alt="Audit Logs" src="https://github.com/user-attachments/assets/a03364d1-f8c0-45dd-8582-f1adbac7f71c" />
+<!--<img alt="Audit Logs" src="https://github.com/user-attachments/assets/a03364d1-f8c0-45dd-8582-f1adbac7f71c" />-->
+<img alt="Lock Audit Log" src="https://github.com/user-attachments/assets/fba9c668-d918-49ba-a534-022c708a7830" />
 
 ## Health and Telemetry
 
