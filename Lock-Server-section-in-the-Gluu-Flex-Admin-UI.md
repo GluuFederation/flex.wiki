@@ -164,7 +164,8 @@ Removal of expired data.
 
 Let administrators register, enable, disable and remove the policy store sources that Lock loads, and see which stores Lock has loaded.
 
-<img alt="Policy Stores" src="https://github.com/user-attachments/assets/daa603d4-4150-42b0-b24c-734b68ede015" />
+<!--<img alt="Policy Stores" src="https://github.com/user-attachments/assets/daa603d4-4150-42b0-b24c-734b68ede015" />-->
+<img width="2720" height="1912" alt="Policy Stores" src="https://github.com/user-attachments/assets/92028ecb-3a3b-4465-8a09-ab5461135082" />
 
 ## Audit Logs
 
