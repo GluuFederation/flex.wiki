@@ -180,7 +180,9 @@ Search the authorization decision logs that PDPs send to Lock, and inspect singl
 
 Show health and telemetry records that Lock nodes and PDPs report, and the Lock statistics report.
 
-<img alt="Health & Telemetry" src="https://github.com/user-attachments/assets/f931f41f-2ca9-45ba-a633-f120fbbc58a3" />
+<!--<img alt="Health & Telemetry" src="https://github.com/user-attachments/assets/f931f41f-2ca9-45ba-a633-f120fbbc58a3" />-->
+
+<img width="2720" height="1900" alt="Lock Health" src="https://github.com/user-attachments/assets/8cb3c050-10ca-49d5-a9f5-800834d56808" />
 
 ## TRACE Settings
 
