@@ -180,9 +180,9 @@ Let administrators register, enable, disable and remove the policy store sources
 
 | Field name | Description | Mandatory | Field type | Default |
 |---|---|---|---|---|
-| `policyStoreUri` | URI of the policy store. Can be a JSON file, a zip or a `.cjar` archive. Must be an absolute `https` URI with a host. It identifies the source, so it cannot change on edit | Yes | String (URI) | none |
-| `enabled` | Whether Lock loads this source | No | Boolean | true |
-| `authorizationToken` | Token used to fetch the URI. Write-only. Not accepted by the policy stores endpoint. Set it in Jans Lock Configuration, under Cedarling, Policy Sources | No | String (secret) | none |
+| `policyStoreUri` | URI of the policy store. | Yes | String (URI) | none |
+| `enabled` | Whether Policy store is enabled. | No | Boolean | true |
+| `authorizationToken` | Token used to fetch the URI. Should have `https://jans.io/oauth/lock/policy.readonly` scope.  | No | String (secret) | none |
 
 <!--<img alt="Policy Stores" src="https://github.com/user-attachments/assets/daa603d4-4150-42b0-b24c-734b68ede015" />-->
 <img alt="Policy Stores" src="https://github.com/user-attachments/assets/92028ecb-3a3b-4465-8a09-ab5461135082" />
