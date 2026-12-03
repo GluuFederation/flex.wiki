@@ -7,6 +7,10 @@
 5. [TRACE Settings](#trace-settings) – Configure TRACE, manage producer keys and chains, and control the storage of signed evidence of governed agent actions.
 6. [TRACE Records](#trace-records) – Browse and inspect signed TRACE records, including their contents, signers, and integrity status.
 
+## Backend 
+
+- `jans-config-api/plugins/lock-plugin`: PolicyStoreResource (the Config API operations the screen calls).
+
 ## Lock Configuration
 
 ### Purpose
