@@ -302,6 +302,7 @@ Show health and telemetry records that Lock nodes and PDPs report, and the Lock 
 Configure TRACE, the Lock feature that stores signed evidence of governed agent actions, and manage producer keys and chains.
 
 <img alt="TRACE Settings" src="https://github.com/user-attachments/assets/3b7ba032-346e-478b-970c-c26e93f5353b" />
+-->
 
 ## TRACE Records
 
@@ -309,6 +310,68 @@ Configure TRACE, the Lock feature that stores signed evidence of governed agent 
 
 Let an administrator or auditor browse signed TRACE records and see what was signed, by whom, and whether the record is in good standing.
 
-<img alt="TRACE Records" src="https://github.com/user-attachments/assets/ce7b6372-f995-4257-bab2-f74275379344" />
+### Search parameters, `GET /lock/audit/trace/records` 
 
--->
+| Field name | Screen label | Description | Mandatory | Field type |
+|---|---|---|---|---|
+| `policy_store_id` | Policy Store ID | Matches `trace.policy.policy_store_id` in the record. | Conditional. One of `policy_store_id` or `bundle_hash` must be non-blank | String |
+| `bundle_hash` | Bundle Hash | Matches `trace.policy.bundle_hash` in the record. | Conditional. See above | String, `sha256:<hex>` |
+| `policy_store_version` | Version | Extra filter on `trace.policy.policy_store_version`. | No | String |
+| `received_from` | Received From | Earliest time Lock received the record. Inclusive. | No | String, RFC 3339 |
+| `received_to` | Received To | Latest time Lock received the record. Inclusive. | No | String, RFC 3339 |
+| `start` | Not shown | Paging offset. Starts at 0. | No | Integer, default 0 |
+| `count` | Rows per page | Page size, 1 to 1000. | No | Integer, default 100 |
+
+
+### Search parameters, Find one record by record_id , `GET /lock/audit/trace/records/{record_id}` 
+
+| Field name | Screen label | Description | Mandatory | Field type |
+|---|---|---|---|---|
+| `record_id` | Record ID | ID of the signed record. In the URL path. | Yes | String |
+| `producer_id` | Producer ID | Needed only when more than one producer uses the same record ID. The server answers 409 in that case. | No | String |
+
+### Response fields: Record fields (`TraceRecordResponse`)
+ 
+| Field name | Description | Mandatory | Field type | Shown in |
+|---|---|---|---|---|
+| `producer_id` | Stable ID of the producer that signed the record. | Yes | String | Producer column |
+| `record_id` | ID of the signed record. | Yes | String | Record ID column |
+| `assertion` | The full producer-signed assertion as parsed JSON. It is a re-emission: member order, spaces and number format can differ from what was received. | Yes | Object | Detail, JSON block |
+| `assertion_raw` | The exact assertion text, byte for byte as received. Signature and digest are checked on this text. | Yes | String | Detail, "Copy raw assertion" |
+| `content_digest` | Digest of the full signed assertion. | Yes | String, `sha256:<hex>` | Detail |
+| `verification` | Signature check result. See Table 4. | Yes | Object | Signature column and detail |
+| `ingestion` | Receipt chain position and flags. See Table 5. | Yes | Object | Receipt, Received At, Flags and detail |
+ 
+#### Verification fields (`verification`)
+ 
+| Field name | Description | Mandatory | Field type |
+|---|---|---|---|
+| `signature_valid` | `true` when the Ed25519 signature matched the registered key. | Yes | Boolean |
+| `key_id` | `kid` of the key used. | No | String |
+| `key_thumbprint` | RFC 7638 thumbprint of the key. Missing on records stored before it was kept. | No | String, `sha256:<hex>` |
+| `key_authorized` | `true` when the key existed, was valid and not revoked at ingestion, was registered for the producer, and was allowed for the event kind. Missing on older records. | No | Boolean |
+| `verified_at` | Time the check ran. | No | String, RFC 3339 UTC |
+| `algorithm` | Signature algorithm, for example `Ed25519`. | No | String |
+ 
+#### Ingestion fields (`ingestion`)
+ 
+| Field name | Description | Mandatory | Field type |
+|---|---|---|---|
+| `receipt_sequence` | Position in the receipt chain of the domain. | Yes | Integer (64-bit) |
+| `received_at` | Time Lock received the record. | Yes | String, RFC 3339 UTC |
+| `prev_receipt_hash` | Hash of the previous receipt in the chain. | No | String, `sha256:<hex>` |
+| `receipt_hash` | Hash of this receipt. | No | String, `sha256:<hex>` |
+| `receipt_state` | `COMMITTED`, or `PENDING` while the claim is not settled. | No | String |
+| `coverage_gap_flag` | `true` when the previous record of this producer chain is missing. | No | Boolean |
+| `chain_link_failure_flag` | `true` when `prev_record_hash` does not match the previous record. | No | Boolean |
+| `equivocation_flag` | `true` when another record already holds this producer-chain position. | No | Boolean |
+| `late_flag` | `true` when the record arrived after `latenessThresholdSeconds`. | No | Boolean |
+| `policy_mismatch_flag` | `true` when the record names a policy store release that this Lock node did not serve at the signing time (or within the grace period before it). | No | Boolean |
+| `reserved_member_flag` | `true` when Lock ignored Lock-owned members that the producer put in its signed body, for example `trace.trust_tier`. | No | Boolean |
+| `reserved_members` | First 32 paths of the ignored members. | No | List of String |
+
+
+<img width="2720" height="4100" alt="Trace Records" src="https://github.com/user-attachments/assets/6c79660c-0e17-4764-9543-399789c60ddd" />
+
+<!--<img alt="TRACE Records" src="https://github.com/user-attachments/assets/ce7b6372-f995-4257-bab2-f74275379344" />-->
+
