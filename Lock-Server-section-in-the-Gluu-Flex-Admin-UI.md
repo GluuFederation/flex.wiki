@@ -370,8 +370,8 @@ Let an administrator or auditor browse signed TRACE records and see what was sig
 | `reserved_member_flag` | `true` when Lock ignored Lock-owned members that the producer put in its signed body, for example `trace.trust_tier`. | No | Boolean |
 | `reserved_members` | First 32 paths of the ignored members. | No | List of String |
 
+<img alt="Trace Records" src="https://github.com/user-attachments/assets/1cca8a61-cb66-40ba-9d39-b01463b7ea02" />
 
-<img alt="Trace Records" src="https://github.com/user-attachments/assets/6c79660c-0e17-4764-9543-399789c60ddd" />
 
 <!--<img alt="TRACE Records" src="https://github.com/user-attachments/assets/ce7b6372-f995-4257-bab2-f74275379344" />-->
 
