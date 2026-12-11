@@ -5,7 +5,7 @@
 3. [Audit Logs](#audit-logs) – Search and inspect authorization decision logs submitted by PDPs to Lock.
 4. [Health and Telemetry](#health-and-telemetry) – View health and telemetry records reported by Lock nodes and PDPs, along with Lock statistics.
 5. [TRACE Records](#trace-records) – Browse and inspect signed TRACE records, including their contents, signers, and integrity status.
-6. [Trace Executions](#trace-executions) - 
+6. [Trace Executions](#trace-executions) - An execution is one run of an agent or workload.
 ## Backend 
 
 - `jans-config-api/plugins/lock-plugin`: PolicyStoreResource (the Config API operations the screen calls).
