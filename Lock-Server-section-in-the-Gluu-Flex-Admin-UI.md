@@ -167,7 +167,6 @@ Removal of expired data.
 <img alt="Jans Lock Configuration" src="https://github.com/user-attachments/assets/a873e1d2-874c-457c-bcc2-1f4000059135" />
 
 
-<!--<img alt="Configuration" src="https://github.com/user-attachments/assets/dd1cb06e-bca3-4f26-a347-acff52742a3e" />-->
 
 ## Policy Stores
 
@@ -191,7 +190,7 @@ Let administrators register, enable, disable and remove the policy store sources
 | `enabled` | Whether Policy store is enabled. | No | Boolean | true |
 | `authorizationToken` | Token used to fetch the URI. Should have `https://jans.io/oauth/lock/policy.readonly` scope.  | No | String (secret) | none |
 
-<!--<img alt="Policy Stores" src="https://github.com/user-attachments/assets/daa603d4-4150-42b0-b24c-734b68ede015" />-->
+
 <img alt="Policy Stores" src="https://github.com/user-attachments/assets/92028ecb-3a3b-4465-8a09-ab5461135082" />
 
 ## Audit Logs
@@ -239,7 +238,7 @@ Search the authorization decision logs that PDPs send to Lock, and inspect singl
 | `policyStoreVersion` | Policy store version used for the decision. The value in `contextInformation.policystore_version` wins when present. | No | String | Detail |
 | `contextInformation` | Extra context from the client as flat key and value pairs. | No | Object, string to string map | Detail, as key and value rows |
 
-<!--<img alt="Audit Logs" src="https://github.com/user-attachments/assets/a03364d1-f8c0-45dd-8582-f1adbac7f71c" />-->
+
 <img alt="Lock Audit Log" src="https://github.com/user-attachments/assets/fba9c668-d918-49ba-a534-022c708a7830" />
 
 ## Health and Telemetry
@@ -266,7 +265,6 @@ Show health and telemetry records that Lock nodes and PDPs report, and the Lock 
 | `status` | Overall status of the node, for example `running`. The model defines no fixed list. See "Status values". | No | String | Status column, as a chip |
 | `engineStatus` | State of each engine component, as key and value pairs. Keys are component names, for example `policy_load` and `core`. The key set is not fixed. Values are strings. | No | Object, string to string map | Engine status column and panel |
 
-<!--<img alt="Health & Telemetry" src="https://github.com/user-attachments/assets/f931f41f-2ca9-45ba-a633-f120fbbc58a3" />-->
 
 <img alt="Lock Health" src="https://github.com/user-attachments/assets/3dc3c295-e542-45f2-a6c6-cebcf6138d70" />
 
@@ -293,16 +291,6 @@ Show health and telemetry records that Lock nodes and PDPs report, and the Lock 
 | `operationalStats` | Operational counters, for example requests, decisions and evaluation times. Key is the metric name. Value is the number. | No | Object, string to number map | Operational stats column and panel |
 
 <img alt="Lock Telemetry" src="https://github.com/user-attachments/assets/55399f49-71ae-4f69-8301-a8a73ea81fe6" />
-
-<!--
-## TRACE Settings
-
-### Purpose
-
-Configure TRACE, the Lock feature that stores signed evidence of governed agent actions, and manage producer keys and chains.
-
-<img alt="TRACE Settings" src="https://github.com/user-attachments/assets/3b7ba032-346e-478b-970c-c26e93f5353b" />
--->
 
 ## TRACE Records
 
@@ -373,6 +361,22 @@ Let an administrator or auditor browse signed TRACE records and see what was sig
 
 <img alt="Trace Records" src="https://github.com/user-attachments/assets/f17ab9a3-63c8-4b28-b5aa-5bf633152fff" />
 
+## Trace Executions
 
-<!--<img alt="TRACE Records" src="https://github.com/user-attachments/assets/ce7b6372-f995-4257-bab2-f74275379344" />-->
+### Purpose
+
+An execution is one run of an agent or workload.
+
+### Search parameters, `GET /lock/audit/trace/executions` 
+
+| Field name | Screen label | Description | Mandatory | Field type |
+|---|---|---|---|---|
+| `person_issuer` | Person Issuer | Issuer of the person identity that started the execution. | Yes | String |
+| `person_sub` | Person Subject | Subject of that identity at the issuer. | Yes | String |
+| `from` | From | Start of the period. Inclusive. | Yes | String, RFC 3339 |
+| `to` | To | End of the period. Exclusive. | Yes | String, RFC 3339 |
+| `cursor` | Not shown | Cursor from the previous page (`next_cursor`). | No | String, opaque |
+| `count` | Page size | Page size, 1 to `investigationMaxPageSize`. | No | Integer, default 100 |
+
+
 
