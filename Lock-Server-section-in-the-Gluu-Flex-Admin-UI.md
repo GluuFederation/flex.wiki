@@ -511,4 +511,4 @@ An invocation is one use of a capability on a resource, for example PublishRepor
 | `authentication.record.record_id` | ID of the record. | Yes | String |
 | `findings` | The links that are not resolved. Each has `link` (`decision`, `bootstrap` or `authentication`), `status` and `reason`. | No | List of object | Detail, Findings table |
 
-<img width="2720" height="3200" alt="Trace Invocations" src="https://github.com/user-attachments/assets/57635fd4-2fa2-4998-91a0-ca6abf2352e0" />
+<img  alt="Trace Invocations" src="https://github.com/user-attachments/assets/57635fd4-2fa2-4998-91a0-ca6abf2352e0" />
