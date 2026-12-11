@@ -6,6 +6,8 @@
 4. [Health and Telemetry](#health-and-telemetry) – View health and telemetry records reported by Lock nodes and PDPs, along with Lock statistics.
 5. [TRACE Records](#trace-records) – Browse and inspect signed TRACE records, including their contents, signers, and integrity status.
 6. [Trace Executions](#trace-executions) - An execution is one run of an agent or workload.
+7. [Trace Invocations](#trace-invocations) - An invocation is one use of a capability on a resource, for example PublishReport on Report r-3.
+
 ## Backend 
 
 - `jans-config-api/plugins/lock-plugin`: PolicyStoreResource (the Config API operations the screen calls).
