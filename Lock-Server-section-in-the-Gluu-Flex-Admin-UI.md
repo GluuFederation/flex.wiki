@@ -408,7 +408,7 @@ An execution is one run of an agent or workload.
 | `start` | Not shown | Paging offset. | No | Integer, default 0 |
 | `count` | Rows per page | Page size, 1 to 1000. | No | Integer, default 100 |
 
-### Response field : `GET /lock/audit/trace/executions`
+### Response field : `GET /lock/audit/trace/executions/{trace_execution_id}`
 
 
 | Field name | Description | Mandatory | Field type | Shown in |
@@ -456,4 +456,56 @@ An execution is one run of an agent or workload.
 <img alt="Trace Execution detail" src="https://github.com/user-attachments/assets/d6414ba6-9f44-4d2b-b3c6-057240bf25cb" />
 
 
+## Trace Invocations
+
+### Purpose
+
+An invocation is one use of a capability on a resource, for example PublishReport on Report r-3. Lock tries to link each invocation to its decision, bootstrap and authentication records.
+
+### Search parameters: `GET /lock/audit/trace/invocations`
+
+| Field name | Screen label | Description | Mandatory | Field type |
+|---|---|---|---|---|
+| `resource_type` | Resource Type | Type of the resource. | Yes | String |
+| `resource_id` | Resource ID | ID of the resource. | Yes | String |
+| `from` | From | Start of the period. Inclusive. | Yes | String, RFC 3339 |
+| `to` | To | End of the period. Exclusive. | Yes | String, RFC 3339 |
+| `cursor` | Not shown | Cursor from the previous page. | No | String, opaque |
+| `count` | Page size | Page size, 1 to `investigationMaxPageSize`. | No | Integer, default 100 |
+
+### Response field : `GET /lock/audit/trace/invocations`
+
+| Field name | Description | Mandatory | Field type | Shown in |
+|---|---|---|---|---|
+| `invocation_record` | Reference to the invocation record: `producer_id` and `record_id`. | Yes | Object (Table 11) | Detail |
+| `invocation_record.producer_id` | Producer of the record. | Yes | String |
+| `invocation_record.record_id` | ID of the record. | Yes | String |
+| `invoked_at` | `signed_at` of the invocation record. | Yes | String, RFC 3339 UTC | Invoked At column |
+| `action` | Action that was invoked, for example `PublishReport`. | No | String | Action column |
+| `outcome` | Result of the invocation, for example `SUCCESS`. The model gives no fixed list. | No | String | Outcome column |
+| `workload_id` | Workload that made the invocation. | No | String | Workload column |
+| `trace_execution_id` | Execution the invocation belongs to. | No | String | Execution column |
+| `execution_authority` | Authority of that execution. | No | String | Detail |
+| `initiator` | Person who started the execution: `issuer` and `sub`. | No | Object (Table 12) | Initiator column and detail |
+| `initiator.issuer` | Issuer of the identity. | Yes | String |
+| `initiator.sub` | Subject at the issuer. | Yes | String |
+| `decision` | Link to the decision record. | No | Object (Table 10) | Decision column |
+| `decision.status` | `resolved`, `pending`, `conflict` or `removed`. | Yes | String, enum |
+| `decision.reason` | Why the link is not resolved, for example `record_not_received`. Present when `status` is not `resolved`. | No | String |
+| `decision.record` | Reference to the linked record. | No | Object (Table 11) |
+| `decision.record.producer_id` | Producer of the record. | Yes | String |
+| `decision.record.record_id` | ID of the record. | Yes | String |
+| `bootstrap` | Link to the bootstrap record. | No | Object (Table 10) | Bootstrap column |
+| `bootstrap.status` | `resolved`, `pending`, `conflict` or `removed`. | Yes | String, enum |
+| `bootstrap.reason` | Why the link is not resolved, for example `record_not_received`. Present when `status` is not `resolved`. | No | String |
+| `bootstrap.record` | Reference to the linked record. | No | Object (Table 11) |
+| `bootstrap.record.producer_id` | Producer of the record. | Yes | String |
+| `bootstrap.record.record_id` | ID of the record. | Yes | String |
+| `authentication` | Link to the authentication record. | No | Object (Table 10) | Authentication column |
+| `authentication.status` | `resolved`, `pending`, `conflict` or `removed`. | Yes | String, enum |
+| `authentication.reason` | Why the link is not resolved, for example `record_not_received`. Present when `status` is not `resolved`. | No | String |
+| `authentication.record` | Reference to the linked record. | No | Object (Table 11) |
+| `authentication.record.producer_id` | Producer of the record. | Yes | String |
+| `authentication.record.record_id` | ID of the record. | Yes | String |
+| `findings` | The links that are not resolved. Each has `link` (`decision`, `bootstrap` or `authentication`), `status` and `reason`. | No | List of object | Detail, Findings table |
 
