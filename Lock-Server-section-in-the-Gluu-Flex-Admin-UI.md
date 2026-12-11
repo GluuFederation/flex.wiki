@@ -371,7 +371,7 @@ Let an administrator or auditor browse signed TRACE records and see what was sig
 | `reserved_members` | First 32 paths of the ignored members. | No | List of String |
 
 
-<img width="2720" height="4100" alt="Trace Records" src="https://github.com/user-attachments/assets/6c79660c-0e17-4764-9543-399789c60ddd" />
+<img alt="Trace Records" src="https://github.com/user-attachments/assets/6c79660c-0e17-4764-9543-399789c60ddd" />
 
 <!--<img alt="TRACE Records" src="https://github.com/user-attachments/assets/ce7b6372-f995-4257-bab2-f74275379344" />-->
 
