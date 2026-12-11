@@ -4,9 +4,8 @@
 2. [Policy Stores](#policy-stores) – Register, enable, disable, and remove policy store sources, and view the stores currently loaded by Lock.
 3. [Audit Logs](#audit-logs) – Search and inspect authorization decision logs submitted by PDPs to Lock.
 4. [Health and Telemetry](#health-and-telemetry) – View health and telemetry records reported by Lock nodes and PDPs, along with Lock statistics.
-5. [TRACE Settings](#trace-settings) – Configure TRACE, manage producer keys and chains, and control the storage of signed evidence of governed agent actions.
-6. [TRACE Records](#trace-records) – Browse and inspect signed TRACE records, including their contents, signers, and integrity status.
-
+5. [TRACE Records](#trace-records) – Browse and inspect signed TRACE records, including their contents, signers, and integrity status.
+6. [Trace Executions](#trace-executions) - 
 ## Backend 
 
 - `jans-config-api/plugins/lock-plugin`: PolicyStoreResource (the Config API operations the screen calls).
@@ -359,7 +358,8 @@ Let an administrator or auditor browse signed TRACE records and see what was sig
 | `reserved_members` | First 32 paths of the ignored members. | No | List of String |
 
 
-<img alt="Trace Records" src="https://github.com/user-attachments/assets/4e1c852e-fea3-4dd3-9bd1-071d8b551af3" />
+<img alt="Trace Records" src="https://github.com/user-attachments/assets/e7df01ce-4342-4a57-af64-a3c074651a7c" />
+
 
 
 ## Trace Executions
@@ -379,9 +379,81 @@ An execution is one run of an agent or workload.
 | `cursor` | Not shown | Cursor from the previous page (`next_cursor`). | No | String, opaque |
 | `count` | Page size | Page size, 1 to `investigationMaxPageSize`. | No | Integer, default 100 |
 
+### Response field : `GET /lock/audit/trace/executions`
 
-<img alt="Trace Executions" src="https://github.com/user-attachments/assets/20ad97a8-eceb-4c41-bdf1-f8f1d32c57d8" />
+| Field name | Description | Mandatory | Field type | Shown in |
+|---|---|---|---|---|
+| `trace_execution_id` | ID of the execution. | Yes | String | Execution ID column |
+| `execution_authority` | Authority that issued the execution ID. | Yes | String | Authority column |
+| `started_at` | `signed_at` of the bootstrap record. | Yes | String, RFC 3339 UTC | Started At column |
+| `workload_id` | Workload that ran the execution, for example `spiffe://example.org/agent/agent-17`. | No | String | Workload column |
+| `session_id` | Session ID in the bootstrap record. | No | String | Detail |
+| `session_issuer` | Session issuer in the bootstrap record. | No | String | Detail |
+| `bootstrap_record` | Reference to the bootstrap record: `producer_id` and `record_id`. | No | Object (Table 11) | Detail |
+| `bootstrap_record.record_id` | Record ID | ID of the signed record. In the URL path. | Yes | String |
+| `bootstrap_record.producer_id` | Producer ID | Needed only when more than one producer uses the same record ID. The server answers 409 in that case. | No | String |
+| `authentication` | Link to the authentication record. See Table 10. | No | Object | Authentication column and detail |
+| `authentication.status` | `resolved`, `pending`, `conflict` or `removed`. | Yes | String, enum |
+| `authentication.reason` | Why the link is not resolved, for example `record_not_received`. Present when `status` is not `resolved`. | No | String |
+| `authentication.record` | Reference to the linked record. | No | Object (Table 11) |
+| `authentication.record.producer_id` | Producer of the record. | Yes | String |
+| `authentication.record.record_id` | ID of the record. | Yes | String |
+
+### Search parameters, `GET /lock/audit/trace/executions/{trace_execution_id}`
+
+| Field name | Screen label | Description | Mandatory | Field type |
+|---|---|---|---|---|
+| `trace_execution_id` | Execution ID | ID of the execution. In the URL path. | Yes | String |
+| `execution_authority` | Execution Authority | Needed only when more than one authority uses the same ID (answer 409). | No | String |
+| `start` | Not shown | Paging offset. | No | Integer, default 0 |
+| `count` | Rows per page | Page size, 1 to 1000. | No | Integer, default 100 |
+
+### Response field : `GET /lock/audit/trace/executions`
 
 
-<img alt="Trace Execution detail" src="https://github.com/user-attachments/assets/cb75f682-fb03-4a09-8edd-244e4d93fb2c" />
+| Field name | Description | Mandatory | Field type | Shown in |
+|---|---|---|---|---|
+| `producer_id` | Stable ID of the producer that signed the record. | Yes | String | Producer column |
+| `record_id` | ID of the signed record. | Yes | String | Record ID column |
+| `assertion` | The full producer-signed assertion as parsed JSON. It is a re-emission: member order, spaces and number format can differ from what was received. | Yes | Object | Detail, JSON block |
+| `assertion_raw` | The exact assertion text, byte for byte as received. Signature and digest are checked on this text. | Yes | String | Detail, "Copy raw assertion" |
+| `content_digest` | Digest of the full signed assertion. | Yes | String, `sha256:<hex>` | Detail |
+| `verification` | Signature check result. See Table 4. | Yes | Object | Signature column and detail |
+| `ingestion` | Receipt chain position and flags. See Table 5. | Yes | Object | Receipt, Received At, Flags and detail |
+ 
+#### Verification fields (`verification`)
+ 
+| Field name | Description | Mandatory | Field type |
+|---|---|---|---|
+| `signature_valid` | `true` when the Ed25519 signature matched the registered key. | Yes | Boolean |
+| `key_id` | `kid` of the key used. | No | String |
+| `key_thumbprint` | RFC 7638 thumbprint of the key. Missing on records stored before it was kept. | No | String, `sha256:<hex>` |
+| `key_authorized` | `true` when the key existed, was valid and not revoked at ingestion, was registered for the producer, and was allowed for the event kind. Missing on older records. | No | Boolean |
+| `verified_at` | Time the check ran. | No | String, RFC 3339 UTC |
+| `algorithm` | Signature algorithm, for example `Ed25519`. | No | String |
+ 
+#### Ingestion fields (`ingestion`)
+ 
+| Field name | Description | Mandatory | Field type |
+|---|---|---|---|
+| `receipt_sequence` | Position in the receipt chain of the domain. | Yes | Integer (64-bit) |
+| `received_at` | Time Lock received the record. | Yes | String, RFC 3339 UTC |
+| `prev_receipt_hash` | Hash of the previous receipt in the chain. | No | String, `sha256:<hex>` |
+| `receipt_hash` | Hash of this receipt. | No | String, `sha256:<hex>` |
+| `receipt_state` | `COMMITTED`, or `PENDING` while the claim is not settled. | No | String |
+| `coverage_gap_flag` | `true` when the previous record of this producer chain is missing. | No | Boolean |
+| `chain_link_failure_flag` | `true` when `prev_record_hash` does not match the previous record. | No | Boolean |
+| `equivocation_flag` | `true` when another record already holds this producer-chain position. | No | Boolean |
+| `late_flag` | `true` when the record arrived after `latenessThresholdSeconds`. | No | Boolean |
+| `policy_mismatch_flag` | `true` when the record names a policy store release that this Lock node did not serve at the signing time (or within the grace period before it). | No | Boolean |
+| `reserved_member_flag` | `true` when Lock ignored Lock-owned members that the producer put in its signed body, for example `trace.trust_tier`. | No | Boolean |
+| `reserved_members` | First 32 paths of the ignored members. | No | List of String |
+
+
+
+<img alt="Trace Executions" src="https://github.com/user-attachments/assets/f89e7ab9-c4d7-4c77-89ea-da48b5d559f0" />
+
+<img alt="Trace Execution detail" src="https://github.com/user-attachments/assets/d6414ba6-9f44-4d2b-b3c6-057240bf25cb" />
+
+
 
