@@ -6,7 +6,7 @@
 4. [Health and Telemetry](#health-and-telemetry) – View health and telemetry records reported by Lock nodes and PDPs, along with Lock statistics.
 5. [TRACE Records](#trace-records) – Browse and inspect signed TRACE records, including their contents, signers, and integrity status.
 6. [Trace Executions](#trace-executions) - An execution is one run of an agent or workload.
-7. [Trace Invocations](#trace-invocations) - An invocation is one use of a capability on a resource, for example PublishReport on Report r-3.
+7. [Trace Invocations](#trace-invocations) - An invocation is one use of a capability on a resource, for example PublishReport on Report r-3. Lock tries to link each invocation to its decision, bootstrap and authentication records.
 
 ## Backend 
 
@@ -511,3 +511,4 @@ An invocation is one use of a capability on a resource, for example PublishRepor
 | `authentication.record.record_id` | ID of the record. | Yes | String |
 | `findings` | The links that are not resolved. Each has `link` (`decision`, `bootstrap` or `authentication`), `status` and `reason`. | No | List of object | Detail, Findings table |
 
+<img width="2720" height="3200" alt="Trace Invocations" src="https://github.com/user-attachments/assets/57635fd4-2fa2-4998-91a0-ca6abf2352e0" />
