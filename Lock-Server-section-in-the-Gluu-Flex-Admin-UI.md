@@ -359,7 +359,7 @@ Let an administrator or auditor browse signed TRACE records and see what was sig
 | `reserved_members` | First 32 paths of the ignored members. | No | List of String |
 
 
-<img width="2720" height="4300" alt="Trace Records" src="https://github.com/user-attachments/assets/4e1c852e-fea3-4dd3-9bd1-071d8b551af3" />
+<img alt="Trace Records" src="https://github.com/user-attachments/assets/4e1c852e-fea3-4dd3-9bd1-071d8b551af3" />
 
 
 ## Trace Executions
@@ -380,8 +380,8 @@ An execution is one run of an agent or workload.
 | `count` | Page size | Page size, 1 to `investigationMaxPageSize`. | No | Integer, default 100 |
 
 
-<img width="2720" height="3700" alt="Trace Executions" src="https://github.com/user-attachments/assets/20ad97a8-eceb-4c41-bdf1-f8f1d32c57d8" />
+<img alt="Trace Executions" src="https://github.com/user-attachments/assets/20ad97a8-eceb-4c41-bdf1-f8f1d32c57d8" />
 
 
-<img width="2720" height="3804" alt="Trace Execution detail" src="https://github.com/user-attachments/assets/cb75f682-fb03-4a09-8edd-244e4d93fb2c" />
+<img alt="Trace Execution detail" src="https://github.com/user-attachments/assets/cb75f682-fb03-4a09-8edd-244e4d93fb2c" />
 
